@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hidden-chat-v6';
+const CACHE_NAME = 'hidden-chat-v7';
 const ASSETS = [
   '/',
   '/index.html',
@@ -43,24 +43,28 @@ function isIconRequest(url) {
   return url.pathname.startsWith('/assets/icon-') || url.pathname === '/assets/apple-touch-icon.png';
 }
 
-async function staleWhileRevalidate(event) {
+async function networkFirstShell(event) {
+  // Security app: the shell must be fresh whenever the network answers, so
+  // fixes reach users immediately. Cache is only an offline fallback.
   const cache = await caches.open(CACHE_NAME);
-  const cached = await cache.match(event.request);
-  const network = fetch(event.request)
-    .then(async (response) => {
-      if (response && response.ok) {
-        const freshText = await response.clone().text();
-        const cachedText = cached ? await cached.clone().text() : null;
-        await cache.put(event.request, response.clone());
-        if (cachedText !== null && cachedText !== freshText) {
-          const clients = await self.clients.matchAll({ includeUncontrolled: true });
-          clients.forEach((client) => client.postMessage({ type: 'SW_UPDATED' }));
-        }
+  try {
+    const response = await fetch(event.request);
+    if (response && response.ok) {
+      const cached = await cache.match(event.request);
+      const freshText = await response.clone().text();
+      const cachedText = cached ? await cached.clone().text() : null;
+      await cache.put(event.request, response.clone());
+      if (cachedText !== null && cachedText !== freshText) {
+        const clients = await self.clients.matchAll({ includeUncontrolled: true });
+        clients.forEach((client) => client.postMessage({ type: 'SW_UPDATED' }));
       }
-      return response;
-    })
-    .catch(() => cached);
-  return cached || network;
+    }
+    return response;
+  } catch (err) {
+    const cached = await cache.match(event.request);
+    if (cached) return cached;
+    throw err;
+  }
 }
 
 async function cacheFirst(event) {
@@ -79,7 +83,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
   if (isShellRequest(event.request, url)) {
-    event.respondWith(staleWhileRevalidate(event));
+    event.respondWith(networkFirstShell(event));
   } else if (isIconRequest(url)) {
     event.respondWith(cacheFirst(event));
   }
