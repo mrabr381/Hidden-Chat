@@ -1,0 +1,40 @@
+{
+  "background_color": "#f6efe3",
+  "description": "Hide AES-256-GCM encrypted messages inside emojis and photos. Private rooms, decoy passwords, burn-on-read.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "assets/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "assets/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "assets/icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": "/",
+  "name": "Hidden Chat \u2014 Encrypted Emoji Steganography Messenger",
+  "scope": "/",
+  "short_name": "Hidden Chat",
+  "start_url": "/",
+  "theme_color": "#f6efe3",
+  "screenshots": [
+    {
+      "src": "assets/screenshot.png",
+      "sizes": "1280x1183",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Hidden Chat live stego chat room"
+    }
+  ]
+}

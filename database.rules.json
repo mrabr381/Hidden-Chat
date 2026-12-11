@@ -1,0 +1,158 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$roomHash": {
+        "adminClaims": {
+          "$uid": {
+            "$other": {
+              ".validate": false
+            },
+            ".read": "auth != null && ($uid == auth.uid || auth.uid == root.child('rooms').child($roomHash).child('meta').child('ownerUid').val() || auth.uid == root.child('rooms').child($roomHash).child('meta').child('adminUid').val())",
+            ".validate": "newData.hasChildren(['proof','timestamp']) && newData.child('proof').isString() && newData.child('proof').val() == root.child('rooms').child($roomHash).child('adminSecret').child('verifier').val() && newData.child('timestamp').isNumber() && newData.child('timestamp').val() <= now + 60000",
+            ".write": "auth != null && $uid == auth.uid && !data.exists()",
+            "proof": {
+              ".validate": "newData.isString() && newData.val().length >= 32 && newData.val().length <= 256"
+            },
+            "timestamp": {
+              ".validate": "newData.isNumber() && newData.val() <= now + 60000"
+            }
+          }
+        },
+        "adminSecret": {
+          "$other": {
+            ".validate": false
+          },
+          ".read": false,
+          ".write": "auth != null && $roomHash.matches(/^r_[0-9a-f]{32}$/) && !data.exists() && newData.hasChildren(['verifier']) && root.child('rooms').child($roomHash).child('meta').child('ownerUid').val() == auth.uid",
+          "verifier": {
+            ".validate": "newData.isString() && newData.val().length >= 32 && newData.val().length <= 256"
+          }
+        },
+        "media": {
+          "$mediaId": {
+            "$other": {
+              ".validate": false
+            },
+            ".write": "auth != null && $roomHash.matches(/^r_[0-9a-f]{32}$/) && ((!data.exists() && newData.hasChildren(['senderUid','payload','createdAt'])) || (!newData.exists() && (data.child('senderUid').val() == auth.uid || auth.uid == root.child('rooms').child($roomHash).child('meta').child('ownerUid').val() || auth.uid == root.child('rooms').child($roomHash).child('meta').child('adminUid').val())))",
+            "createdAt": {
+              ".validate": "newData.isNumber() && newData.val() <= now + 60000 && newData.val() > now - 604800000"
+            },
+            "payload": {
+              ".validate": "newData.isString() && newData.val().length < 1500000"
+            },
+            "senderUid": {
+              ".validate": "newData.isString() && newData.val() == auth.uid"
+            }
+          },
+          ".read": "auth != null && $roomHash.matches(/^r_[0-9a-f]{32}$/)"
+        },
+        "messages": {
+          "$msgId": {
+            "$other": {
+              ".validate": false
+            },
+            ".write": "auth != null && $roomHash.matches(/^r_[0-9a-f]{32}$/) && ((!data.exists() && newData.hasChildren(['senderUid','stegoText','timestamp'])) || (!newData.exists() && (data.child('senderUid').val() == auth.uid || auth.uid == root.child('rooms').child($roomHash).child('meta').child('ownerUid').val() || auth.uid == root.child('rooms').child($roomHash).child('meta').child('adminUid').val() || data.child('burn').val() == true)))",
+            "burn": {
+              ".validate": "newData.isBoolean()"
+            },
+            "mediaId": {
+              ".validate": "newData.isString() && newData.val().length <= 64"
+            },
+            "sender": {
+              ".validate": "newData.isString() && newData.val().length <= 32"
+            },
+            "senderUid": {
+              ".validate": "newData.isString() && newData.val() == auth.uid"
+            },
+            "stegoText": {
+              ".validate": "newData.isString() && newData.val().length < 50000"
+            },
+            "timestamp": {
+              ".validate": "newData.isNumber() && newData.val() <= now + 60000 && newData.val() > now - 604800000"
+            },
+            "uid": {
+              ".validate": "newData.isString() && newData.val().length <= 64"
+            }
+          },
+          ".indexOn": [
+            "timestamp"
+          ],
+          ".read": "auth != null && $roomHash.matches(/^r_[0-9a-f]{32}$/)"
+        },
+        "meta": {
+          "$other": {
+            ".validate": false
+          },
+          ".read": "auth != null && $roomHash.matches(/^r_[0-9a-f]{32}$/)",
+          ".write": "auth != null && $roomHash.matches(/^r_[0-9a-f]{32}$/) && ((!data.exists() && newData.hasChildren(['ownerUid','adminSalt','createdAt'])) || (data.exists() && newData.child('ownerUid').val() == data.child('ownerUid').val() && newData.child('adminSalt').val() == data.child('adminSalt').val() && newData.child('createdAt').val() == data.child('createdAt').val() && (auth.uid == data.child('ownerUid').val() || root.child('rooms').child($roomHash).child('adminClaims').child(auth.uid).exists())))",
+          "adminSalt": {
+            ".validate": "newData.isString() && newData.val().length >= 16 && newData.val().length <= 128"
+          },
+          "adminUid": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber() && newData.val() <= now + 60000 && newData.val() > now - 31536000000"
+          },
+          "ownerUid": {
+            ".validate": "newData.isString() && newData.val() == auth.uid"
+          }
+        },
+        "presence": {
+          "$uidKey": {
+            "$other": {
+              ".validate": false
+            },
+            ".validate": "newData.hasChildren(['p','lastSeen']) && newData.child('p').isString() && newData.child('p').val().length < 2000 && newData.child('lastSeen').isNumber() && newData.child('lastSeen').val() <= now + 60000 && newData.child('lastSeen').val() > now - 86400000",
+            ".write": "auth != null && $uidKey == auth.uid",
+            "p": {
+              ".validate": "newData.isString() && newData.val().length < 2000"
+            },
+            "lastSeen": {
+              ".validate": "newData.isNumber() && newData.val() <= now + 60000 && newData.val() > now - 86400000"
+            }
+          },
+          ".read": "auth != null && $roomHash.matches(/^r_[0-9a-f]{32}$/)"
+        },
+        "reports": {
+          "$reportId": {
+            "$other": {
+              ".validate": false
+            },
+            ".validate": "newData.hasChildren(['reporterUid','reason','reportedMsgId','timestamp']) && newData.child('reporterUid').val() == auth.uid && newData.child('reason').isString() && newData.child('reason').val().length < 500 && newData.child('reportedMsgId').isString() && newData.child('reportedMsgId').val().length < 128 && newData.child('timestamp').isNumber() && newData.child('timestamp').val() <= now + 60000",
+            ".write": "auth != null && !data.exists()",
+            "evidence": {
+              ".validate": "newData.isString() && newData.val().length < 10000"
+            },
+            "reporterUid": {
+              ".validate": "newData.isString() && newData.val() == auth.uid"
+            },
+            "reason": {
+              ".validate": "newData.isString() && newData.val().length < 500"
+            },
+            "reportedMsgId": {
+              ".validate": "newData.isString() && newData.val().length < 128"
+            },
+            "timestamp": {
+              ".validate": "newData.isNumber() && newData.val() <= now + 60000"
+            }
+          },
+          ".read": "auth != null && (auth.uid == root.child('rooms').child($roomHash).child('meta').child('ownerUid').val() || auth.uid == root.child('rooms').child($roomHash).child('meta').child('adminUid').val())"
+        }
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid",
+        "blocks": {
+          "$blockedUid": {
+            ".validate": "newData.isBoolean() && newData.val() == true"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Privacy Policy for Hidden Chat — an encrypted emoji steganography messenger. What leaves your device, what never does, and how to delete your data.">
+<title>Privacy Policy — Hidden Chat</title>
+<meta name="theme-color" content="#f6efe3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%232dd4bf%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2334d399%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2724%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Crect%20x%3D%2731%27%20y%3D%2744%27%20width%3D%2738%27%20height%3D%2727%27%20rx%3D%276%27%20fill%3D%27%2304231c%27%2F%3E%3Cpath%20d%3D%27M40%2044v-6a10%2010%200%200%201%2020%200v6%27%20fill%3D%27none%27%20stroke%3D%27%2304231c%27%20stroke-width%3D%277%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2757.5%27%20r%3D%274.5%27%20fill%3D%27%232dd4bf%27%2F%3E%3C%2Fsvg%3E">
+<style>
+  /* Hidden Chat legal pages — "Secret Dossier" identity (matches index.html) */
+  :root {
+    color-scheme: light;
+    --paper: #f6efe3;
+    --card: #fffdf8;
+    --ink: #1c1917;
+    --ink-2: #292524;
+    --text: #1c1917;
+    --text-2: #292524;
+    --text-muted: #57534e;
+    --coral: #ff4d5e;
+    --coral-deep: #c2203a;
+    --amber: #ffb340;
+    --amber-soft: #ffe9b8;
+    --grad: linear-gradient(135deg, #ff4d5e 0%, #ff7a59 55%, #ffb340 100%);
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scrollbar-width: thin; scrollbar-color: rgba(28,25,23,.35) transparent; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(28,25,23,.32); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+  ::selection { background: var(--amber); color: var(--ink); }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(900px 480px at 50% -160px, rgba(255, 179, 64, 0.28), transparent 62%),
+      radial-gradient(700px 520px at 92% 6%, rgba(255, 77, 94, 0.13), transparent 60%),
+      radial-gradient(rgba(28, 25, 23, 0.07) 1px, transparent 1.3px),
+      var(--paper);
+    background-size: auto, auto, 22px 22px, auto;
+    color: var(--text-2);
+    line-height: 1.7;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 7px;
+    z-index: 45;
+    pointer-events: none;
+    background: repeating-linear-gradient(45deg, var(--coral) 0 16px, var(--amber) 16px 32px, var(--ink) 32px 48px);
+    border-bottom: 2px solid var(--ink);
+  }
+  a { color: var(--coral-deep); text-underline-offset: 3px; }
+  a:hover { color: #a4132c; }
+  :focus-visible { outline: 3px solid #e0334a; outline-offset: 2px; border-radius: 4px; }
+  .site-header {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 26px 16px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    min-height: 44px;
+  }
+  .brand .accent-word {
+    color: #d92b3f;
+    text-shadow: 2px 2px 0 rgba(255, 179, 64, 0.95);
+  }
+  .logo-tile {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: var(--grad);
+    border: 2px solid var(--ink);
+    display: grid;
+    place-items: center;
+    box-shadow: 3px 3px 0 var(--ink);
+    transform: rotate(-3deg);
+    flex: 0 0 auto;
+  }
+  .logo-tile svg { width: 26px; height: 26px; display: block; }
+  .logo-tile svg path { stroke: #1c1917; }
+  .logo-tile svg rect { fill: #1c1917; }
+  .logo-tile svg circle { fill: #fff7e8; }
+  .site-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    background: var(--card);
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background .14s ease, transform .14s ease, box-shadow .14s ease;
+  }
+  .site-nav a:hover { background: var(--amber-soft); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+  .site-nav a[aria-current="page"] { background: var(--grad); color: var(--ink); font-weight: 800; }
+  main { max-width: 800px; margin: 0 auto; padding: 22px 16px 8px; }
+  .card {
+    position: relative;
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 20px;
+    box-shadow: 6px 6px 0 var(--ink);
+    padding: 32px 34px;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 30px;
+    width: 96px;
+    height: 20px;
+    background: rgba(255, 179, 64, 0.55);
+    border: 1px dashed rgba(28, 25, 23, 0.35);
+    transform: rotate(-2deg);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .card::after {
+    content: "OFFICIAL COPY";
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: var(--coral-deep);
+    border: 2px solid var(--coral-deep);
+    border-radius: 5px;
+    padding: 4px 9px 4px 11px;
+    transform: rotate(5deg);
+    opacity: 0.92;
+    pointer-events: none;
+    background: rgba(255, 253, 248, 0.65);
+  }
+  .eyebrow {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--coral-deep);
+    background: var(--amber-soft);
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    box-shadow: 2px 2px 0 var(--ink);
+    padding: 3px 9px;
+    transform: rotate(-1deg);
+    margin-bottom: 12px;
+  }
+  h1 { font-size: 30px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.18; color: var(--ink); margin-bottom: 6px; padding-right: 128px; }
+  h1::after {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--grad);
+    border: 1px solid var(--ink);
+    margin-top: 12px;
+  }
+  h2 {
+    font-size: 17.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 28px 0 8px;
+    padding-left: 12px;
+    border-left: 5px solid var(--coral);
+    line-height: 1.35;
+  }
+  p, li { font-size: 15.5px; max-width: 70ch; }
+  p { margin: 8px 0; }
+  ul { padding-left: 22px; margin: 8px 0; }
+  li { margin: 6px 0; }
+  li::marker { color: var(--coral-deep); }
+  strong { color: var(--ink); }
+  .muted { color: var(--text-muted); font-size: 13.5px; }
+  footer {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 16px 42px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    background: var(--card);
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background .14s ease, transform .14s ease, box-shadow .14s ease;
+  }
+  footer a:hover { background: var(--amber-soft); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+  @media (max-width: 640px) {
+    .site-header { padding: 20px 12px 4px; }
+    main { padding: 16px 12px 4px; }
+    .card { padding: 24px 19px; border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); }
+    .card::after { top: 12px; right: 12px; font-size: 8.5px; padding: 3px 7px 3px 9px; }
+    h1 { font-size: 24px; padding-right: 104px; }
+    p, li { font-size: 15px; }
+    footer { padding: 16px 12px 34px; }
+    footer a { flex: 1 1 140px; justify-content: center; min-height: 44px; }
+    .site-nav a { min-height: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    .site-nav a:hover, footer a:hover { transform: none; }
+  }
+
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/"><span class="logo-tile" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M11 9h26a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H24l-8 6v-6h-5a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5z" stroke="#04231c" stroke-width="3.2" stroke-linejoin="round"/><rect x="19" y="19.5" width="10" height="7.5" rx="2" fill="#04231c"/><path d="M21.5 19.5v-2a2.5 2.5 0 0 1 5 0v2" stroke="#04231c" stroke-width="2.6"/><circle cx="24" cy="23.2" r="1.5" fill="#2dd4bf"/></svg></span><span>Hidden <span class="accent-word">Chat</span></span></a><nav class="site-nav" aria-label="Legal pages"><a href="/">Home</a><a href="/privacy.html" aria-current="page">Privacy Policy</a><a href="/terms.html">Terms of Use</a><a href="/child-safety.html">Child Safety Standards</a></nav></header>
+<main>
+  <div class="card">
+    <p class="eyebrow">Hidden Chat · Legal</p>
+    <h1>Privacy Policy</h1>
+    <p class="muted">Last updated: 11 December 2026</p>
+    <p>Hidden Chat is developed by <strong>Muhammad AbuBakar (mrabr381)</strong>. Privacy contact: <a href="mailto:contact@toolenix.com">contact@toolenix.com</a>.</p>
+    <p>Short version: aap ka message aap ke phone par hi encrypt hota hai — server par sirf encrypted text jata hai, password kabhi nahi.</p>
+
+    <h2>What leaves your device</h2>
+    <ul>
+      <li><strong>Encrypted messages and media.</strong> Messages, voice notes, photos and documents you send in a room are encrypted on your device with AES-256-GCM and stored as ciphertext in Firebase Realtime Database (a Google service) so room members can receive them. The server stores ciphertext only; it cannot read your messages.</li>
+      <li><strong>Presence metadata.</strong> While you are in a room, an encrypted typing/presence payload and a last-seen timestamp are stored so other members can see who is online.</li>
+      <li><strong>An anonymous account ID.</strong> The app signs you in anonymously with Firebase Authentication. This creates a random user ID (UID) with no name, email, or phone number attached. The UID is used to enforce room permissions (for example, only you or a room admin can delete your messages).</li>
+      <li><strong>Reports you choose to send.</strong> If you report a message, only the evidence you choose to include in that report is shared with the room admin.</li>
+    </ul>
+
+    <h2>What never leaves your device</h2>
+    <ul>
+      <li>Your room passwords and decoy passwords.</li>
+      <li>Your encryption keys. Keys are derived on your device from your password using PBKDF2 and are never sent to any server.</li>
+      <li>Plaintext message content. Encryption and decryption happen entirely on your device.</li>
+    </ul>
+    <p>Because of this design, we cannot read your messages, recover a forgotten password, or decrypt room content for anyone.</p>
+
+    <h2>Microphone, photos and files</h2>
+    <ul>
+      <li>The microphone is used only when you record a voice note. Audio is encrypted before it is sent.</li>
+      <li>Photos and files are accessed only when you choose them (for example, to hide a message in a photo or to send a document). Only the files you select are processed.</li>
+    </ul>
+
+    <h2>Retention and deletion</h2>
+    <ul>
+      <li>Messages stay in a room until they are deleted by the sender or a room admin, or until a burn-on-read message is viewed and auto-deleted.</li>
+      <li>You can delete your own messages inside the app. Room admins can remove messages in their rooms.</li>
+      <li>To request deletion of data associated with your anonymous UID, email <a href="mailto:contact@toolenix.com">contact@toolenix.com</a>. Because accounts are anonymous, we may ask for the room details needed to locate the data.</li>
+    </ul>
+
+    <h2>Ads and tracking</h2>
+    <p>Hidden Chat has no advertising and no third-party analytics or tracking SDKs. We do not sell personal data.</p>
+
+    <h2>Children</h2>
+    <p>Hidden Chat is not directed at children under 13. See our <a href="/child-safety.html">Child Safety Standards</a>.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If this policy changes, the updated version will be published on this page with a new “Last updated” date. Material changes will also be noted in the app where practical.</p>
+  </div>
+</main>
+<footer>
+  <a href="/">Home</a>
+  <a href="/privacy.html">Privacy Policy</a>
+  <a href="/terms.html">Terms of Use</a>
+  <a href="/child-safety.html">Child Safety Standards</a>
+</footer>
+</body>
+</html>
