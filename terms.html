@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Terms of Use for Hidden Chat — acceptable use, our end-to-end encrypted moderation model, reporting and blocking.">
 <title>Terms of Use — Hidden Chat</title>
+  <link rel="canonical" href="https://get-hidden-chat.netlify.app/terms.html">
+  <link rel="alternate" hreflang="en" href="https://get-hidden-chat.netlify.app/terms.html?lang=en">
+  <link rel="alternate" hreflang="ur-Latn-PK" href="https://get-hidden-chat.netlify.app/terms.html?lang=ur">
+  <link rel="alternate" hreflang="x-default" href="https://get-hidden-chat.netlify.app/terms.html">
 <meta name="theme-color" content="#f6efe3">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%232dd4bf%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2334d399%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2724%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Crect%20x%3D%2731%27%20y%3D%2744%27%20width%3D%2738%27%20height%3D%2727%27%20rx%3D%276%27%20fill%3D%27%2304231c%27%2F%3E%3Cpath%20d%3D%27M40%2044v-6a10%2010%200%200%201%2020%200v6%27%20fill%3D%27none%27%20stroke%3D%27%2304231c%27%20stroke-width%3D%277%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2757.5%27%20r%3D%274.5%27%20fill%3D%27%232dd4bf%27%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
   /* Hidden Chat legal pages — "Secret Dossier" identity (matches index.html) */
   :root {
@@ -246,55 +252,228 @@
     .site-nav a:hover, footer a:hover { transform: none; }
   }
 
+
+  /* Language toggle (Roman Urdu / English) */
+  .lang-toggle { display: inline-flex; align-items: stretch; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; background: var(--card); box-shadow: 3px 3px 0 var(--ink); flex: 0 0 auto; }
+  .lang-btn { min-height: 44px; padding: 8px 14px; font-family: var(--mono); font-size: 12px; font-weight: 800; letter-spacing: 0.03em; background: transparent; border: 0; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+  .lang-btn + .lang-btn { border-left: 2px solid var(--ink); }
+  .lang-btn.active { background: var(--grad); color: var(--ink); }
+  .lang-btn:hover { background: var(--amber-soft); }
+  .lang-btn.active:hover { background: var(--grad); }
+  .lang-btn:active { transform: translate(1px, 1px); }
+
+  /* Reserved future monetization slot: house tip card for now (see index.html note). */
+  .house-slot { border: 2px dashed var(--ink); border-radius: 14px; background: #efe6d4; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px 16px; position: relative; min-height: 90px; max-width: 728px; margin: 18px auto 0; width: 100%; }
+  .house-slot .house-tip { font-size: 14px; font-weight: 700; color: var(--ink); max-width: 56ch; margin: 0; }
+  .house-slot .house-stamp { position: absolute; top: 6px; right: 10px; font-family: var(--mono); font-size: 9px; font-weight: 900; letter-spacing: 0.1em; color: var(--ink-2); border: 1.5px solid var(--ink-2); border-radius: 4px; padding: 1px 5px; transform: rotate(3deg); }
 </style>
 </head>
 <body>
-<header class="site-header"><a class="brand" href="/"><span class="logo-tile" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M11 9h26a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H24l-8 6v-6h-5a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5z" stroke="#04231c" stroke-width="3.2" stroke-linejoin="round"/><rect x="19" y="19.5" width="10" height="7.5" rx="2" fill="#04231c"/><path d="M21.5 19.5v-2a2.5 2.5 0 0 1 5 0v2" stroke="#04231c" stroke-width="2.6"/><circle cx="24" cy="23.2" r="1.5" fill="#2dd4bf"/></svg></span><span>Hidden <span class="accent-word">Chat</span></span></a><nav class="site-nav" aria-label="Legal pages"><a href="/">Home</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html" aria-current="page">Terms of Use</a><a href="/child-safety.html">Child Safety Standards</a></nav></header>
+<header class="site-header"><a class="brand" href="/"><span class="logo-tile" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M11 9h26a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H24l-8 6v-6h-5a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5z" stroke="#04231c" stroke-width="3.2" stroke-linejoin="round"/><rect x="19" y="19.5" width="10" height="7.5" rx="2" fill="#04231c"/><path d="M21.5 19.5v-2a2.5 2.5 0 0 1 5 0v2" stroke="#04231c" stroke-width="2.6"/><circle cx="24" cy="23.2" r="1.5" fill="#2dd4bf"/></svg></span><span>Hidden <span class="accent-word">Chat</span></span></a><nav class="site-nav" aria-label="Legal pages"><a href="/" data-i18n="nav_home">Home</a><a href="/about.html" data-i18n="nav_about">About</a><a href="/how-it-works.html" data-i18n="nav_how">How it works</a><a href="/faq.html" data-i18n="nav_faq">FAQ</a><a href="/contact.html" data-i18n="nav_contact">Contact</a><a href="/privacy.html" data-i18n="nav_privacy">Privacy Policy</a><a href="/terms.html" aria-current="page" data-i18n="nav_terms">Terms of Use</a><a href="/child-safety.html" data-i18n="nav_child">Child Safety Standards</a></nav><span class="lang-toggle" role="group" aria-label="Language / Zuban"><button type="button" class="lang-btn active" data-lang-btn="ur" aria-pressed="true" onclick="setLanguage('ur')">Roman Urdu</button><button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false" onclick="setLanguage('en')">English</button></span></header>
 <main>
   <div class="card">
-    <p class="eyebrow">Hidden Chat · Legal</p>
-    <h1>Terms of Use</h1>
-    <p class="muted">Last updated: 11 December 2026</p>
-    <p>Hidden Chat is developed by <strong>Muhammad AbuBakar (mrabr381)</strong>. Contact: <a href="mailto:contact@toolenix.com">contact@toolenix.com</a>. By using Hidden Chat — including creating or joining a room or sending any message, voice note, photo or document — you agree to these terms.</p>
+    <p class="eyebrow" data-i18n="eyebrow">Hidden Chat · Legal</p>
+    <h1 data-i18n="h1">Terms of Use</h1>
+    <p class="muted" data-i18n="updated">Last updated: 11 December 2026</p>
+    <p data-i18n-html="intro">Hidden Chat is developed by <strong>Muhammad AbuBakar (mrabr381)</strong>. Contact: <a href="mailto:contact@toolenix.com">contact@toolenix.com</a>. By using Hidden Chat — including creating or joining a room or sending any message, voice note, photo or document — you agree to these terms.</p>
 
-    <h2>Acceptable use</h2>
-    <p>You must not use Hidden Chat to:</p>
+    <h2 data-i18n="h_service">What Hidden Chat is</h2>
+    <p data-i18n="p_service">Hidden Chat is a secret-message tool (a “studio” for hiding encrypted messages inside emojis, sentences and photos). Messages are end-to-end encrypted on your device before they are sent. The operator cannot read, decrypt, or recover your message content or your passwords — by design, that information never reaches the operator in readable form.</p>
+
+    <h2 data-i18n="h_use">Acceptable use</h2>
+    <p data-i18n="p_mustnot">You are solely responsible for the content you create, send and store using Hidden Chat. You must not use Hidden Chat to:</p>
     <ul>
-      <li>Harass, threaten, bully, stalk or intimidate any person.</li>
-      <li>Send or store illegal content, or content that facilitates illegal activity.</li>
-      <li>Create, send, request or store child sexual abuse material (CSAM) or any content that sexually exploits a child. This is zero tolerance: see our <a href="/child-safety.html">Child Safety Standards</a>.</li>
-      <li>Send spam, scams, or unsolicited bulk messages.</li>
-      <li>Impersonate another person in a way intended to deceive or harm.</li>
-      <li>Attempt to break, overload or abuse the service or its infrastructure.</li>
+      <li data-i18n="li_harass">Harass, threaten, bully, stalk or intimidate any person.</li>
+      <li data-i18n="li_illegal">Send or store illegal content, or content that facilitates illegal activity.</li>
+      <li data-i18n-html="li_csam">Create, send, request or store child sexual abuse material (CSAM) or any content that sexually exploits a child. This is zero tolerance: see our <a href="/child-safety.html" data-i18n="nav_child">Child Safety Standards</a>.</li>
+      <li data-i18n="li_spam">Send spam, scams, or unsolicited bulk messages.</li>
+      <li data-i18n="li_impersonate">Impersonate another person in a way intended to deceive or harm.</li>
+      <li data-i18n="li_abuse">Attempt to break, overload or abuse the service or its infrastructure.</li>
+      <li data-i18n="li_fraud">Commit fraud, distribute malware, or deceive others for gain.</li>
+      <li data-i18n="li_rights">Violate the rights of others, including privacy and intellectual-property rights.</li>
+      <li data-i18n="li_circumvent">Circumvent security measures, rate limits, or access controls.</li>
     </ul>
 
-    <h2>How moderation works with end-to-end encryption</h2>
-    <p>Messages in Hidden Chat are encrypted on your device. The server stores ciphertext and cannot read message content, so moderation is based on reports and room-level controls rather than server-side content scanning:</p>
+    <h2 data-i18n="h_mod">How moderation works with end-to-end encryption</h2>
+    <p data-i18n="p_mod">Messages in Hidden Chat are encrypted on your device. The server stores ciphertext and cannot read message content, so moderation is based on reports and room-level controls rather than server-side content scanning:</p>
     <ul>
-      <li><strong>Report.</strong> If you receive objectionable content, you can report the message in the app. A report shares only the evidence you choose to include, and it goes to the room admin for review.</li>
-      <li><strong>Block.</strong> You can block a user in the app. Blocked users' messages are hidden from you.</li>
-      <li><strong>Room admins.</strong> Room owners and admins can remove messages in their rooms and act on reports.</li>
-      <li><strong>Action.</strong> Where abuse is confirmed and it is technically possible, we may remove content, restrict a room, or terminate a room's data. Because accounts are anonymous and content is encrypted, some actions (such as identifying a real-world person) are not possible; we act on what the evidence shows.</li>
+      <li data-i18n-html="li_report"><strong>Report.</strong> If you receive objectionable content, you can report the message in the app. A report shares only the evidence you choose to include, and it goes to the room admin for review.</li>
+      <li data-i18n-html="li_block"><strong>Block.</strong> You can block a user in the app. Blocked users' messages are hidden from you.</li>
+      <li data-i18n-html="li_admins"><strong>Room admins.</strong> Room owners and admins can remove messages in their rooms and act on reports.</li>
+      <li data-i18n-html="li_action"><strong>Action.</strong> Where abuse is confirmed and it is technically possible, we may remove content, restrict a room, or terminate a room's data. Because accounts are anonymous and content is encrypted, some actions (such as identifying a real-world person) are not possible; we act on what the evidence shows.</li>
     </ul>
 
-    <h2>Anonymous use</h2>
-    <p>Hidden Chat does not require a name, email address or phone number. You are responsible for keeping your room passwords safe: if you lose a password, your messages cannot be recovered, including by us.</p>
+    <h2 data-i18n="h_anon">Anonymous use</h2>
+    <p data-i18n="p_anon">Hidden Chat does not require a name, email address or phone number. You are responsible for keeping your room passwords safe: if you lose a password, your messages cannot be recovered, including by us.</p>
 
-    <h2>Service provided as-is</h2>
-    <p>Hidden Chat is provided “as is”, without warranties of any kind. We do not guarantee that the service will always be available, error-free, or that messages will always be delivered. Features that depend on other apps (for example, invisible characters surviving copy-and-paste through another app) may not work everywhere.</p>
+    <h2 data-i18n="h_asis">Service provided as-is</h2>
+    <p data-i18n="p_asis">Hidden Chat is provided “as is”, without warranties of any kind. We do not guarantee that the service will always be available, error-free, or that messages will always be delivered. Features that depend on other apps (for example, invisible characters surviving copy-and-paste through another app) may not work everywhere.</p>
 
-    <h2>Termination</h2>
-    <p>We may restrict or terminate rooms or data where abuse is confirmed and termination is technically possible. You may stop using Hidden Chat at any time and delete your messages in the app.</p>
+    <h2 data-i18n="h_term">Termination</h2>
+    <p data-i18n="p_term">We may restrict or terminate rooms or data where abuse is confirmed and termination is technically possible. You may stop using Hidden Chat at any time and delete your messages in the app.</p>
 
-    <h2>Changes</h2>
-    <p>If these terms change, the updated version will be published on this page with a new “Last updated” date.</p>
+    <h2 data-i18n="h_indemnity">Your responsibility and indemnification</h2>
+    <p data-i18n="p_indemnity">You are responsible for your own use of Hidden Chat and for the content you create or send. You agree to indemnify and hold harmless the operator (Muhammad AbuBakar) from claims, losses and expenses arising from your use of the service, your content, or your violation of these terms or of the law.</p>
+
+    <h2 data-i18n="h_liability">Limitation of liability</h2>
+    <p data-i18n="p_liability">To the maximum extent permitted by law, the operator is not liable for indirect, incidental or consequential damages, or for loss of data, messages or profits, arising from your use of or inability to use Hidden Chat. Nothing in these terms limits liability that cannot be limited under applicable law.</p>
+
+    <h2 data-i18n="h_enforce">Enforcement and lawful requests</h2>
+    <p data-i18n="p_enforce">We may restrict or remove access, and remove content where technically possible, when these terms are violated. We cooperate with lawful requests from authorities. Because messages are end-to-end encrypted, what we can produce is limited to the metadata and reports described in our Privacy Policy — we cannot produce message plaintext or passwords, because we do not have them.</p>
+
+    <h2 data-i18n="h_age">Age requirement</h2>
+    <p data-i18n="p_age">Hidden Chat is intended for adults aged 18 or over (or the age of legal majority in your jurisdiction, if higher). Minors aged 13–17 may use it only with the consent of a parent or guardian where that is lawful. Children under 13 must not use Hidden Chat. See our Child Safety Standards.</p>
+
+    <h2 data-i18n="h_law">Governing law and contact</h2>
+    <p data-i18n-html="p_law">These terms are governed by the laws of Pakistan. For legal or abuse matters, contact: <a href="mailto:contact@toolenix.com">contact@toolenix.com</a>. Nothing on this site is legal advice; for legal questions, consult a qualified lawyer.</p>
+
+    <h2 data-i18n="h_changes">Changes</h2>
+    <p data-i18n="p_changes">If these terms change, the updated version will be published on this page with a new “Last updated” date.</p>
   </div>
+    <!-- Reserved slot (house tip today; future network code goes inside [data-ad-slot] only after the privacy disclosure update) -->
+    <div class="house-slot" data-ad-slot="page"><span class="house-stamp">HIDDEN CHAT</span><p class="house-tip" data-i18n="tip_burn">Tip: Burn-on-read on karein to message parhne ke baad khud delete ho jata hai.</p></div>
 </main>
 <footer>
-  <a href="/">Home</a>
-  <a href="/privacy.html">Privacy Policy</a>
-  <a href="/terms.html">Terms of Use</a>
-  <a href="/child-safety.html">Child Safety Standards</a>
+  <a href="/" data-i18n="nav_home">Home</a>
+  <a href="/about.html" data-i18n="nav_about">About</a>
+  <a href="/how-it-works.html" data-i18n="nav_how">How it works</a>
+  <a href="/faq.html" data-i18n="nav_faq">FAQ</a>
+  <a href="/contact.html" data-i18n="nav_contact">Contact</a>
+  <a href="/privacy.html" data-i18n="nav_privacy">Privacy Policy</a>
+  <a href="/terms.html" data-i18n="nav_terms">Terms of Use</a>
+  <a href="/child-safety.html" data-i18n="nav_child">Child Safety Standards</a>
 </footer>
+
+<script>
+  // Bilingual UI (Roman Urdu + English). Same localStorage key as the app.
+  const STRINGS = {
+    ur: {
+      nav_home: 'Home',
+      nav_privacy: 'Privacy Policy',
+      nav_terms: 'Terms of Use',
+      nav_child: 'Child Safety Standards',
+      eyebrow: 'Hidden Chat · Legal',
+      updated: 'Aakhri update: 11 December 2026',
+      doc_title: 'Terms of Use — Hidden Chat',
+      h1: 'Terms of Use',
+      intro: 'Hidden Chat ko <strong>Muhammad AbuBakar (mrabr381)</strong> ne banaya hai. Rabta: <a href="mailto:contact@toolenix.com">contact@toolenix.com</a>. Hidden Chat istemal karne se — bashamool room banana ya join karna ya koi message, voice note, photo ya document bhejna — aap in terms se ittefaq karte hain.',
+      h_use: 'Qabil-e-qabool istemal',
+      p_mustnot: 'Hidden Chat se jo content aap banate, bhejte aur store karte hain us ke sole zimmedar aap khud hain. Aap Hidden Chat ko in kaamon ke liye istemal nahi kar sakte:',
+      li_harass: 'Kisi shakhs ko harass, threaten, bully, stalk ya intimidate karna.',
+      li_illegal: 'Illegal content bhejna ya store karna, ya aisa content jo illegal activity mein madad de.',
+      li_csam: 'Child sexual abuse material (CSAM) banana, bhejna, maangna ya store karna, ya koi aisa content jo bachay ka jinsi istehsal kare. Is par zero tolerance hai: hamare <a href="/child-safety.html">Child Safety Standards</a> dekhein.',
+      li_spam: 'Spam, scams, ya baghair maange bulk messages bhejna.',
+      li_impersonate: 'Dhokay ya nuqsan ki niyat se kisi doosre shakhs ki naqal karna.',
+      li_abuse: 'Service ya us ke infrastructure ko tornay, overload karne ya abuse karne ki koshish karna.',
+      h_mod: 'End-to-end encryption ke saath moderation kaise kaam karti hai',
+      p_mod: 'Hidden Chat ke messages aap ke device par encrypt hote hain. Server ciphertext store karta hai aur message content parh nahi sakta, is liye moderation server-side content scanning ke bajaye reports aur room-level controls par mabni hai:',
+      li_report: '<strong>Report.</strong> Agar aap ko qabil-e-ehtiraz content mile to aap app mein message report kar sakte hain. Report sirf wahi saboot share karti hai jo aap shamil karna choose karein, aur ye review ke liye room admin ko jati hai.',
+      li_block: '<strong>Block.</strong> Aap app mein kisi user ko block kar sakte hain. Blocked users ke messages aap se chhup jate hain.',
+      li_admins: '<strong>Room admins.</strong> Room owners aur admins app ke Admin Reports panel mein reports review kar sakte hain, reported messages delete kar sakte hain, users block kar sakte hain aur reports dismiss kar sakte hain.',
+      li_action: '<strong>Action.</strong> Jahan abuse confirm ho aur technically mumkin ho, hum content remove kar sakte hain, room restrict kar sakte hain, ya room ka data terminate kar sakte hain. Accounts anonymous hain aur content encrypted hai, is liye kuch actions (maslan, asal duniya ke shakhs ki pehchan) mumkin nahi; hum saboot ke mutabiq action lete hain.',
+      h_anon: 'Anonymous istemal',
+      p_anon: 'Hidden Chat ko naam, email address ya phone number ki zaroorat nahi. Apne room passwords mehfooz rakhna aap ki zimmedari hai: agar password kho jaye to aap ke messages recover nahi ho sakte, hum se bhi nahi.',
+      h_asis: 'Service “as-is” di jati hai',
+      p_asis: 'Hidden Chat “as is” di jati hai, kisi qism ki warranty ke baghair. Hum guarantee nahi dete ke service hamesha available hogi, error-free hogi, ya messages hamesha deliver honge. Jo features doosri apps par munhasir hain (maslan, invisible characters ka doosri app se copy-paste mein bachna) wo har jagah kaam nahi kar sakte.',
+      h_term: 'Termination',
+      p_term: 'Jahan abuse confirm ho aur termination technically mumkin ho, hum rooms ya data restrict ya terminate kar sakte hain. Aap kisi bhi waqt Hidden Chat istemal karna band kar sakte hain aur app mein apne messages delete kar sakte hain.',
+      h_changes: 'Tabdeeliyan',
+      p_changes: 'Agar ye terms tabdeel hon to updated version is page par nayi “Aakhri update” tareekh ke saath publish hogi.',
+      h_service: 'Hidden Chat kya hai',
+      p_service: 'Hidden Chat ek secret-message tool hai (emojis, jumlon aur photos ke andar encrypted messages chupane ka “studio”). Messages bhejne se pehle aap ke device par end-to-end encrypt hote hain. Operator aap ke message content ya passwords ko parh, decrypt ya recover nahi kar sakta — design ke mutabiq ye maloomat operator tak parhne ke qabil shakal mein kabhi pohanchti hi nahi.',
+      li_fraud: 'Fraud karna, malware phailana, ya faide ke liye doosron ko dhoka dena.',
+      li_rights: 'Doosron ke huqooq ki khilaf warzi karna, bashamool privacy aur intellectual-property rights.',
+      li_circumvent: 'Security measures, rate limits, ya access controls ko circumvent karna.',
+      h_indemnity: 'Aap ki zimmedari aur indemnification',
+      p_indemnity: 'Hidden Chat ke apne istemal aur apne banaye ya bheje gaye content ke zimmedar aap khud hain. Aap is baat se ittefaq karte hain ke aap ke service istemal, aap ke content, ya in terms ya qanoon ki khilaf warzi se paida hone wale claims, nuqsanat aur akhrajaat se operator (Muhammad AbuBakar) ko indemnify karenge aur mehfooz rakhenge.',
+      h_liability: 'Liability ki hadd',
+      p_liability: 'Qanoon ki ijazat di gayi zyada se zyada hadd tak, operator Hidden Chat ke istemal ya istemal na kar sakne se paida hone wale indirect, incidental ya consequential damages, ya data, messages ya munafe ke nuqsan ka zimmedar nahi hai. In terms mein koi cheez aisi liability ko mehdood nahi karti jo lagu qanoon ke tehat mehdood na ki ja sakti ho.',
+      h_enforce: 'Enforcement aur qanuni requests',
+      p_enforce: 'Jab in terms ki khilaf warzi ho to hum access restrict ya remove kar sakte hain, aur jahan technically mumkin ho content remove kar sakte hain. Hum authorities ki qanuni requests mein taawun karte hain. Messages end-to-end encrypted hain, is liye jo kuch hum faraham kar sakte hain wo hamari Privacy Policy mein bayan karda metadata aur reports tak mehdood hai — hum message plaintext ya passwords faraham nahi kar sakte, kyunke wo hamare paas hain hi nahi.',
+      h_age: 'Umar ki shart',
+      p_age: 'Hidden Chat 18 saal ya us se zyada umar ke balighon ke liye hai (ya aap ke jurisdiction mein legal majority ki umar, agar zyada ho). 13–17 saal ke minors ise sirf wahan parent ya guardian ki ijazat se istemal kar sakte hain jahan ye qanuni ho. 13 saal se kam umar bachay Hidden Chat istemal nahi kar sakte. Hamare Child Safety Standards dekhein.',
+      h_law: 'Governing law aur rabta',
+      p_law: 'Ye terms Pakistan ke qawaneen ke tehat govern hoti hain. Legal ya abuse matters ke liye rabta karein: <a href="mailto:contact@toolenix.com">contact@toolenix.com</a>. Is site par kuch bhi legal advice nahi hai; qanuni sawalon ke liye qualified lawyer se mashwara karein.',
+      tip_burn: 'Tip: Burn-on-read on karein to message parhne ke baad khud delete ho jata hai.',
+      nav_about: 'Hidden Chat ke baare mein',
+      nav_how: 'Ye kaise kaam karta hai',
+      nav_faq: 'Aksar sawalaat',
+      nav_contact: 'Rabta'
+    },
+    en: {
+      nav_home: 'Home',
+      nav_privacy: 'Privacy Policy',
+      nav_terms: 'Terms of Use',
+      nav_child: 'Child Safety Standards',
+      eyebrow: 'Hidden Chat · Legal',
+      updated: 'Last updated: 11 December 2026',
+      doc_title: 'Terms of Use — Hidden Chat',
+      h1: 'Terms of Use',
+      intro: 'Hidden Chat is developed by <strong>Muhammad AbuBakar (mrabr381)</strong>. Contact: <a href="mailto:contact@toolenix.com">contact@toolenix.com</a>. By using Hidden Chat — including creating or joining a room or sending any message, voice note, photo or document — you agree to these terms.',
+      h_use: 'Acceptable use',
+      p_mustnot: 'You are solely responsible for the content you create, send and store using Hidden Chat. You must not use Hidden Chat to:',
+      li_harass: 'Harass, threaten, bully, stalk or intimidate any person.',
+      li_illegal: 'Send or store illegal content, or content that facilitates illegal activity.',
+      li_csam: 'Create, send, request or store child sexual abuse material (CSAM) or any content that sexually exploits a child. This is zero tolerance: see our <a href="/child-safety.html">Child Safety Standards</a>.',
+      li_spam: 'Send spam, scams, or unsolicited bulk messages.',
+      li_impersonate: 'Impersonate another person in a way intended to deceive or harm.',
+      li_abuse: 'Attempt to break, overload or abuse the service or its infrastructure.',
+      h_mod: 'How moderation works with end-to-end encryption',
+      p_mod: 'Messages in Hidden Chat are encrypted on your device. The server stores ciphertext and cannot read message content, so moderation is based on reports and room-level controls rather than server-side content scanning:',
+      li_report: '<strong>Report.</strong> If you receive objectionable content, you can report the message in the app. A report shares only the evidence you choose to include, and it goes to the room admin for review.',
+      li_block: '<strong>Block.</strong> You can block a user in the app. Blocked users\' messages are hidden from you.',
+      li_admins: '<strong>Room admins.</strong> Room owners and admins can review reports in the app\'s Admin Reports panel, delete reported messages, block users, and dismiss reports.',
+      li_action: '<strong>Action.</strong> Where abuse is confirmed and it is technically possible, we may remove content, restrict a room, or terminate a room\'s data. Because accounts are anonymous and content is encrypted, some actions (such as identifying a real-world person) are not possible; we act on what the evidence shows.',
+      h_anon: 'Anonymous use',
+      p_anon: 'Hidden Chat does not require a name, email address or phone number. You are responsible for keeping your room passwords safe: if you lose a password, your messages cannot be recovered, including by us.',
+      h_asis: 'Service provided as-is',
+      p_asis: 'Hidden Chat is provided “as is”, without warranties of any kind. We do not guarantee that the service will always be available, error-free, or that messages will always be delivered. Features that depend on other apps (for example, invisible characters surviving copy-and-paste through another app) may not work everywhere.',
+      h_term: 'Termination',
+      p_term: 'We may restrict or terminate rooms or data where abuse is confirmed and termination is technically possible. You may stop using Hidden Chat at any time and delete your messages in the app.',
+      h_changes: 'Changes',
+      p_changes: 'If these terms change, the updated version will be published on this page with a new “Last updated” date.',
+      h_service: 'What Hidden Chat is',
+      p_service: 'Hidden Chat is a secret-message tool (a “studio” for hiding encrypted messages inside emojis, sentences and photos). Messages are end-to-end encrypted on your device before they are sent. The operator cannot read, decrypt, or recover your message content or your passwords — by design, that information never reaches the operator in readable form.',
+      li_fraud: 'Commit fraud, distribute malware, or deceive others for gain.',
+      li_rights: 'Violate the rights of others, including privacy and intellectual-property rights.',
+      li_circumvent: 'Circumvent security measures, rate limits, or access controls.',
+      h_indemnity: 'Your responsibility and indemnification',
+      p_indemnity: 'You are responsible for your own use of Hidden Chat and for the content you create or send. You agree to indemnify and hold harmless the operator (Muhammad AbuBakar) from claims, losses and expenses arising from your use of the service, your content, or your violation of these terms or of the law.',
+      h_liability: 'Limitation of liability',
+      p_liability: 'To the maximum extent permitted by law, the operator is not liable for indirect, incidental or consequential damages, or for loss of data, messages or profits, arising from your use of or inability to use Hidden Chat. Nothing in these terms limits liability that cannot be limited under applicable law.',
+      h_enforce: 'Enforcement and lawful requests',
+      p_enforce: 'We may restrict or remove access, and remove content where technically possible, when these terms are violated. We cooperate with lawful requests from authorities. Because messages are end-to-end encrypted, what we can produce is limited to the metadata and reports described in our Privacy Policy — we cannot produce message plaintext or passwords, because we do not have them.',
+      h_age: 'Age requirement',
+      p_age: 'Hidden Chat is intended for adults aged 18 or over (or the age of legal majority in your jurisdiction, if higher). Minors aged 13–17 may use it only with the consent of a parent or guardian where that is lawful. Children under 13 must not use Hidden Chat. See our Child Safety Standards.',
+      h_law: 'Governing law and contact',
+      p_law: 'These terms are governed by the laws of Pakistan. For legal or abuse matters, contact: <a href="mailto:contact@toolenix.com">contact@toolenix.com</a>. Nothing on this site is legal advice; for legal questions, consult a qualified lawyer.',
+      tip_burn: 'Tip: Turn on burn-on-read and a message deletes itself after it is read.',
+      nav_about: 'About',
+      nav_how: 'How it works',
+      nav_faq: 'FAQ',
+      nav_contact: 'Contact'
+    }
+  };
+  let currentLang = 'ur';
+  try { const u = new URLSearchParams(location.search).get('lang'); const s = (u === 'en' || u === 'ur') ? u : localStorage.getItem('stego_lang'); if (s === 'en' || s === 'ur') { currentLang = s; localStorage.setItem('stego_lang', s); } } catch (e) {}
+  function t(key) { return (STRINGS[currentLang] && STRINGS[currentLang][key]) || STRINGS.ur[key] || key; }
+  function applyLanguage(lang) {
+    currentLang = (lang === 'en') ? 'en' : 'ur';
+    document.documentElement.lang = currentLang;
+    document.title = t('doc_title');
+    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+      const on = btn.getAttribute('data-lang-btn') === currentLang;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function setLanguage(lang) {
+    try { localStorage.setItem('stego_lang', lang === 'en' ? 'en' : 'ur'); } catch (e) {}
+    applyLanguage(lang);
+  }
+  window.addEventListener('DOMContentLoaded', () => applyLanguage(currentLang));
+</script>
 </body>
 </html>

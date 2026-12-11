@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Child Safety Standards for Hidden Chat — our published standards prohibiting child sexual abuse and exploitation (CSAE/CSAM), in-app reporting and blocking, and our child-safety contact.">
 <title>Child Safety Standards — Hidden Chat</title>
+  <link rel="canonical" href="https://get-hidden-chat.netlify.app/child-safety.html">
+  <link rel="alternate" hreflang="en" href="https://get-hidden-chat.netlify.app/child-safety.html?lang=en">
+  <link rel="alternate" hreflang="ur-Latn-PK" href="https://get-hidden-chat.netlify.app/child-safety.html?lang=ur">
+  <link rel="alternate" hreflang="x-default" href="https://get-hidden-chat.netlify.app/child-safety.html">
 <meta name="theme-color" content="#f6efe3">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%232dd4bf%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2334d399%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2724%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Crect%20x%3D%2731%27%20y%3D%2744%27%20width%3D%2738%27%20height%3D%2727%27%20rx%3D%276%27%20fill%3D%27%2304231c%27%2F%3E%3Cpath%20d%3D%27M40%2044v-6a10%2010%200%200%201%2020%200v6%27%20fill%3D%27none%27%20stroke%3D%27%2304231c%27%20stroke-width%3D%277%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2757.5%27%20r%3D%274.5%27%20fill%3D%27%232dd4bf%27%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
   /* Hidden Chat legal pages — "Secret Dossier" identity (matches index.html) */
   :root {
@@ -246,45 +252,158 @@
     .site-nav a:hover, footer a:hover { transform: none; }
   }
 
+
+  /* Language toggle (Roman Urdu / English) */
+  .lang-toggle { display: inline-flex; align-items: stretch; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; background: var(--card); box-shadow: 3px 3px 0 var(--ink); flex: 0 0 auto; }
+  .lang-btn { min-height: 44px; padding: 8px 14px; font-family: var(--mono); font-size: 12px; font-weight: 800; letter-spacing: 0.03em; background: transparent; border: 0; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+  .lang-btn + .lang-btn { border-left: 2px solid var(--ink); }
+  .lang-btn.active { background: var(--grad); color: var(--ink); }
+  .lang-btn:hover { background: var(--amber-soft); }
+  .lang-btn.active:hover { background: var(--grad); }
+  .lang-btn:active { transform: translate(1px, 1px); }
+
+  /* Reserved future monetization slot: house tip card for now (see index.html note). */
+  .house-slot { border: 2px dashed var(--ink); border-radius: 14px; background: #efe6d4; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px 16px; position: relative; min-height: 90px; max-width: 728px; margin: 18px auto 0; width: 100%; }
+  .house-slot .house-tip { font-size: 14px; font-weight: 700; color: var(--ink); max-width: 56ch; margin: 0; }
+  .house-slot .house-stamp { position: absolute; top: 6px; right: 10px; font-family: var(--mono); font-size: 9px; font-weight: 900; letter-spacing: 0.1em; color: var(--ink-2); border: 1.5px solid var(--ink-2); border-radius: 4px; padding: 1px 5px; transform: rotate(3deg); }
 </style>
 </head>
 <body>
-<header class="site-header"><a class="brand" href="/"><span class="logo-tile" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M11 9h26a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H24l-8 6v-6h-5a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5z" stroke="#04231c" stroke-width="3.2" stroke-linejoin="round"/><rect x="19" y="19.5" width="10" height="7.5" rx="2" fill="#04231c"/><path d="M21.5 19.5v-2a2.5 2.5 0 0 1 5 0v2" stroke="#04231c" stroke-width="2.6"/><circle cx="24" cy="23.2" r="1.5" fill="#2dd4bf"/></svg></span><span>Hidden <span class="accent-word">Chat</span></span></a><nav class="site-nav" aria-label="Legal pages"><a href="/">Home</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><a href="/child-safety.html" aria-current="page">Child Safety Standards</a></nav></header>
+<header class="site-header"><a class="brand" href="/"><span class="logo-tile" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M11 9h26a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H24l-8 6v-6h-5a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5z" stroke="#04231c" stroke-width="3.2" stroke-linejoin="round"/><rect x="19" y="19.5" width="10" height="7.5" rx="2" fill="#04231c"/><path d="M21.5 19.5v-2a2.5 2.5 0 0 1 5 0v2" stroke="#04231c" stroke-width="2.6"/><circle cx="24" cy="23.2" r="1.5" fill="#2dd4bf"/></svg></span><span>Hidden <span class="accent-word">Chat</span></span></a><nav class="site-nav" aria-label="Legal pages"><a href="/" data-i18n="nav_home">Home</a><a href="/about.html" data-i18n="nav_about">About</a><a href="/how-it-works.html" data-i18n="nav_how">How it works</a><a href="/faq.html" data-i18n="nav_faq">FAQ</a><a href="/contact.html" data-i18n="nav_contact">Contact</a><a href="/privacy.html" data-i18n="nav_privacy">Privacy Policy</a><a href="/terms.html" data-i18n="nav_terms">Terms of Use</a><a href="/child-safety.html" aria-current="page" data-i18n="nav_child">Child Safety Standards</a></nav><span class="lang-toggle" role="group" aria-label="Language / Zuban"><button type="button" class="lang-btn active" data-lang-btn="ur" aria-pressed="true" onclick="setLanguage('ur')">Roman Urdu</button><button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false" onclick="setLanguage('en')">English</button></span></header>
 <main>
   <div class="card">
-    <p class="eyebrow">Hidden Chat · Legal</p>
-    <h1>Child Safety Standards</h1>
-    <p class="muted">Last updated: 11 December 2026</p>
-    <p>Hidden Chat is developed by <strong>Muhammad AbuBakar (mrabr381)</strong>. These are our published standards against child sexual abuse and exploitation (CSAE). They apply to everyone who uses Hidden Chat, in every room, without exception.</p>
+    <p class="eyebrow" data-i18n="eyebrow">Hidden Chat · Legal</p>
+    <h1 data-i18n="h1">Child Safety Standards</h1>
+    <p class="muted" data-i18n="updated">Last updated: 11 December 2026</p>
+    <p data-i18n-html="intro">Hidden Chat is developed by <strong>Muhammad AbuBakar (mrabr381)</strong>. These are our published standards against child sexual abuse and exploitation (CSAE). They apply to everyone who uses Hidden Chat, in every room, without exception.</p>
 
-    <h2>Our standard</h2>
+    <h2 data-i18n="h_standard">Our standard</h2>
     <ul>
-      <li>Child sexual abuse material (CSAM) is strictly prohibited. Creating, sending, requesting, storing or sharing CSAM through Hidden Chat is forbidden.</li>
-      <li>Any sexual content involving a child, any attempt to groom, solicit or sexually exploit a child, and any content that endangers a child is strictly prohibited.</li>
-      <li>Hidden Chat is not directed at children under 13, and children under 13 must not use it.</li>
+      <li data-i18n="li_csam">Child sexual abuse material (CSAM) is strictly prohibited. Creating, sending, requesting, storing or sharing CSAM through Hidden Chat is forbidden.</li>
+      <li data-i18n="li_groom">Any sexual content involving a child, any attempt to groom, solicit or sexually exploit a child, and any content that endangers a child is strictly prohibited.</li>
+      <li data-i18n="li_age">Hidden Chat is not directed at children under 13, and children under 13 must not use it.</li>
     </ul>
 
-    <h2>Reporting and blocking in the app</h2>
+    <h2 data-i18n="h_reporting">Reporting and blocking in the app</h2>
     <ul>
-      <li><strong>Report:</strong> any user can report a message in the app. A report goes to the room admin and includes only the evidence the reporter chooses to share.</li>
-      <li><strong>Block:</strong> any user can block another user in the app so that person's messages are hidden from them.</li>
-      <li>Room owners and admins can remove reported messages in their rooms.</li>
+      <li data-i18n-html="li_report"><strong>Report:</strong> any user can report a message in the app. A report goes to the room admin and includes only the evidence the reporter chooses to share.</li>
+      <li data-i18n-html="li_block"><strong>Block:</strong> any user can block another user in the app so that person's messages are hidden from them.</li>
+      <li data-i18n="li_admins">Room owners and admins can remove reported messages in their rooms.</li>
     </ul>
-    <p>If you believe a child is in immediate danger, contact your local emergency services or law enforcement first, then report to us.</p>
+    <p data-i18n="p_danger">If you believe a child is in immediate danger, contact your local emergency services or law enforcement first, then report to us.</p>
 
-    <h2>Action on actual knowledge</h2>
-    <p>When we obtain actual knowledge of CSAM or child sexual exploitation connected with Hidden Chat, we will act promptly: remove the content where technically possible, restrict or terminate the room involved, and report confirmed CSAM to the National Center for Missing &amp; Exploited Children (NCMEC) or the relevant regional authority, as applicable. We comply with applicable child-safety laws and cooperate with lawful requests from authorities.</p>
-    <p>Because messages are end-to-end encrypted, we cannot scan message content on the server. Our enforcement is therefore driven by user reports, the evidence reporters share, and room-admin action — which is why reporting matters.</p>
+    <h2 data-i18n="h_action">Action on actual knowledge</h2>
+    <p data-i18n="p_action">When we obtain actual knowledge of CSAM or child sexual exploitation connected with Hidden Chat, we will act promptly: remove the content where technically possible, restrict or terminate the room involved, and report confirmed CSAM to the National Center for Missing &amp; Exploited Children (NCMEC) or the relevant regional authority, as applicable. We comply with applicable child-safety laws and cooperate with lawful requests from authorities.</p>
+    <p data-i18n="p_e2e">Because messages are end-to-end encrypted, we cannot scan message content on the server. Our enforcement is therefore driven by user reports, the evidence reporters share, and room-admin action — which is why reporting matters.</p>
 
-    <h2>Child-safety contact</h2>
-    <p>Our designated child-safety point of contact is: <a href="mailto:contact@toolenix.com">contact@toolenix.com</a>. Google Play and users can use this address for child-safety notifications and reports.</p>
+    <h2 data-i18n="h_age">Age policy</h2>
+    <p data-i18n="p_age">Hidden Chat is intended for adults aged 18 or over (or the age of legal majority in the user's jurisdiction, if higher). Minors aged 13–17 may use it only with the consent of a parent or guardian where that is lawful. Children under 13 must not use Hidden Chat, and accounts or rooms found to be used by a child under 13 will be restricted where technically possible.</p>
+
+    <h2 data-i18n="h_contact">Child-safety contact</h2>
+    <p data-i18n-html="p_contact">Our designated child-safety point of contact is: <a href="mailto:contact@toolenix.com">contact@toolenix.com</a>. Google Play and users can use this address for child-safety notifications and reports.</p>
   </div>
+    <!-- Reserved slot (house tip today; future network code goes inside [data-ad-slot] only after the privacy disclosure update) -->
+    <div class="house-slot" data-ad-slot="page"><span class="house-stamp">HIDDEN CHAT</span><p class="house-tip" data-i18n="tip_burn">Tip: Burn-on-read on karein to message parhne ke baad khud delete ho jata hai.</p></div>
 </main>
 <footer>
-  <a href="/">Home</a>
-  <a href="/privacy.html">Privacy Policy</a>
-  <a href="/terms.html">Terms of Use</a>
-  <a href="/child-safety.html">Child Safety Standards</a>
+  <a href="/" data-i18n="nav_home">Home</a>
+  <a href="/about.html" data-i18n="nav_about">About</a>
+  <a href="/how-it-works.html" data-i18n="nav_how">How it works</a>
+  <a href="/faq.html" data-i18n="nav_faq">FAQ</a>
+  <a href="/contact.html" data-i18n="nav_contact">Contact</a>
+  <a href="/privacy.html" data-i18n="nav_privacy">Privacy Policy</a>
+  <a href="/terms.html" data-i18n="nav_terms">Terms of Use</a>
+  <a href="/child-safety.html" data-i18n="nav_child">Child Safety Standards</a>
 </footer>
+
+<script>
+  // Bilingual UI (Roman Urdu + English). Same localStorage key as the app.
+  const STRINGS = {
+    ur: {
+      nav_home: 'Home',
+      nav_privacy: 'Privacy Policy',
+      nav_terms: 'Terms of Use',
+      nav_child: 'Child Safety Standards',
+      eyebrow: 'Hidden Chat · Legal',
+      updated: 'Aakhri update: 11 December 2026',
+      doc_title: 'Child Safety Standards — Hidden Chat',
+      h1: 'Child Safety Standards',
+      intro: 'Hidden Chat ko <strong>Muhammad AbuBakar (mrabr381)</strong> ne banaya hai. Ye child sexual abuse and exploitation (CSAE) ke khilaf hamare published standards hain. Ye Hidden Chat istemal karne wale har shakhs par, har room mein, baghair kisi istisna ke lagu hote hain.',
+      h_standard: 'Hamara standard',
+      li_csam: 'Child sexual abuse material (CSAM) sakhti se mana hai. Hidden Chat ke zariye CSAM banana, bhejna, maangna, store karna ya share karna mana hai.',
+      li_groom: 'Bachay se mutaliq koi jinsi content, bachay ko groom, solicit ya jinsi tor par exploit karne ki koi koshish, aur koi aisa content jo bachay ko khatre mein dale, sakhti se mana hai.',
+      li_age: 'Hidden Chat 13 saal se kam umar bachon ke liye nahi hai, aur 13 saal se kam umar bachay ise istemal nahi kar sakte.',
+      h_reporting: 'App mein reporting aur blocking',
+      li_report: '<strong>Report:</strong> koi bhi user app mein message report kar sakta hai. Report room admin ko jati hai aur is mein sirf wahi saboot shamil hota hai jo reporter share karna choose kare.',
+      li_block: '<strong>Block:</strong> koi bhi user app mein doosre user ko block kar sakta hai taake us shakhs ke messages us se chhup jayein.',
+      li_admins: 'Room owners aur admins app ke Admin Reports panel mein reports review karke reported messages delete kar sakte hain, users block kar sakte hain aur reports dismiss kar sakte hain.',
+      p_danger: 'Agar aap ko lagay ke koi bacha fori khatre mein hai to pehle apni local emergency services ya law enforcement se rabta karein, phir humein report karein.',
+      h_action: 'Asal maloomat par action',
+      p_action: 'Jab humein Hidden Chat se jurray CSAM ya child sexual exploitation ki asal maloomat milti hai to hum fori action lenge: jahan technically mumkin ho content remove karenge, mutaliqa room restrict ya terminate karenge, aur confirm CSAM ko National Center for Missing &amp; Exploited Children (NCMEC) ya mutaliqa regional authority ko report karenge, jo bhi lagu ho. Hum lagu child-safety laws ki pabandi karte hain aur authorities ki qanuni requests mein taawun karte hain.',
+      p_e2e: 'Messages end-to-end encrypted hain, is liye hum server par message content scan nahi kar sakte. Hamari enforcement is liye user reports, reporters ke share kiye gaye saboot, aur room-admin action par mabni hai — yahi wajah hai ke reporting ahem hai.',
+      h_contact: 'Child-safety rabta',
+      p_contact: 'Hamara designated child-safety point of contact hai: <a href="mailto:contact@toolenix.com">contact@toolenix.com</a>. Google Play aur users child-safety notifications aur reports ke liye ye address istemal kar sakte hain.',
+      h_age: 'Umar ki policy',
+      p_age: 'Hidden Chat 18 saal ya us se zyada umar ke balighon ke liye hai (ya user ke jurisdiction mein legal majority ki umar, agar zyada ho). 13–17 saal ke minors ise sirf wahan parent ya guardian ki ijazat se istemal kar sakte hain jahan ye qanuni ho. 13 saal se kam umar bachay Hidden Chat istemal nahi kar sakte, aur jahan technically mumkin ho, 13 saal se kam umar bachay ke istemal mein paye gaye accounts ya rooms restrict kar diye jayenge.',
+      tip_burn: 'Tip: Burn-on-read on karein to message parhne ke baad khud delete ho jata hai.',
+      nav_about: 'Hidden Chat ke baare mein',
+      nav_how: 'Ye kaise kaam karta hai',
+      nav_faq: 'Aksar sawalaat',
+      nav_contact: 'Rabta'
+    },
+    en: {
+      nav_home: 'Home',
+      nav_privacy: 'Privacy Policy',
+      nav_terms: 'Terms of Use',
+      nav_child: 'Child Safety Standards',
+      eyebrow: 'Hidden Chat · Legal',
+      updated: 'Last updated: 11 December 2026',
+      doc_title: 'Child Safety Standards — Hidden Chat',
+      h1: 'Child Safety Standards',
+      intro: 'Hidden Chat is developed by <strong>Muhammad AbuBakar (mrabr381)</strong>. These are our published standards against child sexual abuse and exploitation (CSAE). They apply to everyone who uses Hidden Chat, in every room, without exception.',
+      h_standard: 'Our standard',
+      li_csam: 'Child sexual abuse material (CSAM) is strictly prohibited. Creating, sending, requesting, storing or sharing CSAM through Hidden Chat is forbidden.',
+      li_groom: 'Any sexual content involving a child, any attempt to groom, solicit or sexually exploit a child, and any content that endangers a child is strictly prohibited.',
+      li_age: 'Hidden Chat is not directed at children under 13, and children under 13 must not use it.',
+      h_reporting: 'Reporting and blocking in the app',
+      li_report: '<strong>Report:</strong> any user can report a message in the app. A report goes to the room admin and includes only the evidence the reporter chooses to share.',
+      li_block: '<strong>Block:</strong> any user can block another user in the app so that person\'s messages are hidden from them.',
+      li_admins: 'Room owners and admins can review reports in the app\'s Admin Reports panel, delete reported messages, block users, and dismiss reports.',
+      p_danger: 'If you believe a child is in immediate danger, contact your local emergency services or law enforcement first, then report to us.',
+      h_action: 'Action on actual knowledge',
+      p_action: 'When we obtain actual knowledge of CSAM or child sexual exploitation connected with Hidden Chat, we will act promptly: remove the content where technically possible, restrict or terminate the room involved, and report confirmed CSAM to the National Center for Missing &amp; Exploited Children (NCMEC) or the relevant regional authority, as applicable. We comply with applicable child-safety laws and cooperate with lawful requests from authorities.',
+      p_e2e: 'Because messages are end-to-end encrypted, we cannot scan message content on the server. Our enforcement is therefore driven by user reports, the evidence reporters share, and room-admin action — which is why reporting matters.',
+      h_contact: 'Child-safety contact',
+      p_contact: 'Our designated child-safety point of contact is: <a href="mailto:contact@toolenix.com">contact@toolenix.com</a>. Google Play and users can use this address for child-safety notifications and reports.',
+      h_age: 'Age policy',
+      p_age: 'Hidden Chat is intended for adults aged 18 or over (or the age of legal majority in the user’s jurisdiction, if higher). Minors aged 13–17 may use it only with the consent of a parent or guardian where that is lawful. Children under 13 must not use Hidden Chat, and accounts or rooms found to be used by a child under 13 will be restricted where technically possible.',
+      tip_burn: 'Tip: Turn on burn-on-read and a message deletes itself after it is read.',
+      nav_about: 'About',
+      nav_how: 'How it works',
+      nav_faq: 'FAQ',
+      nav_contact: 'Contact'
+    }
+  };
+  let currentLang = 'ur';
+  try { const u = new URLSearchParams(location.search).get('lang'); const s = (u === 'en' || u === 'ur') ? u : localStorage.getItem('stego_lang'); if (s === 'en' || s === 'ur') { currentLang = s; localStorage.setItem('stego_lang', s); } } catch (e) {}
+  function t(key) { return (STRINGS[currentLang] && STRINGS[currentLang][key]) || STRINGS.ur[key] || key; }
+  function applyLanguage(lang) {
+    currentLang = (lang === 'en') ? 'en' : 'ur';
+    document.documentElement.lang = currentLang;
+    document.title = t('doc_title');
+    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+      const on = btn.getAttribute('data-lang-btn') === currentLang;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function setLanguage(lang) {
+    try { localStorage.setItem('stego_lang', lang === 'en' ? 'en' : 'ur'); } catch (e) {}
+    applyLanguage(lang);
+  }
+  window.addEventListener('DOMContentLoaded', () => applyLanguage(currentLang));
+</script>
 </body>
 </html>

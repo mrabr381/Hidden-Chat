@@ -1,10 +1,17 @@
-const CACHE_NAME = 'hidden-chat-v7';
+const CACHE_NAME = 'hidden-chat-v10';
 const ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
   '/assets/icon-192.png',
   '/assets/icon-512.png',
+  '/about.html',
+  '/how-it-works.html',
+  '/faq.html',
+  '/contact.html',
+  '/privacy.html',
+  '/terms.html',
+  '/child-safety.html',
 ];
 
 self.addEventListener('install', (event) => {

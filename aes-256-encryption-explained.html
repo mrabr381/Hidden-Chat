@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="What AES-256-GCM encryption is, why banks and governments use it, and how Hidden Chat uses it to protect your messages.">
+<title>AES-256 Encryption Explained in Simple Words</title>
+  <link rel="canonical" href="https://get-hidden-chat.netlify.app/aes-256-encryption-explained.html">
+  <link rel="alternate" hreflang="en" href="https://get-hidden-chat.netlify.app/aes-256-encryption-explained.html?lang=en">
+  <link rel="alternate" hreflang="ur-Latn-PK" href="https://get-hidden-chat.netlify.app/aes-256-encryption-explained.html?lang=ur">
+  <link rel="alternate" hreflang="x-default" href="https://get-hidden-chat.netlify.app/aes-256-encryption-explained.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AES-256 Encryption Explained in Simple Words">
+<meta property="og:description" content="What AES-256-GCM encryption is, why banks and governments use it, and how Hidden Chat uses it to protect your messages.">
+<meta property="og:url" content="https://get-hidden-chat.netlify.app/aes-256-encryption-explained.html">
+<meta property="og:image" content="https://get-hidden-chat.netlify.app/assets/screenshot.png">
+<meta name="theme-color" content="#f6efe3">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AES-256 Encryption Explained",
+  "description": "AES-256-GCM in simple words.",
+  "author": {
+    "@type": "Person",
+    "name": "Muhammad AbuBakar Azam"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Hidden Chat"
+  },
+  "mainEntityOfPage": "https://get-hidden-chat.netlify.app/aes-256-encryption-explained.html"
+}
+</script>
+<style>
+  /* Hidden Chat legal pages — "Secret Dossier" identity (matches index.html) */
+  :root {
+    color-scheme: light;
+    --paper: #f6efe3;
+    --card: #fffdf8;
+    --ink: #1c1917;
+    --ink-2: #292524;
+    --text: #1c1917;
+    --text-2: #292524;
+    --text-muted: #57534e;
+    --coral: #ff4d5e;
+    --coral-deep: #c2203a;
+    --amber: #ffb340;
+    --amber-soft: #ffe9b8;
+    --grad: linear-gradient(135deg, #ff4d5e 0%, #ff7a59 55%, #ffb340 100%);
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scrollbar-width: thin; scrollbar-color: rgba(28,25,23,.35) transparent; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(28,25,23,.32); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+  ::selection { background: var(--amber); color: var(--ink); }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(900px 480px at 50% -160px, rgba(255, 179, 64, 0.28), transparent 62%),
+      radial-gradient(700px 520px at 92% 6%, rgba(255, 77, 94, 0.13), transparent 60%),
+      radial-gradient(rgba(28, 25, 23, 0.07) 1px, transparent 1.3px),
+      var(--paper);
+    background-size: auto, auto, 22px 22px, auto;
+    color: var(--text-2);
+    line-height: 1.7;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 7px;
+    z-index: 45;
+    pointer-events: none;
+    background: repeating-linear-gradient(45deg, var(--coral) 0 16px, var(--amber) 16px 32px, var(--ink) 32px 48px);
+    border-bottom: 2px solid var(--ink);
+  }
+  a { color: var(--coral-deep); text-underline-offset: 3px; }
+  a:hover { color: #a4132c; }
+  :focus-visible { outline: 3px solid #e0334a; outline-offset: 2px; border-radius: 4px; }
+  .site-header {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 26px 16px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    min-height: 44px;
+  }
+  .brand .accent-word {
+    color: #d92b3f;
+    text-shadow: 2px 2px 0 rgba(255, 179, 64, 0.95);
+  }
+  .logo-tile {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: var(--grad);
+    border: 2px solid var(--ink);
+    display: grid;
+    place-items: center;
+    box-shadow: 3px 3px 0 var(--ink);
+    transform: rotate(-3deg);
+    flex: 0 0 auto;
+  }
+  .logo-tile svg { width: 26px; height: 26px; display: block; }
+  .logo-tile svg path { stroke: #1c1917; }
+  .logo-tile svg rect { fill: #1c1917; }
+  .logo-tile svg circle { fill: #fff7e8; }
+  .site-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    background: var(--card);
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background .14s ease, transform .14s ease, box-shadow .14s ease;
+  }
+  .site-nav a:hover { background: var(--amber-soft); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+  .site-nav a[aria-current="page"] { background: var(--grad); color: var(--ink); font-weight: 800; }
+  main { max-width: 800px; margin: 0 auto; padding: 22px 16px 8px; }
+  .card {
+    position: relative;
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 20px;
+    box-shadow: 6px 6px 0 var(--ink);
+    padding: 32px 34px;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 30px;
+    width: 96px;
+    height: 20px;
+    background: rgba(255, 179, 64, 0.55);
+    border: 1px dashed rgba(28, 25, 23, 0.35);
+    transform: rotate(-2deg);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .card::after {
+    content: "OFFICIAL COPY";
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: var(--coral-deep);
+    border: 2px solid var(--coral-deep);
+    border-radius: 5px;
+    padding: 4px 9px 4px 11px;
+    transform: rotate(5deg);
+    opacity: 0.92;
+    pointer-events: none;
+    background: rgba(255, 253, 248, 0.65);
+  }
+  .eyebrow {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--coral-deep);
+    background: var(--amber-soft);
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    box-shadow: 2px 2px 0 var(--ink);
+    padding: 3px 9px;
+    transform: rotate(-1deg);
+    margin-bottom: 12px;
+  }
+  h1 { font-size: 30px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.18; color: var(--ink); margin-bottom: 6px; padding-right: 128px; }
+  h1::after {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--grad);
+    border: 1px solid var(--ink);
+    margin-top: 12px;
+  }
+  h2 {
+    font-size: 17.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 28px 0 8px;
+    padding-left: 12px;
+    border-left: 5px solid var(--coral);
+    line-height: 1.35;
+  }
+  p, li { font-size: 15.5px; max-width: 70ch; }
+  p { margin: 8px 0; }
+  ul { padding-left: 22px; margin: 8px 0; }
+  li { margin: 6px 0; }
+  li::marker { color: var(--coral-deep); }
+  strong { color: var(--ink); }
+  .muted { color: var(--text-muted); font-size: 13.5px; }
+  footer {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 16px 42px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    background: var(--card);
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background .14s ease, transform .14s ease, box-shadow .14s ease;
+  }
+  footer a:hover { background: var(--amber-soft); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+  @media (max-width: 640px) {
+    .site-header { padding: 20px 12px 4px; }
+    main { padding: 16px 12px 4px; }
+    .card { padding: 24px 19px; border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); }
+    .card::after { top: 12px; right: 12px; font-size: 8.5px; padding: 3px 7px 3px 9px; }
+    h1 { font-size: 24px; padding-right: 104px; }
+    p, li { font-size: 15px; }
+    footer { padding: 16px 12px 34px; }
+    footer a { flex: 1 1 140px; justify-content: center; min-height: 44px; }
+    .site-nav a { min-height: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    .site-nav a:hover, footer a:hover { transform: none; }
+  }
+
+
+  /* Language toggle (Roman Urdu / English) */
+  .lang-toggle { display: inline-flex; align-items: stretch; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; background: var(--card); box-shadow: 3px 3px 0 var(--ink); flex: 0 0 auto; }
+  .lang-btn { min-height: 44px; padding: 8px 14px; font-family: var(--mono); font-size: 12px; font-weight: 800; letter-spacing: 0.03em; background: transparent; border: 0; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+  .lang-btn + .lang-btn { border-left: 2px solid var(--ink); }
+  .lang-btn.active { background: var(--grad); color: var(--ink); }
+  .lang-btn:hover { background: var(--amber-soft); }
+  .lang-btn.active:hover { background: var(--grad); }
+  .lang-btn:active { transform: translate(1px, 1px); }
+
+  /* Reserved future monetization slot: house tip card for now (see index.html note). */
+  .house-slot { border: 2px dashed var(--ink); border-radius: 14px; background: #efe6d4; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px 16px; position: relative; min-height: 90px; max-width: 728px; margin: 18px auto 0; width: 100%; }
+  .house-slot .house-tip { font-size: 14px; font-weight: 700; color: var(--ink); max-width: 56ch; margin: 0; }
+  .house-slot .house-stamp { position: absolute; top: 6px; right: 10px; font-family: var(--mono); font-size: 9px; font-weight: 900; letter-spacing: 0.1em; color: var(--ink-2); border: 1.5px solid var(--ink-2); border-radius: 4px; padding: 1px 5px; transform: rotate(3deg); }
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/"><span class="logo-tile" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M11 9h26a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H24l-8 6v-6h-5a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5z" stroke="#04231c" stroke-width="3.2" stroke-linejoin="round"/><rect x="19" y="19.5" width="10" height="7.5" rx="2" fill="#04231c"/><path d="M21.5 19.5v-2a2.5 2.5 0 0 1 5 0v2" stroke="#04231c" stroke-width="2.6"/><circle cx="24" cy="23.2" r="1.5" fill="#2dd4bf"/></svg></span><span>Hidden <span class="accent-word">Chat</span></span></a><nav class="site-nav" aria-label="Site pages"><a href="/" data-i18n="nav_home">Home</a><a href="/about.html" data-i18n="nav_about">About</a><a href="/how-it-works.html" data-i18n="nav_how">How it works</a><a href="/faq.html" data-i18n="nav_faq">FAQ</a><a href="/contact.html" data-i18n="nav_contact">Contact</a><a href="/privacy.html" data-i18n="nav_privacy">Privacy Policy</a><a href="/terms.html" data-i18n="nav_terms">Terms of Use</a><a href="/child-safety.html" data-i18n="nav_child">Child Safety Standards</a></nav><span class="lang-toggle" role="group" aria-label="Language / Zuban"><button type="button" class="lang-btn active" data-lang-btn="ur" aria-pressed="true" onclick="setLanguage('ur')">Roman Urdu</button><button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false" onclick="setLanguage('en')">English</button></span></header>
+<main>
+<article>
+    <h1 data-i18n="h1">AES-256 encryption in simple words</h1>
+    <p data-i18n-html="p_intro">When you use a banking app or type a password into a secure website, <strong>AES</strong> is often working behind the scenes. It is the most trusted encryption standard in the world — and Hidden Chat uses it to lock your messages.</p>
+    <h2 data-i18n="h2_what">What AES is</h2>
+    <p data-i18n="p_what">AES stands for Advanced Encryption Standard. It is a method of transforming data with a key so that, without the key, the data looks meaningless. With the right key, the data returns to its original form. AES became a standard in 2001 and today protects banks, governments, and the systems of major technology companies.</p>
+    <h2 data-i18n="h2_256">What "256" means</h2>
+    <p data-i18n="p_256">256 is the key length in bits. A 256-bit key has so many possible combinations (2 to the power of 256) that trying them all is practically impossible — every computer on Earth working together could not finish in billions of years. That is why AES-256 is sometimes called "military-grade", although we do not use that phrase as marketing — it is simply a strong, well-tested standard.</p>
+    <h2 data-i18n="h2_gcm">What GCM adds</h2>
+    <p data-i18n="p_gcm">AES locks the data; GCM (Galois/Counter Mode) also seals it. If even one bit of the encrypted data changes — by accident or on purpose — GCM detects it immediately and the message will not open. This guarantees that the message received is exactly the message that was sent.</p>
+    <h2 data-i18n="h2_pass">How a password becomes a key</h2>
+    <p data-i18n="p_pass">Your password does not become the key directly. Hidden Chat uses a method called PBKDF2, which processes the password 210,000 times to build a strong key. This makes password-guessing attempts very slow. Every message also carries a random salt and IV, so two messages sent with the same password still look completely different.</p>
+    <h2 data-i18n="h2_use">How Hidden Chat uses it</h2>
+    <p data-i18n-html="p_use">In Hidden Chat, every message is encrypted on your device with AES-256-GCM, then hidden inside an emoji or photo. The password never reaches the server, so we cannot read your messages. Read <a href="/how-it-works.html">how it works</a> for details, or <a href="/">try the app</a>.</p>
+</article>
+    <!-- Reserved slot (house tip today; future network code goes inside [data-ad-slot] only after the privacy disclosure update) -->
+    <div class="house-slot" data-ad-slot="page"><span class="house-stamp">HIDDEN CHAT</span><p class="house-tip" data-i18n="tip_burn">Tip: Turn on burn-on-read and a message deletes itself after it is read.</p></div>
+</main>
+<footer>
+  <a href="/" data-i18n="nav_home">Home</a>
+  <a href="/about.html" data-i18n="nav_about">About</a>
+  <a href="/how-it-works.html" data-i18n="nav_how">How it works</a>
+  <a href="/faq.html" data-i18n="nav_faq">FAQ</a>
+  <a href="/contact.html" data-i18n="nav_contact">Contact</a>
+  <a href="/privacy.html" data-i18n="nav_privacy">Privacy Policy</a>
+  <a href="/terms.html" data-i18n="nav_terms">Terms of Use</a>
+  <a href="/child-safety.html" data-i18n="nav_child">Child Safety Standards</a>
+</footer>
+<script>
+  const STRINGS = {
+    ur: {
+      nav_home: 'Home',
+      nav_about: 'Hidden Chat ke baare mein',
+      nav_how: 'Ye kaise kaam karta hai',
+      nav_faq: 'Aksar sawalaat',
+      nav_contact: 'Rabta',
+      nav_privacy: 'Privacy Policy',
+      nav_terms: 'Terms of Use',
+      nav_child: 'Child Safety Standards',
+      tip_burn: 'Tip: Burn-on-read on karein to message parhne ke baad khud delete ho jata hai.',
+      doc_title: 'AES-256 encryption aasaan alfaaz mein samjhaya gaya',
+      h1: 'AES-256 encryption aasaan alfaaz mein',
+      p_intro: 'Jab aap bank app istemal karte hain ya kisi secure website par password dalte hain, to pas-e-parda aksar <strong>AES</strong> kaam kar raha hota hai. Ye duniya ka sab se zyada bharosa kiya jaane wala encryption standard hai — aur Hidden Chat aap ke messages ko isi se band karta hai.',
+      h2_what: 'AES kya hai',
+      p_what: 'AES ka matlab hai Advanced Encryption Standard. Ye ek tareeqa hai data ko ek key (chaabi) se is tarah badalne ka ke key ke baghair data be-maani lagay. Sahi key se data wapas asal shakal mein aa jata hai. AES ko 2001 mein standard banaya gaya tha aur aaj ye banks, governments aur bari tech companies ke systems ki hifazat karta hai.',
+      h2_256: '"256" ka matlab',
+      p_256: '256 key ki lambai hai bits mein. 256-bit key ke mumkin combinations itne zyada hain (2 ki power 256) ke tamam combinations azmana amlan na-mumkin hai — duniya ke tamam computers mil kar bhi arabon saal mein khatam nahi kar sakte. Isi liye AES-256 ko "military-grade" kaha jata hai, halanke hum ye lafz marketing ke liye istemal nahi karte — ye sirf ek mazboot, azmaya hua standard hai.',
+      h2_gcm: 'GCM kya hai',
+      p_gcm: 'AES data ko band karta hai, GCM (Galois/Counter Mode) us ke saath ek mohar bhi lagata hai. Agar encrypted data mein ek bit bhi badal jaye — ghalti se ya jaan boojh kar — to GCM foran pakar leta hai aur message khulta hi nahi. Is se ye yakeen rehta hai ke jo message mila hai, wahi bheja gaya tha.',
+      h2_pass: 'Password se key kaise banti hai',
+      p_pass: 'Aap ka password seedha key nahi banta. Hidden Chat PBKDF2 naam ka tareeqa istemal karta hai jo password ko 210,000 dafa process karke ek mazboot key banata hai. Is se password guess karne ki koshishain bohat sust ho jati hain. Har message ke saath ek random salt aur IV bhi jata hai, taake ek hi password se bheje gaye do messages bhi bilkul mukhtalif nazar aayein.',
+      h2_use: 'Hidden Chat mein istemal',
+      p_use: 'Hidden Chat mein har message aap ke device par AES-256-GCM se encrypt hota hai, phir emoji ya photo mein chhupaya jata hai. Password kabhi server par nahi jata, is liye hum aap ke messages parh hi nahi sakte. Tafseel ke liye <a href="/how-it-works.html">ye kaise kaam karta hai</a> parhein ya <a href="/">app azmayein</a>.'
+    },
+    en: {
+      nav_home: 'Home',
+      nav_about: 'About',
+      nav_how: 'How it works',
+      nav_faq: 'FAQ',
+      nav_contact: 'Contact',
+      nav_privacy: 'Privacy Policy',
+      nav_terms: 'Terms of Use',
+      nav_child: 'Child Safety Standards',
+      tip_burn: 'Tip: Turn on burn-on-read and a message deletes itself after it is read.',
+      doc_title: 'AES-256 Encryption Explained in Simple Words',
+      h1: 'AES-256 encryption in simple words',
+      p_intro: 'When you use a banking app or type a password into a secure website, <strong>AES</strong> is often working behind the scenes. It is the most trusted encryption standard in the world — and Hidden Chat uses it to lock your messages.',
+      h2_what: 'What AES is',
+      p_what: 'AES stands for Advanced Encryption Standard. It is a method of transforming data with a key so that, without the key, the data looks meaningless. With the right key, the data returns to its original form. AES became a standard in 2001 and today protects banks, governments, and the systems of major technology companies.',
+      h2_256: 'What "256" means',
+      p_256: '256 is the key length in bits. A 256-bit key has so many possible combinations (2 to the power of 256) that trying them all is practically impossible — every computer on Earth working together could not finish in billions of years. That is why AES-256 is sometimes called "military-grade", although we do not use that phrase as marketing — it is simply a strong, well-tested standard.',
+      h2_gcm: 'What GCM adds',
+      p_gcm: 'AES locks the data; GCM (Galois/Counter Mode) also seals it. If even one bit of the encrypted data changes — by accident or on purpose — GCM detects it immediately and the message will not open. This guarantees that the message received is exactly the message that was sent.',
+      h2_pass: 'How a password becomes a key',
+      p_pass: 'Your password does not become the key directly. Hidden Chat uses a method called PBKDF2, which processes the password 210,000 times to build a strong key. This makes password-guessing attempts very slow. Every message also carries a random salt and IV, so two messages sent with the same password still look completely different.',
+      h2_use: 'How Hidden Chat uses it',
+      p_use: 'In Hidden Chat, every message is encrypted on your device with AES-256-GCM, then hidden inside an emoji or photo. The password never reaches the server, so we cannot read your messages. Read <a href="/how-it-works.html">how it works</a> for details, or <a href="/">try the app</a>.'
+    }
+  };
+  let currentLang = 'ur';
+  try { const u = new URLSearchParams(location.search).get('lang'); const s = (u === 'en' || u === 'ur') ? u : localStorage.getItem('stego_lang'); if (s === 'en' || s === 'ur') { currentLang = s; localStorage.setItem('stego_lang', s); } } catch (e) {}
+  function t(key) { return (STRINGS[currentLang] && STRINGS[currentLang][key]) || STRINGS.ur[key] || key; }
+  function applyLanguage(lang) {
+    currentLang = (lang === 'en') ? 'en' : 'ur';
+    document.documentElement.lang = currentLang;
+    document.title = t('doc_title');
+    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+      const on = btn.getAttribute('data-lang-btn') === currentLang;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function setLanguage(lang) {
+    try { localStorage.setItem('stego_lang', lang === 'en' ? 'en' : 'ur'); } catch (e) {}
+    applyLanguage(lang);
+  }
+  window.addEventListener('DOMContentLoaded', () => applyLanguage(currentLang));
+</script>
+</body>
+</html>

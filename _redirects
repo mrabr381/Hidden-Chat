@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects (inert on Netlify).
+# When a custom domain is connected, uncomment to force www -> apex:
+# https://www.gethiddenchat.com/* https://gethiddenchat.com/:splat 301
