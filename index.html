@@ -1,29 +1,86 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur-Latn-PK">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://firebaseappcheck.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://content-firebaseappcheck.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://your-project-id-default-rtdb.firebaseio.com" crossorigin>
   <link rel="preconnect" href="https://www.google.com" crossorigin>
-  <title>Hidden Chat — Encrypted Emoji Steganography Messenger</title>
-  <meta name="description" content="Hide encrypted messages inside emojis and photos. AES-256-GCM secret message studio with private rooms, decoy passwords and burn-on-read.">
-  <meta property="og:title" content="Hidden Chat — Encrypted, not just hidden">
-  <meta property="og:description" content="Hide encrypted messages inside emojis and photos. AES-256-GCM secret message studio with private rooms, decoy passwords and burn-on-read.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://get-hidden-chat.netlify.app/">
-  <meta property="og:image" content="assets/screenshot.png">
+  <title>Hidden Chat — Emoji mein chhupe encrypted messages</title>
+  <meta name="description" content="Emoji aur photo ke andar encrypted secret messages chhupayein. AES-256-GCM secret message studio: private rooms, decoy password aur burn-on-read.">
   <!-- Canonical domain: get-hidden-chat.netlify.app -->
   <link rel="canonical" href="https://get-hidden-chat.netlify.app/">
   <link rel="alternate" hreflang="en" href="https://get-hidden-chat.netlify.app/?lang=en">
-  <link rel="alternate" hreflang="ur-Latn-PK" href="https://get-hidden-chat.netlify.app/?lang=ur">
+  <link rel="alternate" hreflang="ur-Latn-PK" href="https://get-hidden-chat.netlify.app/">
   <link rel="alternate" hreflang="x-default" href="https://get-hidden-chat.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hidden Chat">
+<meta property="og:title" content="Hidden Chat — Emoji mein chhupe encrypted messages">
+<meta property="og:description" content="Emoji aur photo ke andar encrypted secret messages chhupayein. AES-256-GCM secret message studio: private rooms, decoy password aur burn-on-read.">
+<meta property="og:url" content="https://get-hidden-chat.netlify.app/">
+<meta property="og:image" content="https://get-hidden-chat.netlify.app/assets/screenshot.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="1000">
+<meta property="og:image:alt" content="Hidden Chat app jismein emoji ke andar chhupa encrypted message nazar aa raha hai">
+<meta property="og:locale" content="ur_PK">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hidden Chat — Emoji mein chhupe encrypted messages">
+<meta name="twitter:description" content="Emoji aur photo ke andar encrypted secret messages chhupayein. AES-256-GCM secret message studio: private rooms, decoy password aur burn-on-read.">
+<meta name="twitter:image" content="https://get-hidden-chat.netlify.app/assets/screenshot.png">
+<meta name="twitter:image:alt" content="Hidden Chat app jismein emoji ke andar chhupa encrypted message nazar aa raha hai">
   <meta name="robots" content="index,follow">
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Hidden Chat","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon-v2.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Hidden Chat",
+  "description": "Hide encrypted messages inside emojis and photos. AES-256-GCM secret message studio with private rooms, decoy passwords and burn-on-read.",
+  "url": "https://get-hidden-chat.netlify.app/",
+  "image": "https://get-hidden-chat.netlify.app/assets/screenshot.png",
+  "inLanguage": [
+    "en",
+    "ur-Latn-PK"
+  ],
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires a modern web browser with JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Muhammad AbuBakar Azam"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Hidden Chat",
+    "url": "https://get-hidden-chat.netlify.app/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://get-hidden-chat.netlify.app/assets/icon-512-v2.png"
+    }
+  },
+  "featureList": [
+    "AES-256-GCM encryption on device",
+    "Hide messages in emojis and photos",
+    "Password-protected live rooms",
+    "Decoy passwords",
+    "Burn-on-read messages"
+  ]
+}
+</script>
   <meta name="theme-color" content="#f6efe3">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32-v2.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16-v2.png">
   <style>
     /* ============================================================
        Hidden Chat — "Secret Dossier" identity
@@ -130,6 +187,8 @@
       flex-direction: column;
       gap: 18px;
     }
+    .container > main { display: flex; flex-direction: column; gap: 18px; width: 100%; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     a { color: var(--coral-deep); }
     :focus-visible {
       outline: 3px solid #e0334a;
@@ -250,6 +309,8 @@
       border: 1px solid var(--ink);
       flex: 0 0 auto;
     }
+    #installHelpModal { z-index: 90; }
+    .install-btn.installed { background: var(--card); color: var(--ink-2); cursor: default; box-shadow: 2px 2px 0 var(--ink); }
     .install-btn {
       cursor: pointer;
       font-family: var(--mono);
@@ -1542,16 +1603,18 @@
        access to message content (E2E claim must stay intact). */
     .house-slot { border: 2px dashed var(--ink); border-radius: 14px; background: var(--paper-2, #efe6d4); display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px 16px; position: relative; }
     .house-slot .house-tip { font-size: 14px; font-weight: 700; color: var(--ink); max-width: 56ch; }
-    .house-slot .house-stamp { position: absolute; top: 6px; right: 10px; font-family: var(--mono); font-size: 9px; font-weight: 900; letter-spacing: 0.1em; color: var(--ink-2); border: 1.5px solid var(--ink-2); border-radius: 4px; padding: 1px 5px; transform: rotate(3deg); }
+    .house-slot .house-stamp { position: absolute; top: 6px; right: 10px; background: var(--paper-2, #efe6d4); font-family: var(--mono); font-size: 9px; font-weight: 900; letter-spacing: 0.1em; color: var(--ink-2); border: 1.5px solid var(--ink-2); border-radius: 4px; padding: 1px 5px; transform: rotate(3deg); }
     .slot-leaderboard { min-height: 90px; max-width: 728px; margin: 0 auto; width: 100%; }
     .slot-mobile { display: none; }
     .slot-sidebar { display: none; }
     @media (max-width: 640px) {
       .slot-leaderboard { display: none; }
       .slot-mobile { display: flex; min-height: 60px; width: 100%; }
+      /* Stamp sits in its own reserved top row — tip text starts below it. */
+      .house-slot { padding: 30px 16px 14px; z-index: 0; }
     }
     @media (min-width: 1680px) {
-      .slot-sidebar { display: flex; position: fixed; right: 18px; top: 130px; width: 300px; min-height: 250px; z-index: 5; }
+      .slot-sidebar { display: flex; position: fixed; right: 18px; top: 130px; width: 300px; min-height: 250px; z-index: 5; padding-top: 30px; }
     }
     #bootSplash { position: fixed; inset: 0; z-index: 200; background: var(--paper); background-image: radial-gradient(rgba(28,25,23,0.07) 1.2px, transparent 1.4px); background-size: 18px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; transition: opacity 0.25s ease; }
     #bootSplash.hide { opacity: 0; pointer-events: none; }
@@ -1598,6 +1661,7 @@
     @media (max-width: 640px) {
       body { padding: 24px 12px 36px; font-size: 15px; }
       .container { gap: 14px; }
+      .container > main { gap: 14px; }
       header.brand-card { padding: 19px; border-radius: 18px; gap: 13px; box-shadow: 5px 5px 0 var(--ink); }
       header.brand-card::after { top: 12px; right: 12px; font-size: 10px; padding: 3px 7px 3px 9px; }
       .brand-top { padding-right: 104px; }
@@ -1639,6 +1703,7 @@
       .seo-footer h2 { font-size: 20px; }
       .site-footer { padding: 16px 8px; }
       .footer-pill { flex: 1 1 150px; }
+      .footer-legal a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
       .lightbox-bar { border-radius: 18px; }
       .input-row > input { flex-basis: 130px; }
       /* Chat-first mobile layout: feed scrolls on its own, composer sticks
@@ -1655,20 +1720,47 @@
       .chat-topbar.join-collapsed .grid-3,
       .chat-topbar.join-collapsed #adminClaimPanel,
       .chat-topbar.join-collapsed #adminSecretPanel { display: none !important; }
-      #chatPanel.active { display: flex; flex-direction: column; height: calc(100vh - 78px); height: calc(100svh - 78px); min-height: 300px; overflow: hidden; }
+      /* Panel height leaves room for the sticky tabs (top ~86px) plus its
+         own 5px hard shadow, so the composer bottom never sits under the
+         viewport edge or the house slot that follows the panel. */
+      #chatPanel.active { display: flex; flex-direction: column; height: calc(100svh - 94px); height: calc(100dvh - 94px); min-height: 300px; overflow: hidden; z-index: 1; }
+      #chatPanel { padding: 8px; gap: 6px; }
       #chatPanel .panel-head { display: none; }
-      .chat-topbar { flex: none; max-height: 30dvh; overflow-y: auto; }
+      .chat-topbar { flex: none; max-height: 44dvh; overflow-y: auto; padding: 8px; gap: 6px; }
       .chat-topbar label { display: none; }
-      .chat-topbar .grid-3 { grid-template-columns: 1fr 1fr; gap: 8px; }
-      .chat-topbar .grid-3 > div:last-child { grid-column: span 2; }
-      .strip-actions .btn-sm { flex: 1 1 30%; }
-      #chatPanel { gap: 8px; }
-      .chat-feed { flex: 1 1 auto; height: auto; min-height: 60px; }
+      .chat-status-strip { gap: 6px; padding-bottom: 8px; }
+      .strip-group { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
+      .strip-group > * { flex: 0 0 auto; }
+      .strip-actions { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
+      .strip-actions .btn-sm { flex: 0 0 auto; }
+      .chat-topbar .grid-3 { grid-template-columns: 1fr; gap: 4px; }
+      .chat-topbar .grid-3 > div:last-child { grid-column: auto; }
+      .chat-topbar .input-row { flex-wrap: nowrap; }
+      .chat-topbar .input-row > input { flex: 1 1 auto; min-width: 0; }
+      .chat-topbar .input-row .btn-sm { flex: 0 0 auto; }
+      #passwordStrengthHint { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11.5px; }
+      .admin-claim-panel { padding: 8px 10px; }
+      .admin-claim-panel .status-msg:empty { display: none; }
+      /* Pre-join: room actions, the admin-claim panel, "load older" and
+         the typing strip are meaningless before a room is joined and
+         steal height from the feed/composer — hide until body.room-joined
+         (added by joinRoom). The claim panel reappears post-join when the
+         Room toggle expands the join fields. */
+      body:not(.room-joined) .strip-actions,
+      body:not(.room-joined) #adminClaimPanel,
+      body:not(.room-joined) #chatPanel .center-row,
+      body:not(.room-joined) #chatPanel .typing-strip { display: none; }
+      .chat-feed { flex: 1 1 0%; height: auto; min-height: 0; }
+      /* safe center: empty-state centres when it fits, top-aligns (never
+         clips its first line) when the feed is shorter than the card. */
+      .chat-feed:has(.chat-empty) { justify-content: safe center; }
+      .chat-empty { margin: 0 auto; flex: none; padding: 6px 10px; font-size: 12px; line-height: 1.45; }
+      .chat-empty::before { font-size: 14px; margin-bottom: 0; }
       .typing-strip { flex: none; }
-      .chat-composer { flex: none; padding: 8px; box-shadow: 4px 4px 0 var(--ink); }
-      .mobile-composer-tools { margin-bottom: 6px; }
-      .composer-row { gap: 6px; }
-      .composer-row .status-msg { max-height: 32px; overflow: hidden; }
+      .chat-composer { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: 6px 8px; gap: 5px; z-index: 2; box-shadow: 4px 4px 0 var(--ink); }
+      .mobile-composer-tools { margin-bottom: 0; }
+      .composer-row { gap: 6px; position: sticky; bottom: 0; background: var(--card); z-index: 3; padding-top: 4px; }
+      .composer-row .status-msg { max-height: 30px; overflow: hidden; font-size: 11px; line-height: 1.35; }
       .attach-bar { margin-top: 4px; }
       .mobile-composer-tools { display: flex; gap: 8px; margin-bottom: 8px; }
       .mobile-tool-btn { flex: 1; min-height: 44px; font-family: var(--mono); font-size: 12.5px; font-weight: 800; background: var(--card); color: var(--ink); border: 2px solid var(--ink); border-radius: 10px; box-shadow: 2px 2px 0 var(--ink); cursor: pointer; }
@@ -1682,10 +1774,17 @@
       .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
       .mobile-sheet-close { display: inline-flex; min-height: 44px; align-items: center; font-family: var(--mono); font-size: 12px; font-weight: 800; background: var(--card); border: 2px solid var(--ink); border-radius: 10px; padding: 6px 12px; cursor: pointer; }
       #composerInputsGrid label { display: none; }
-      #composerInputsGrid { gap: 8px; }
+      /* Secret and cover inputs stack full-width so placeholders and
+         typed values stay readable at 390px. */
+      #composerInputsGrid { display: grid; grid-template-columns: 1fr; gap: 6px; }
+      #coverInputColumn .input-row { flex-wrap: nowrap; }
+      #chatCoverInput { min-width: 0; }
       .center-row { flex: none; }
-      .attach-bar { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
-      .attach-bar .mini-btn { flex: 0 0 auto; }
+      /* Attach buttons wrap in a 3-column grid — every button fully
+         visible and tappable, nothing cut off at the right edge. */
+      .attach-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; overflow: visible; padding-bottom: 0; }
+      .attach-bar .mini-btn { min-height: 44px; white-space: normal; line-height: 1.25; padding: 6px 4px; font-size: 12px; }
+      .attach-bar .media-badge { grid-column: 1 / -1; }
       .composer-row .status-msg { font-size: 11.5px; }
       #sendChatBtn { min-height: 48px; }
       .typing-strip { min-height: 18px; }
@@ -1698,11 +1797,20 @@
       .composer-row .status-msg { display: none; }
       .chat-feed { min-height: 60px; }
       .attach-bar { display: none; }
-      .chat-composer.options-open .attach-bar { display: flex; }
+      .chat-composer.options-open .attach-bar { display: grid; }
+      #chatSecretInput::placeholder, #chatCoverInput::placeholder { font-size: 12px; }
       .chat-topbar { max-height: 22dvh; padding: 8px; }
       .chat-feed { min-height: 40px; }
+      /* Keyboard height: secret+cover share one row so the feed keeps
+         a usable height; attach spans full width when Options is open. */
       #composerInputsGrid { grid-template-columns: 1fr 1fr; gap: 6px; }
-      .chat-composer { padding: 6px; }
+      #composerInputsGrid > div:first-child { display: contents; }
+      #chatSecretInput { grid-row: 1; grid-column: 1; min-width: 0; }
+      #coverInputColumn { grid-row: 1; grid-column: 2; min-width: 0; }
+      #chatAttachBar { grid-row: 2; grid-column: 1 / -1; }
+      #chatDuressDrawer { grid-row: 3; grid-column: 1 / -1; }
+      #chatPanel { padding: 6px; }
+      .chat-composer { padding: 4px 6px; }
       .mobile-composer-tools { margin-bottom: 4px; }
       .composer-row { margin-top: 4px; gap: 4px; }
       #coverInputColumn .input-row { flex-wrap: nowrap; }
@@ -1710,6 +1818,8 @@
       .center-row { display: none; }
       #myUidBadge, .room-count { display: none; }
       .chat-feed { min-height: 30px; }
+      .chat-empty { padding: 4px 8px; font-size: 11px; line-height: 1.4; }
+      .chat-empty::before { display: none; }
     }
     @media (max-width: 480px) {
       .tab-btn { font-size: 11.5px; }
@@ -1743,8 +1853,12 @@
 <body>
 <div id="bootSplash" aria-hidden="true"><div class="boot-seal"><span>TOP<br>SECRET</span></div><div class="boot-word">Hidden Chat</div><div class="boot-bar"><i></i></div></div>
 <script>
-  // Boot splash: hide as soon as the app UI is ready, hard-capped at 800ms.
+  // Boot splash: minimum ~1500ms display from first paint (owner order
+  // 2026-12-12: the old 800ms cap hid it before it could be seen), then a
+  // smooth 250ms fade. Content loads underneath; interaction is unblocked
+  // the moment the fade starts (pointer-events: none on .hide).
   (function () {
+    var startedAt = Date.now();
     var hidden = false;
     function hideSplash() {
       if (hidden) return; hidden = true;
@@ -1753,8 +1867,17 @@
       el.classList.add('hide');
       setTimeout(function () { el.remove(); }, 300);
     }
-    setTimeout(hideSplash, 800);
-    window.addEventListener('DOMContentLoaded', function () { setTimeout(hideSplash, 60); });
+    function scheduleHide() {
+      var wait = Math.max(0, 1500 - (Date.now() - startedAt));
+      setTimeout(hideSplash, wait);
+    }
+    // Hard cap so a slow parse can never trap the user behind the splash.
+    setTimeout(hideSplash, 3000);
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', scheduleHide);
+    } else {
+      scheduleHide();
+    }
   })();
 </script>
 
@@ -1764,13 +1887,13 @@
       <div class="brand-lockup">
         <span class="logo-tile" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M11 9h26a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H24l-8 6v-6h-5a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5z" stroke="#04231c" stroke-width="3.2" stroke-linejoin="round"/><rect x="19" y="19.5" width="10" height="7.5" rx="2" fill="#04231c"/><path d="M21.5 19.5v-2a2.5 2.5 0 0 1 5 0v2" stroke="#04231c" stroke-width="2.6"/><circle cx="24" cy="23.2" r="1.5" fill="#2dd4bf"/></svg></span>
         <div class="brand-text">
-          <h1>Hidden <span class="accent-word">Chat</span></h1>
+          <h1>Hidden <span class="accent-word">Chat</span><span class="visually-hidden" data-i18n="h1_suffix"> — emoji mein chhupe encrypted messages ka messenger</span></h1>
           <p class="tagline" data-i18n="tagline">Normal emojis aur jumlon ke andar chup kar secret password-protected chat karein</p>
         </div>
       </div>
-      <button type="button" id="pwaInstallBtn" class="sec-pill install-btn" style="display:none;" onclick="installPwaApp()" data-i18n="install_app">📲 Install App</button>
     </div>
     <div class="security-pills">
+      <button type="button" id="pwaInstallBtn" class="sec-pill install-btn" onclick="installPwaApp()" data-i18n="install_app">📲 App Install karein</button>
       <span class="sec-pill" data-i18n="pill_encryption">🔐 Password-Locked Encryption</span>
       <span class="sec-pill" data-i18n="pill_strong">🔐 Strong Password Lock</span>
       <span class="sec-pill" data-i18n="pill_invite">🕵️ Invite-Only Private Rooms</span>
@@ -1778,6 +1901,7 @@
     </div>
   </header>
 
+  <main>
   <div class="tabs">
     <button class="tab-btn active" id="tabBtnChat" onclick="switchTab('chat')" data-i18n="tab_chat">💬 Live Stego Chat</button>
     <button class="tab-btn" id="tabBtnEncode" onclick="switchTab('encode')" data-i18n="tab_encode">🔒 Encoder (Inject Data)</button>
@@ -1795,6 +1919,7 @@
     <div class="chat-topbar">
       <div class="chat-status-strip">
         <div class="strip-group">
+          <button type="button" id="pwaInstallBtnChat" class="sec-pill install-btn" onclick="installPwaApp()" data-i18n="install_app">📲 App Install karein</button>
           <span id="dbModeBadge" class="badge local" data-i18n="badge_local">Local Demo — messages sirf is device par</span>
           <span class="room-count" id="roomCountInfo" data-i18n-html="room_none">Room: <strong>—</strong></span>
           <span id="myUidBadge" class="uid-tag" data-i18n-title="uid_title" title="Har device ka apna unique ID tag hota hai taake same Nickname par bhi mix-up na ho">ID: #----</span>
@@ -1803,8 +1928,8 @@
         <div class="strip-actions">
           <button class="action-btn btn-secondary btn-sm" onclick="togglePanicMode()" id="panicBtn" data-i18n-title="panic_title" title="Shortcut: Esc key" data-i18n="panic_reveal">👁️ Reveal Mode: ON</button>
           <button class="action-btn btn-secondary btn-sm" onclick="toggleTabBlurShield()" id="blurShieldBtn" data-i18n-title="blur_title" title="Tab switch ya minimize karne par screen khud blur ho jayegi" data-i18n="blur_on">🛡️ Auto-Blur: ON</button>
-          <button class="action-btn btn-secondary btn-sm" onclick="openInviteModal()" data-i18n-title="invite_title" title="Zero-knowledge room invite link & visual matrix share karein" data-i18n="invite_btn">🔗 Invite</button>
-          <button class="action-btn btn-secondary btn-sm" onclick="openCustomNodeModal()" data-i18n-title="custom_title" title="Connect to a friend's custom Firebase server or reset to default" data-i18n="custom_btn">🌐 Custom Server</button>
+          <button class="action-btn btn-secondary btn-sm" onclick="openInviteModal()" data-i18n-title="invite_title" title="🔗 Zero-Knowledge Room Invite" data-i18n="invite_btn">🔗 Invite</button>
+          <button class="action-btn btn-secondary btn-sm" onclick="openCustomNodeModal()" data-i18n-title="custom_title" title="🌐 Connect Custom Firebase Node (Optional)" data-i18n="custom_btn">🌐 Custom Server</button>
           <button class="action-btn btn-secondary btn-sm" onclick="hideRoomLocally()" data-i18n-title="clearview_title" title="Sirf aapki screen se chat chupaye (baqi users ki chat delete nahi hogi)" data-i18n="clearview_btn">🧹 Clear My View</button>
           <button class="action-btn btn-secondary btn-sm mobile-room-toggle" onclick="toggleJoinFields()" data-i18n="mobile_room">🏠 Room</button>
           <button class="action-btn btn-danger btn-sm" onclick="clearChatRoom()" data-i18n-title="clearroom_title" title="Database se sab users ke liye room history delete karein" data-i18n="clearroom_btn">🗑️ Clear Room</button>
@@ -1819,8 +1944,8 @@
         <div>
           <label for="chatRoom" data-i18n="roomid_label">Room ID (Shared Group/1-on-1):</label>
           <div class="input-row">
-            <input type="text" id="chatRoom" value="" maxlength="64" autocomplete="off" data-i18n-placeholder="roomid_ph" placeholder="Room ID likhein ya random banayein">
-            <button class="action-btn btn-secondary btn-sm" onclick="makeRandomRoomId()" data-i18n-title="random_room_title" title="Random Room ID banayein" data-i18n="random_room_btn">🎲 Random Room ID</button>
+            <input type="text" id="chatRoom" value="" maxlength="64" autocomplete="off" data-i18n-placeholder="roomid_ph" placeholder="Room ID">
+            <button class="action-btn btn-secondary btn-sm" onclick="makeRandomRoomId()" data-i18n-title="random_room_title" title="Random Room ID banayein" data-i18n="random_room_btn">🎲 Random</button>
             <button class="action-btn btn-secondary btn-sm" onclick="joinRoom()" data-i18n="join_btn">Join</button>
           </div>
         </div>
@@ -1848,8 +1973,8 @@
       <div id="adminClaimPanel" class="admin-claim-panel">
         <label for="adminClaimInput" data-i18n="admin_claim_label">Admin Secret (doosre device par Admin claim karne ke liye):</label>
         <div class="input-row">
-          <input type="password" id="adminClaimInput" maxlength="128" autocomplete="off" data-i18n-placeholder="admin_claim_ph" placeholder="Admin Secret yahan paste karein">
-          <button class="action-btn btn-secondary btn-sm" onclick="claimRoomAdmin()" data-i18n="admin_claim_btn">Admin claim karein</button>
+          <input type="password" id="adminClaimInput" maxlength="128" autocomplete="off" data-i18n-placeholder="admin_claim_ph" placeholder="Admin Secret likhein">
+          <button class="action-btn btn-secondary btn-sm" onclick="claimRoomAdmin()" data-i18n="admin_claim_btn">Claim</button>
         </div>
         <div id="adminClaimStatus" class="status-msg"></div>
       </div>
@@ -1911,11 +2036,11 @@
       <div class="grid-2" id="composerInputsGrid">
         <div>
           <label for="chatSecretInput" id="chatMainInputLabel" data-i18n="secret_label">Secret Message (Chupa Hua Message):</label>
-          <input type="text" id="chatSecretInput" maxlength="4000" autocomplete="off" data-i18n-placeholder="secret_ph" placeholder="Asli secret baat yahan likhein..." onkeydown="handleChatKey(event)" oninput="notifyUserTyping()">
+          <input type="text" id="chatSecretInput" maxlength="4000" autocomplete="off" data-i18n-placeholder="secret_ph" placeholder="Secret yahan likhein..." onkeydown="handleChatKey(event)" oninput="notifyUserTyping()">
           <div class="attach-bar" id="chatAttachBar">
             <input type="file" id="chatImageInput" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none;" onchange="handleChatImageSelect(event)">
             <input type="file" id="chatDocInput" accept=".pdf,.txt,.zip,.doc,.docx,.csv,.json" style="display:none;" onchange="handleChatDocSelect(event)">
-            <button type="button" class="mini-btn" onclick="document.getElementById('chatImageInput').click()" data-i18n="attach_photo_btn">🖼️ Inject Secret Photo in Emoji</button>
+            <button type="button" class="mini-btn" onclick="document.getElementById('chatImageInput').click()" data-i18n="attach_photo_btn">🖼️ Secret Photo</button>
             <button type="button" class="mini-btn" id="voiceRecBtn" onclick="toggleVoiceRecording()" data-i18n-title="voice_title" title="15s tak encrypted voice note record karein" data-i18n="voice_btn_label">🎙️ Voice Note</button>
             <button type="button" class="mini-btn" onclick="document.getElementById('chatDocInput').click()" data-i18n-title="secret_file_title" title="Secret PDF, TXT, ya ZIP file emoji mein chupayein" data-i18n="secret_file_btn">📄 Secret File</button>
             <button type="button" class="mini-btn" id="burnModeBtn" onclick="toggleBurnMode()" data-i18n-title="burn_title" title="Pehli dafa parhne ke baad delete ho jayega (receiver ke device par)" data-i18n="burn_off">🔥 Burn: OFF</button>
@@ -1937,14 +2062,14 @@
         <div id="coverInputColumn">
           <label for="chatCoverInput" data-i18n="cover_label">Visible Cover Emoji / Innocuous Text:</label>
           <div class="input-row">
-            <input type="text" id="chatCoverInput" value="[🤖] Aaj mausam kafi acha hai!" maxlength="240" autocomplete="off" data-i18n-placeholder="cover_ph" placeholder="Cover emoji ya normal jumla...">
+            <input type="text" id="chatCoverInput" value="[🤖] Aaj mausam kafi acha hai!" maxlength="240" autocomplete="off" data-i18n-placeholder="cover_ph" placeholder="Cover emoji / jumla...">
             <button class="action-btn btn-secondary btn-sm" onclick="cycleRandomCover()" data-i18n-title="random_cover_title" title="Random innocent cover text or emoji">🎲</button>
           </div>
         </div>
       </div>
       <div class="composer-row">
-        <div id="chatStatus" class="status-msg" data-i18n="chat_status_default">Offline users jab bhi online aayenge, pichli chat history khud sync aur decrypt ho jayegi.</div>
-        <button class="action-btn" id="sendChatBtn" onclick="sendChatMessage()" data-i18n="send_btn">🚀 Encrypt & Send Stego Message</button>
+        <div id="chatStatus" class="status-msg" data-i18n="chat_status_default">Offline users online aate hi chat history sync ho jayegi.</div>
+        <button class="action-btn" id="sendChatBtn" onclick="sendChatMessage()" data-i18n="send_btn">🚀 Encrypt &amp; Send Stego Message</button>
       </div>
     </div>
   </div>
@@ -2008,10 +2133,10 @@
       <div class="emoji-picker" id="emojiPicker"></div>
     </div>
 
-    <button class="action-btn" onclick="handleEncode()" data-i18n="enc_btn">🔒 Encrypt & Inject into Emoji</button>
+    <button class="action-btn" onclick="handleEncode()" data-i18n="enc_btn">🔒 Encrypt &amp; Inject into Emoji</button>
 
     <div>
-      <label for="encodedOutput" data-i18n="enc_result_label">Resulting Carrier (WhatsApp & Web Safe — password ho to encrypted):</label>
+      <label for="encodedOutput" data-i18n="enc_result_label">Resulting Carrier (WhatsApp &amp; Web Safe — password ho to encrypted):</label>
       <textarea id="encodedOutput" rows="2" readonly data-i18n-placeholder="enc_result_ph" placeholder="Output yahan display hoga..."></textarea>
       <div class="btn-row">
         <button class="action-btn btn-secondary" onclick="copyOutput('encodedOutput', 'encodeStatus')" data-i18n="copy_result_btn">📋 Copy Result</button>
@@ -2036,13 +2161,11 @@
       <div>
         <label for="decodePassword" data-i18n="dec_pass_label">Decryption Password (If password-protected):</label>
         <input type="password" id="decodePassword" data-i18n-placeholder="dec_pass_ph" placeholder="Agar password lagaya tha to yahan likhein...">
-        <p class="field-hint" data-i18n="dec_hint">
-          App format — asal hifazat ke liye password lazmi hai. Bina password wala message sirf encoding hai, koi bhi decode kar sakta hai.
-        </p>
+        <p class="field-hint" data-i18n="dec_hint">App format — asal hifazat ke liye password lazmi hai. Bina password wala message sirf encoding hai, koi bhi decode kar sakta hai.</p>
       </div>
     </div>
 
-    <button class="action-btn" onclick="handleDecode()" data-i18n="dec_btn">🔓 Extract & Decrypt Hidden Text</button>
+    <button class="action-btn" onclick="handleDecode()" data-i18n="dec_btn">🔓 Extract &amp; Decrypt Hidden Text</button>
 
     <div>
       <label for="decodedOutput" data-i18n="dec_out_label">Extracted Secret Text / Media:</label>
@@ -2062,7 +2185,7 @@
       <div id="decodedImageWrap" class="mt-8" style="display:none;">
         <div class="stego-img-card">
           <span id="decodedImageMeta" class="decoded-meta" data-i18n="dec_image_meta">🖼️ Extracted Secret Image (Original Quality):</span>
-          <img id="decodedImagePreview" class="stego-img-preview" alt="Extracted Secret" onclick="openImageLightbox(this.src, this.dataset.filename || 'secret-image.png')" title="Click to view full size">
+          <img id="decodedImagePreview" class="stego-img-preview" width="320" height="260" decoding="async" data-i18n-alt="img_decoded_alt" alt="Steganography message se nikali gayi secret image" onclick="openImageLightbox(this.src, this.dataset.filename || 'secret-image.png')" title="Click to view full size">
           <div class="stego-img-toolbar">
             <button type="button" class="mini-btn" onclick="openImageLightbox(document.getElementById('decodedImagePreview').src, document.getElementById('decodedImagePreview').dataset.filename || 'secret-image.png')" data-i18n="dec_fullview_btn">🔍 Barra Kar Ke Dekhein (Full View)</button>
             <button type="button" class="mini-btn" onclick="downloadStegoImage(document.getElementById('decodedImagePreview').src, document.getElementById('decodedImagePreview').dataset.filename || 'secret-image.png')" data-i18n="dec_download_btn">⬇️ Download Same Quality</button>
@@ -2109,7 +2232,7 @@
         <button type="button" class="action-btn" onclick="encodeLsbImage()" data-i18n="lsb_enc_btn">🖼️ Inject Secret into Image Pixels</button>
         <div id="lsbEncodeStatus" class="status-msg"></div>
         <div id="lsbOutputWrap" class="lsb-output" style="display:none;">
-          <img id="lsbResultPreview" class="stego-img-preview" alt="LSB Stego Output">
+          <img id="lsbResultPreview" class="stego-img-preview" width="320" height="260" decoding="async" data-i18n-alt="img_lsb_alt" alt="LSB steganography engine se bani photo jismein encrypted message chhupa hai">
           <div class="lsb-output-actions">
             <button type="button" class="action-btn btn-secondary btn-sm" onclick="downloadLsbResult()" data-i18n="lsb_download_btn">⬇️ Download Stego PNG</button>
             <button type="button" class="action-btn btn-sm" onclick="sendLsbImageToChat()" data-i18n="lsb_send_chat_btn">💬 Send Stego PNG in Chat</button>
@@ -2137,15 +2260,14 @@
       </div>
     </div>
   </div>
+  </main>
 </div>
 
 <!-- CUSTOM SERVER BRIDGE MODAL (Default DB URL stays hidden) -->
 <div id="customNodeModal" class="modal-backdrop">
   <div class="modal-card">
     <h3 data-i18n="custom_title">🌐 Connect Custom Firebase Node (Optional)</h3>
-    <p class="modal-text" data-i18n-html="custom_text">
-      Default server pehle se active aur hidden hai. Agar aap kisi doosre dost ke <strong>alag Firebase Database</strong> se connect hona chahte hain (ya apna alag database lagana chahte hain), to uska URL neeche dalein:
-    </p>
+    <p class="modal-text" data-i18n-html="custom_text">Default server pehle se active aur hidden hai. Agar aap kisi doosre dost ke <strong>alag Firebase Database</strong> se connect hona chahte hain (ya apna alag database lagana chahte hain), to uska URL neeche dalein:</p>
     <div>
       <label for="customDbInput" data-i18n="custom_url_label">Custom Firebase Database URL (Masked):</label>
       <input type="password" id="customDbInput" placeholder="https://your-custom-db.firebaseio.com">
@@ -2165,7 +2287,7 @@
 
 <!-- FULLSCREEN IMAGE PREVIEW LIGHTBOX MODAL -->
 <div id="imageLightboxModal" class="lightbox-backdrop" onclick="if(event.target===this) closeImageLightbox()">
-  <img id="lightboxImgEl" class="lightbox-img" alt="Full Size Preview">
+  <img id="lightboxImgEl" class="lightbox-img" decoding="async" data-i18n-alt="img_lightbox_alt" alt="Muntakhib secret image ka full-size view">
   <div class="lightbox-bar">
     <span id="lightboxCaption" class="lightbox-caption" data-i18n="lightbox_caption">Original Quality Preview</span>
     <button type="button" class="action-btn btn-sm" id="lightboxDownloadBtn" onclick="downloadLightboxImage()" data-i18n="lightbox_download">⬇️ Download Original Quality</button>
@@ -2177,9 +2299,7 @@
 <div id="inviteRoomModal" class="modal-backdrop" onclick="if(event.target===this) closeInviteModal()">
   <div class="modal-card modal-center">
     <h3 data-i18n="invite_title">🔗 Zero-Knowledge Room Invite</h3>
-    <p class="modal-text" data-i18n-html="invite_text">
-      Yeh invite link URL ke <code>#room=...</code> fragment ka istemal karta hai jo server par kabhi send nahi hota (password kabhi server par nahi jata). Dost ko link bhejein aur Password alag se batayein:
-    </p>
+    <p class="modal-text" data-i18n-html="invite_text">Yeh invite link URL ke <code>#room=...</code> fragment ka istemal karta hai jo server par kabhi send nahi hota (password kabhi server par nahi jata). Dost ko link bhejein aur Password alag se batayein:</p>
     <div id="inviteVisualCanvasWrap" class="invite-visual">
       <canvas id="inviteMatrixCanvas" width="160" height="160"></canvas>
       <span id="inviteRoomTagLabel" class="invite-room-tag">Room: —</span>
@@ -2197,6 +2317,17 @@
 </div>
 
 <!-- TERMS MODAL (first join gate) -->
+<div id="installHelpModal" class="modal-backdrop" onclick="if(event.target===this) closeInstallHelp()">
+  <div class="modal-card modal-center">
+    <h3 data-i18n="install_card_title">App install karein</h3>
+    <p class="modal-text" data-i18n="install_android">Android (Chrome): upar ⋮ menu kholein, phir "Install app" ya "Add to Home screen" chunein.</p>
+    <p class="modal-text" data-i18n="install_ios">iPhone (Safari): Share button dabayein, phir "Add to Home Screen" chunein.</p>
+    <div class="btn-row btn-row-center">
+      <button class="action-btn btn-secondary" onclick="closeInstallHelp()" data-i18n="close_btn">Band karein</button>
+    </div>
+  </div>
+</div>
+
 <div id="termsModal" class="modal-backdrop">
   <div class="modal-card">
     <h3 data-i18n="terms_title">📜 Room Rules — Qabool karein</h3>
@@ -2246,12 +2377,21 @@
   // ============================================================================
   const STRINGS = {
     ur: {
-      doc_title: 'Hidden Chat — Encrypted Emoji Steganography Messenger',
+      doc_title: 'Hidden Chat — Emoji mein chhupe encrypted messages',
+      meta_desc: 'Emoji aur photo ke andar encrypted secret messages chhupayein. AES-256-GCM secret message studio: private rooms, decoy password aur burn-on-read.',
+      img_lightbox_alt: 'Muntakhib secret image ka full-size view',
+      img_lsb_alt: 'LSB steganography engine se bani photo jismein encrypted message chhupa hai',
+      img_decoded_alt: 'Steganography message se nikali gayi secret image',
+      h1_suffix: ' — emoji mein chhupe encrypted messages ka messenger',
       tagline: 'Normal emojis aur jumlon ke andar chup kar secret password-protected chat karein',
       pill_encryption: '🔐 Password-Locked Encryption',
       pill_strong: '🔐 Strong Password Lock',
       pill_invite: '🕵️ Invite-Only Private Rooms',
-      install_app: '📲 Install App',
+      install_app: '📲 App Install karein',
+      install_installed: '✅ App install ho chuki hai',
+      install_card_title: 'App install karein',
+      install_android: 'Android (Chrome): upar ⋮ menu kholein, phir "Install app" ya "Add to Home screen" chunein.',
+      install_ios: 'iPhone (Safari): Share button dabayein, phir "Add to Home Screen" chunein.',
       tab_chat: '💬 Live Stego Chat',
       tab_encode: '🔒 Encoder (Inject Data)',
       tab_decode: '🔓 Decoder (Read Data)',
@@ -2289,8 +2429,8 @@
       nick_label_title: 'Tip: Naam ke aakhir mein #pin likhein (jaise Ali#786) taake har mobile/browser par aapki display ID same rahe (Admin ke liye Admin Secret istemal karein)',
       nick_ph: 'Apna nickname likhein',
       roomid_label: 'Room ID (Shared Group/1-on-1):',
-      roomid_ph: 'Room ID likhein ya random banayein',
-      random_room_btn: '🎲 Random Room ID',
+      roomid_ph: 'Room ID',
+      random_room_btn: '🎲 Random',
       random_room_title: 'Random Room ID banayein',
       join_btn: 'Join',
       pass_label: 'Shared Secret Password:',
@@ -2309,8 +2449,8 @@
       copy_btn: '📋 Copy karein',
       close_btn: 'Band karein',
       admin_claim_label: 'Admin Secret (doosre device par Admin claim karne ke liye):',
-      admin_claim_ph: 'Admin Secret yahan paste karein',
-      admin_claim_btn: 'Admin claim karein',
+      admin_claim_ph: 'Admin Secret likhein',
+      admin_claim_btn: 'Claim',
       load_older_btn: 'Purane messages load karein',
       chat_mode_label: 'Chat Mode:',
       mode_stego: '🕵️ Stego Mode (Hide in Cover)',
@@ -2324,10 +2464,13 @@
       quick_cover_label: 'Quick Cover Templates (Click to fill):',
       quick_emoji_label: 'Quick Emoji Carriers (Click to pick emoji only):',
       secret_label: 'Secret Message (Chupa Hua Message):',
-      secret_ph: 'Asli secret baat yahan likhein...',
+      secret_ph: 'Secret yahan likhein...',
+      secret_ph_short: 'Secret…',
+      cover_ph_short: 'Cover…',
+      direct_ph_short: 'Message…',
       direct_label: 'Direct Chat Message (Simple Encrypted Room Message):',
       direct_ph: 'Apna message likhein aur Enter dabayein...',
-      attach_photo_btn: '🖼️ Inject Secret Photo in Emoji',
+      attach_photo_btn: '🖼️ Secret Photo',
       voice_btn_label: '🎙️ Voice Note',
       voice_title: '15s tak encrypted voice note record karein',
       secret_file_btn: '📄 Secret File',
@@ -2343,9 +2486,9 @@
       decoy_msg_label: '🎭 Fake / Decoy Message (Shown on Fake Pass):',
       decoy_msg_ph: 'Maslan: Kal assignment jama karwani hai.',
       cover_label: 'Visible Cover Emoji / Innocuous Text:',
-      cover_ph: 'Cover emoji ya normal jumla...',
+      cover_ph: 'Cover emoji / jumla...',
       random_cover_title: 'Random innocent cover text or emoji',
-      chat_status_default: 'Offline users jab bhi online aayenge, pichli chat history khud sync aur decrypt ho jayegi.',
+      chat_status_default: 'Offline users online aate hi chat history sync ho jayegi.',
       send_btn: '🚀 Encrypt & Send Stego Message',
       encode_eyebrow: 'Studio · Encode',
       encode_title: 'Encoder — hide a secret',
@@ -2487,7 +2630,7 @@
       seo_li3: '<strong>Burn-on-read + private rooms:</strong> burn message pehli dafa parhne ke baad receiver ke device par delete ho jata hai; rooms invite-link + password se private rehte hain.',
       faq_label: 'Aksar puche jane wale sawal (FAQ)',
       faq1_q: 'Emoji mein message kaise chhupayein?',
-      faq1_a: 'Encoder tab mein secret text likhein, mazboot password lagayein, cover emoji chunein aur "Encrypt &amp; Inject" dabayein. Jo carrier mile use dost ko bhejein; wo Decoder tab mein wahi password daal kar message parh lega.',
+      faq1_a: 'Encoder tab mein secret text likhein, mazboot password lagayein, cover emoji chunein aur "Encrypt & Inject" dabayein. Jo carrier mile use dost ko bhejein; wo Decoder tab mein wahi password daal kar message parh lega.',
       faq2_q: 'Kya ye WhatsApp par chalega?',
       faq2_a: 'Kuch apps invisible (zero-width) characters hata deti hain, is liye har jagah kaam ki guarantee nahi. In-app private rooms isi liye banaye gaye hain — hassas guftagu ke liye room istemal karein.',
       faq3_q: 'Kya server mera message parh sakta hai?',
@@ -2609,11 +2752,20 @@
     },
     en: {
       doc_title: 'Hidden Chat — Encrypted Emoji Steganography Messenger',
+      meta_desc: 'Hide encrypted messages inside emojis and photos. AES-256-GCM secret message studio with private rooms, decoy passwords and burn-on-read.',
+      img_lightbox_alt: 'Full-size view of the selected secret image',
+      img_lsb_alt: 'Photo with a hidden encrypted message created by the LSB steganography engine',
+      img_decoded_alt: 'Secret image extracted from a steganography message',
+      h1_suffix: ' — encrypted emoji steganography messenger',
       tagline: 'Chat secretly with password protection, hidden inside normal emojis and sentences',
       pill_encryption: '🔐 Password-Locked Encryption',
       pill_strong: '🔐 Strong Password Lock',
       pill_invite: '🕵️ Invite-Only Private Rooms',
       install_app: '📲 Install App',
+      install_installed: '✅ App installed',
+      install_card_title: 'Install the app',
+      install_android: 'Android (Chrome): open the ⋮ menu, then choose "Install app" or "Add to Home screen".',
+      install_ios: 'iPhone (Safari): tap the Share button, then choose "Add to Home Screen".',
       tab_chat: '💬 Live Stego Chat',
       tab_encode: '🔒 Encoder (Inject Data)',
       tab_decode: '🔓 Decoder (Read Data)',
@@ -2651,8 +2803,8 @@
       nick_label_title: 'Tip: add #pin at the end of your name (like Ali#786) so your display ID stays the same on every phone/browser (use the Admin Secret for Admin)',
       nick_ph: 'Enter your nickname',
       roomid_label: 'Room ID (Shared Group/1-on-1):',
-      roomid_ph: 'Type a Room ID or generate a random one',
-      random_room_btn: '🎲 Random Room ID',
+      roomid_ph: 'Room ID',
+      random_room_btn: '🎲 Random',
       random_room_title: 'Generate a random Room ID',
       join_btn: 'Join Room',
       pass_label: 'Shared Secret Password:',
@@ -2671,8 +2823,8 @@
       copy_btn: '📋 Copy',
       close_btn: 'Close',
       admin_claim_label: 'Admin Secret (to claim Admin on another device):',
-      admin_claim_ph: 'Paste the Admin Secret here',
-      admin_claim_btn: 'Claim Admin',
+      admin_claim_ph: 'Paste Admin Secret',
+      admin_claim_btn: 'Claim',
       load_older_btn: 'Load older messages',
       chat_mode_label: 'Chat Mode:',
       mode_stego: '🕵️ Stego Mode (Hide in Cover)',
@@ -2686,10 +2838,13 @@
       quick_cover_label: 'Quick Cover Templates (Click to fill):',
       quick_emoji_label: 'Quick Emoji Carriers (Click to pick emoji only):',
       secret_label: 'Secret Message (Hidden Message):',
-      secret_ph: 'Write your real secret here...',
+      secret_ph: 'Write secret here...',
+      secret_ph_short: 'Secret…',
+      cover_ph_short: 'Cover…',
+      direct_ph_short: 'Message…',
       direct_label: 'Direct Chat Message (Simple Encrypted Room Message):',
       direct_ph: 'Write your message and press Enter...',
-      attach_photo_btn: '🖼️ Inject Secret Photo in Emoji',
+      attach_photo_btn: '🖼️ Secret Photo',
       voice_btn_label: '🎙️ Voice Note',
       voice_title: 'Record an encrypted voice note (up to 15s)',
       secret_file_btn: '📄 Secret File',
@@ -2705,9 +2860,9 @@
       decoy_msg_label: '🎭 Fake / Decoy Message (Shown on Fake Pass):',
       decoy_msg_ph: 'e.g. I have to submit the assignment tomorrow.',
       cover_label: 'Visible Cover Emoji / Innocuous Text:',
-      cover_ph: 'Cover emoji or a normal sentence...',
+      cover_ph: 'Cover emoji / text...',
       random_cover_title: 'Random innocent cover text or emoji',
-      chat_status_default: 'When offline users come online, their past chat history syncs and decrypts automatically.',
+      chat_status_default: 'Offline users sync chat history when they come online.',
       send_btn: '🚀 Encrypt & Send Stego Message',
       encode_eyebrow: 'Studio · Encode',
       encode_title: 'Encoder — hide a secret',
@@ -2849,7 +3004,7 @@
       seo_li3: '<strong>Burn-on-read + private rooms:</strong> a burn message is deleted on the receiver\'s device after the first read; rooms stay private with an invite link + password.',
       faq_label: 'Frequently Asked Questions (FAQ)',
       faq1_q: 'How do I hide a message in an emoji?',
-      faq1_a: 'Write your secret text in the Encoder tab, set a strong password, pick a cover emoji and press "Encrypt &amp; Inject". Send the carrier you get to your friend; they enter the same password in the Decoder tab to read the message.',
+      faq1_a: 'Write your secret text in the Encoder tab, set a strong password, pick a cover emoji and press "Encrypt & Inject". Send the carrier you get to your friend; they enter the same password in the Decoder tab to read the message.',
       faq2_q: 'Will this work on WhatsApp?',
       faq2_a: 'Some apps strip invisible (zero-width) characters, so it is not guaranteed to work everywhere. In-app private rooms exist for exactly this — use a room for sensitive conversations.',
       faq3_q: 'Can the server read my message?',
@@ -2991,14 +3146,57 @@
     return str;
   }
 
+  // At keyboard height (<=520px) composer inputs go half-width; swap in
+  // ultra-short placeholders so nothing clips (X2 cross-verification finding).
+  function phKey(key) {
+    if (window.innerHeight <= 520) {
+      const shortKey = key + '_short';
+      if ((STRINGS[currentLang] && STRINGS[currentLang][shortKey]) || (STRINGS.ur && STRINGS.ur[shortKey])) return shortKey;
+    }
+    return key;
+  }
+  let phResizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(phResizeTimer);
+    phResizeTimer = setTimeout(() => {
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => { el.setAttribute('placeholder', t(phKey(el.getAttribute('data-i18n-placeholder')))); });
+    }, 150);
+  });
+
   function applyLanguage(lang) {
     currentLang = (lang === 'en') ? 'en' : 'ur';
-    document.documentElement.lang = currentLang;
+    document.documentElement.lang = currentLang === 'en' ? 'en' : 'ur-Latn-PK';
     document.title = t('doc_title');
-    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
+    try {
+      var md = t('meta_desc');
+      if (md && md !== 'meta_desc') {
+        var setMeta = function (sel, val) { var el = document.querySelector(sel); if (el) el.setAttribute('content', val); };
+        setMeta('meta[name="description"]', md);
+        setMeta('meta[property="og:description"]', md);
+        setMeta('meta[name="twitter:description"]', md);
+      }
+      var setMeta2 = function (sel, val) { var el = document.querySelector(sel); if (el) el.setAttribute('content', val); };
+      setMeta2('meta[property="og:title"]', document.title);
+      setMeta2('meta[name="twitter:title"]', document.title);
+      setMeta2('meta[property="og:locale"]', currentLang === 'en' ? 'en_US' : 'ur_PK');
+      var canon = document.querySelector('link[rel="canonical"]');
+      if (canon) {
+        var baseUrl = canon.href.split('?')[0];
+        var selfUrl = currentLang === 'en' ? baseUrl + '?lang=en' : baseUrl;
+        canon.href = selfUrl;
+        setMeta2('meta[property="og:url"]', selfUrl);
+      }
+    } catch (e) {}
+    // i18n strings come only from the STRINGS dictionary in this file (our own
+    // trusted code, never user input), so dictionary markup may render as HTML.
+    // The tag check below is a guard: a dictionary string containing markup
+    // (e.g. a link) must never leak as literal "<a ...>" text via textContent.
+    // User-generated content never passes through t(), so this adds no XSS surface.
+    document.querySelectorAll('[data-i18n]').forEach((el) => { const s = t(el.getAttribute('data-i18n')); if (/<[a-zA-Z][^>]*>/.test(s)) { el.innerHTML = s; } else { el.textContent = s; } });
     document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
-    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder'))); });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => { el.setAttribute('placeholder', t(phKey(el.getAttribute('data-i18n-placeholder')))); });
     document.querySelectorAll('[data-i18n-title]').forEach((el) => { el.setAttribute('title', t(el.getAttribute('data-i18n-title'))); });
+    document.querySelectorAll('[data-i18n-alt]').forEach((el) => { el.setAttribute('alt', t(el.getAttribute('data-i18n-alt'))); });
     document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
       const isActive = btn.getAttribute('data-lang-btn') === currentLang;
       btn.classList.toggle('active', isActive);
@@ -3037,6 +3235,7 @@
   function setLanguage(lang) {
     try { localStorage.setItem('stego_lang', lang === 'en' ? 'en' : 'ur'); } catch (e) {}
     applyLanguage(lang);
+    try { var u = new URL(location.href); if (lang === 'en') { u.searchParams.set('lang', 'en'); } else { u.searchParams.delete('lang'); } history.replaceState(null, '', u); } catch (e) {}
   }
 
   // ============================================================================
@@ -3600,7 +3799,7 @@
       if (quickSec) quickSec.style.display = 'none';
       if (coverToggleWrap) coverToggleWrap.style.display = 'none';
       if (mainLabel) mainLabel.textContent = t('direct_label');
-      if (mainInput) mainInput.placeholder = t('direct_ph');
+      if (mainInput) mainInput.placeholder = t(phKey('direct_ph'));
     } else {
       stegoBtn.classList.add('active');
       simpleBtn.classList.remove('active');
@@ -3608,7 +3807,7 @@
       if (quickSec) quickSec.style.display = '';
       if (coverToggleWrap) coverToggleWrap.style.display = 'flex';
       if (mainLabel) mainLabel.textContent = t('secret_label');
-      if (mainInput) mainInput.placeholder = t('secret_ph');
+      if (mainInput) mainInput.placeholder = t(phKey('secret_ph'));
     }
   }
 
@@ -5994,7 +6193,7 @@
 
   function escapeHtml(str) {
     return String(str)
-      .replace(/&/g, '&amp;')
+      .replace(/&/g, '&')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
@@ -6266,21 +6465,49 @@
 
   // --- MILESTONE 4: INSTALLABLE MOBILE/DESKTOP PWA SUPPORT ---
   let deferredPwaPrompt = null;
+  function isStandaloneApp() {
+    try { return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; } catch (e) { return false; }
+  }
+  function refreshInstallBtn() {
+    document.querySelectorAll('.install-btn').forEach((btn) => {
+      btn.style.display = 'inline-flex';
+      if (isStandaloneApp()) {
+        btn.disabled = true;
+        btn.classList.add('installed');
+        btn.setAttribute('data-i18n', 'install_installed');
+        btn.textContent = t('install_installed');
+      }
+    });
+  }
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPwaPrompt = e;
-    const btn = document.getElementById('pwaInstallBtn');
-    if (btn) btn.style.display = 'inline-flex';
+    refreshInstallBtn();
   });
-
-  async function installPwaApp() {
-    if (!deferredPwaPrompt) return;
-    deferredPwaPrompt.prompt();
-    await deferredPwaPrompt.userChoice;
+  window.addEventListener('appinstalled', () => {
     deferredPwaPrompt = null;
-    const btn = document.getElementById('pwaInstallBtn');
-    if (btn) btn.style.display = 'none';
+    refreshInstallBtn();
+  });
+  function openInstallHelp() {
+    const m = document.getElementById('installHelpModal');
+    if (m) m.classList.add('open');
   }
+  function closeInstallHelp() {
+    const m = document.getElementById('installHelpModal');
+    if (m) m.classList.remove('open');
+  }
+  async function installPwaApp() {
+    if (isStandaloneApp()) return;
+    if (deferredPwaPrompt) {
+      deferredPwaPrompt.prompt();
+      try { await deferredPwaPrompt.userChoice; } catch (e) {}
+      deferredPwaPrompt = null;
+      refreshInstallBtn();
+      return;
+    }
+    openInstallHelp();
+  }
+  refreshInstallBtn();
 
   // Static manifest.json is linked in <head>. Register the Service Worker and
   // surface an update toast when a new version takes control.
@@ -6470,7 +6697,7 @@
   <div class="faq-grid">
     <div class="faq-item">
       <h3 data-i18n="faq1_q">Emoji mein message kaise chhupayein?</h3>
-      <p data-i18n="faq1_a">Encoder tab mein secret text likhein, mazboot password lagayein, cover emoji chunein aur "Encrypt &amp; Inject" dabayein. Jo carrier mile use dost ko bhejein; wo Decoder tab mein wahi password daal kar message parh lega.</p>
+      <p data-i18n="faq1_a">Encoder tab mein secret text likhein, mazboot password lagayein, cover emoji chunein aur &quot;Encrypt & Inject&quot; dabayein. Jo carrier mile use dost ko bhejein; wo Decoder tab mein wahi password daal kar message parh lega.</p>
     </div>
     <div class="faq-item">
       <h3 data-i18n="faq2_q">Kya ye WhatsApp par chalega?</h3>
@@ -6482,8 +6709,8 @@
     </div>
   </div>
   <h3 class="faq-label" data-i18n="guides_label">Guides aur maloomat</h3>
-  <div class="legal-links"><a href="/about.html" data-i18n="nav_about">Hidden Chat ke baare mein</a><a href="/how-it-works.html" data-i18n="nav_how">Ye kaise kaam karta hai</a><a href="/what-is-steganography.html" data-i18n="nav_stego">Steganography kya hai</a><a href="/aes-256-encryption-explained.html" data-i18n="nav_aes">AES-256 samjhaya gaya</a><a href="/hide-message-in-emoji.html" data-i18n="nav_hide">Emoji mein message chhupayein</a><a href="/faq.html" data-i18n="nav_faq">Aksar sawalaat</a><a href="/contact.html" data-i18n="nav_contact">Rabta</a></div>
-  <div class="legal-links"><a href="privacy.html" data-i18n="legal_privacy">Privacy Policy</a><a href="terms.html" data-i18n="legal_terms">Terms</a><a href="child-safety.html" data-i18n="legal_child">Child Safety</a></div>
+  <nav class="legal-links" aria-label="Guides and information"><a href="/about.html" data-i18n="nav_about">Hidden Chat ke baare mein</a><a href="/how-it-works.html" data-i18n="nav_how">Ye kaise kaam karta hai</a><a href="/what-is-steganography.html" data-i18n="nav_stego">Steganography kya hai</a><a href="/aes-256-encryption-explained.html" data-i18n="nav_aes">AES-256 samjhaya gaya</a><a href="/hide-message-in-emoji.html" data-i18n="nav_hide">Emoji mein message chhupayein</a><a href="/faq.html" data-i18n="nav_faq">Aksar sawalaat</a><a href="/contact.html" data-i18n="nav_contact">Rabta</a></nav>
+  <nav class="legal-links" aria-label="Legal"><a href="privacy.html" data-i18n="legal_privacy">Privacy Policy</a><a href="terms.html" data-i18n="legal_terms">Terms</a><a href="child-safety.html" data-i18n="legal_child">Child Safety</a></nav>
 </section>
 <footer class="site-footer">
   <p class="footer-legal" data-i18n-html="footer_legal">Hidden Chat ek tool hai — messages aap ke device par encrypt hote hain aur operator unhein parh nahi sakta. Apne content ke zimmedar aap khud hain. <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/child-safety.html">Child Safety</a></p>

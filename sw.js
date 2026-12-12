@@ -1,10 +1,10 @@
-const CACHE_NAME = 'hidden-chat-v10';
+const CACHE_NAME = 'hidden-chat-v11';
 const ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
-  '/assets/icon-192.png',
-  '/assets/icon-512.png',
+  '/assets/icon-192-v2.png',
+  '/assets/icon-512-v2.png',
   '/about.html',
   '/how-it-works.html',
   '/faq.html',
@@ -12,6 +12,9 @@ const ASSETS = [
   '/privacy.html',
   '/terms.html',
   '/child-safety.html',
+  '/what-is-steganography.html',
+  '/aes-256-encryption-explained.html',
+  '/hide-message-in-emoji.html',
 ];
 
 self.addEventListener('install', (event) => {
@@ -47,7 +50,7 @@ function isShellRequest(request, url) {
 }
 
 function isIconRequest(url) {
-  return url.pathname.startsWith('/assets/icon-') || url.pathname === '/assets/apple-touch-icon.png';
+  return url.pathname.startsWith('/assets/icon-') || url.pathname === '/assets/apple-touch-icon-v2.png';
 }
 
 async function networkFirstShell(event) {

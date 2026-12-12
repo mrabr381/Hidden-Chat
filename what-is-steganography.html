@@ -1,38 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur-Latn-PK">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Steganography explained in simple words: hiding a message inside an ordinary emoji, text, or photo so nobody suspects it exists.">
-<title>What Is Steganography? Hiding Messages in Plain Sight</title>
+<meta name="description" content="Steganography aasaan alfaaz mein: message ko aam emoji, text ya photo ke andar chhupana taake kisi ko shak hi na ho ke woh mojood hai.">
+<meta name="robots" content="index,follow">
+<title>Steganography kya hai? Message ko nazar ke saamne chhupana</title>
   <link rel="canonical" href="https://get-hidden-chat.netlify.app/what-is-steganography.html">
   <link rel="alternate" hreflang="en" href="https://get-hidden-chat.netlify.app/what-is-steganography.html?lang=en">
-  <link rel="alternate" hreflang="ur-Latn-PK" href="https://get-hidden-chat.netlify.app/what-is-steganography.html?lang=ur">
+  <link rel="alternate" hreflang="ur-Latn-PK" href="https://get-hidden-chat.netlify.app/what-is-steganography.html">
   <link rel="alternate" hreflang="x-default" href="https://get-hidden-chat.netlify.app/what-is-steganography.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="What Is Steganography? Hiding Messages in Plain Sight">
-<meta property="og:description" content="Steganography explained in simple words: hiding a message inside an ordinary emoji, text, or photo so nobody suspects it exists.">
+<meta property="og:site_name" content="Hidden Chat">
+<meta property="og:title" content="Steganography kya hai? Message ko nazar ke saamne chhupana">
+<meta property="og:description" content="Steganography aasaan alfaaz mein: message ko aam emoji, text ya photo ke andar chhupana taake kisi ko shak hi na ho ke woh mojood hai.">
 <meta property="og:url" content="https://get-hidden-chat.netlify.app/what-is-steganography.html">
 <meta property="og:image" content="https://get-hidden-chat.netlify.app/assets/screenshot.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="1000">
+<meta property="og:image:alt" content="Hidden Chat app jismein emoji ke andar chhupa encrypted message nazar aa raha hai">
+<meta property="og:locale" content="ur_PK">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Steganography kya hai? Message ko nazar ke saamne chhupana">
+<meta name="twitter:description" content="Steganography aasaan alfaaz mein: message ko aam emoji, text ya photo ke andar chhupana taake kisi ko shak hi na ho ke woh mojood hai.">
+<meta name="twitter:image" content="https://get-hidden-chat.netlify.app/assets/screenshot.png">
+<meta name="twitter:image:alt" content="Hidden Chat app jismein emoji ke andar chhupa encrypted message nazar aa raha hai">
 <meta name="theme-color" content="#f6efe3">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32-v2.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16-v2.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon-v2.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "What Is Steganography?",
-  "description": "Steganography explained simply.",
+  "headline": "What Is Steganography? Hiding Messages in Plain Sight",
+  "description": "Steganography explained in simple words: hiding a message inside an ordinary emoji, text, or photo so nobody suspects it exists.",
+  "image": "https://get-hidden-chat.netlify.app/assets/screenshot.png",
+  "inLanguage": "en",
+  "datePublished": "2026-12-12",
+  "dateModified": "2026-12-12",
   "author": {
     "@type": "Person",
     "name": "Muhammad AbuBakar Azam"
   },
   "publisher": {
     "@type": "Organization",
-    "name": "Hidden Chat"
+    "name": "Hidden Chat",
+    "url": "https://get-hidden-chat.netlify.app/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://get-hidden-chat.netlify.app/assets/icon-512-v2.png"
+    }
   },
-  "mainEntityOfPage": "https://get-hidden-chat.netlify.app/what-is-steganography.html"
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://get-hidden-chat.netlify.app/what-is-steganography.html"
+  },
+  "url": "https://get-hidden-chat.netlify.app/what-is-steganography.html"
 }
 </script>
 <style>
@@ -288,35 +313,40 @@
   .house-slot { border: 2px dashed var(--ink); border-radius: 14px; background: #efe6d4; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px 16px; position: relative; min-height: 90px; max-width: 728px; margin: 18px auto 0; width: 100%; }
   .house-slot .house-tip { font-size: 14px; font-weight: 700; color: var(--ink); max-width: 56ch; margin: 0; }
   .house-slot .house-stamp { position: absolute; top: 6px; right: 10px; font-family: var(--mono); font-size: 9px; font-weight: 900; letter-spacing: 0.1em; color: var(--ink-2); border: 1.5px solid var(--ink-2); border-radius: 4px; padding: 1px 5px; transform: rotate(3deg); }
+  @media (max-width: 640px) { .house-slot { padding: 30px 16px 14px; } }
 </style>
 </head>
 <body>
-<header class="site-header"><a class="brand" href="/"><span class="logo-tile" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M11 9h26a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H24l-8 6v-6h-5a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5z" stroke="#04231c" stroke-width="3.2" stroke-linejoin="round"/><rect x="19" y="19.5" width="10" height="7.5" rx="2" fill="#04231c"/><path d="M21.5 19.5v-2a2.5 2.5 0 0 1 5 0v2" stroke="#04231c" stroke-width="2.6"/><circle cx="24" cy="23.2" r="1.5" fill="#2dd4bf"/></svg></span><span>Hidden <span class="accent-word">Chat</span></span></a><nav class="site-nav" aria-label="Site pages"><a href="/" data-i18n="nav_home">Home</a><a href="/about.html" data-i18n="nav_about">About</a><a href="/how-it-works.html" data-i18n="nav_how">How it works</a><a href="/faq.html" data-i18n="nav_faq">FAQ</a><a href="/contact.html" data-i18n="nav_contact">Contact</a><a href="/privacy.html" data-i18n="nav_privacy">Privacy Policy</a><a href="/terms.html" data-i18n="nav_terms">Terms of Use</a><a href="/child-safety.html" data-i18n="nav_child">Child Safety Standards</a></nav><span class="lang-toggle" role="group" aria-label="Language / Zuban"><button type="button" class="lang-btn active" data-lang-btn="ur" aria-pressed="true" onclick="setLanguage('ur')">Roman Urdu</button><button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false" onclick="setLanguage('en')">English</button></span></header>
+<header class="site-header"><a class="brand" href="/"><span class="logo-tile" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M11 9h26a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H24l-8 6v-6h-5a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5z" stroke="#04231c" stroke-width="3.2" stroke-linejoin="round"/><rect x="19" y="19.5" width="10" height="7.5" rx="2" fill="#04231c"/><path d="M21.5 19.5v-2a2.5 2.5 0 0 1 5 0v2" stroke="#04231c" stroke-width="2.6"/><circle cx="24" cy="23.2" r="1.5" fill="#2dd4bf"/></svg></span><span>Hidden <span class="accent-word">Chat</span></span></a><nav class="site-nav" aria-label="Site pages"><a href="/" data-i18n="nav_home">Home</a><a href="/about.html" data-i18n="nav_about">Hidden Chat ke baare mein</a><a href="/how-it-works.html" data-i18n="nav_how">Ye kaise kaam karta hai</a><a href="/faq.html" data-i18n="nav_faq">Aksar sawalaat</a><a href="/contact.html" data-i18n="nav_contact">Rabta</a><a href="/privacy.html" data-i18n="nav_privacy">Privacy Policy</a><a href="/terms.html" data-i18n="nav_terms">Terms of Use</a><a href="/child-safety.html" data-i18n="nav_child">Child Safety Standards</a></nav><span class="lang-toggle" role="group" aria-label="Language / Zuban"><button type="button" class="lang-btn active" data-lang-btn="ur" aria-pressed="true" onclick="setLanguage('ur')">Roman Urdu</button><button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false" onclick="setLanguage('en')">English</button></span></header>
 <main>
 <article>
-    <h1 data-i18n="h1">What is steganography?</h1>
-    <p data-i18n-html="p_intro"><strong>Steganography</strong> is the art of hiding a message inside something ordinary so that nobody suspects anything is there. The word comes from Greek: "steganos" meaning covered, and "graphia" meaning writing — literally "covered writing".</p>
-    <h2 data-i18n="h2_history">An old idea</h2>
-    <p data-i18n="p_history">The idea is thousands of years old. Ancient Greeks wrote messages on a slave's shaved head and let the hair grow back. In the Second World War, invisible inks and microdots carried secrets. Digital steganography does the same thing inside photos, audio, and text — the difference is that a computer does the hiding now, and a whole encrypted message can fit inside a single emoji.</p>
-    <h2 data-i18n="h2_how">How digital steganography works</h2>
-    <p data-i18n="p_how1">Every digital file allows tiny changes that the human eye cannot see. In a photo, changing the least significant bit of each pixel's colour leaves the image looking identical, yet those bits can carry data. In text, zero-width characters — characters that take no space on screen — can carry the bits of a message.</p>
-    <p data-i18n="p_how2">A good steganography tool balances three things: the cover must look completely ordinary, the hidden data must be easy to extract for the right person, and the data should stay unreadable even if someone finds it. Hidden Chat meets that third condition with encryption.</p>
-    <h2 data-i18n="h2_vs">Steganography vs encryption</h2>
-    <p data-i18n="p_vs">Encryption locks a message, but everyone can see that something is locked — a strange block of encrypted text is obvious. Steganography hides the very existence of the message. The two solve different problems, and the strongest protection combines them: encrypt first, then hide. That is exactly what Hidden Chat does.</p>
-    <h2 data-i18n="h2_uses">Common uses</h2>
-    <ul><li data-i18n-html="li_u1"><strong>Private conversations:</strong> things between friends that are nobody else's business.</li><li data-i18n-html="li_u2"><strong>Watermarking:</strong> photographers embed invisible marks in their images so theft can be traced.</li><li data-i18n-html="li_u3"><strong>Surprise messages:</strong> a birthday note or secret message inside an ordinary emoji — for one person only.</li></ul>
-    <h2 data-i18n="h2_try">Try it yourself</h2>
-    <p data-i18n-html="p_try">Create your first hidden message in <a href="/">Hidden Chat</a>, or read the <a href="/hide-message-in-emoji.html">guide to hiding a message in an emoji</a>.</p>
+    <h1 data-i18n="h1">Steganography kya hai?</h1>
+    <p data-i18n-html="p_intro"><strong>Steganography</strong> kisi message ko kisi aam si cheez ke andar is tarah chhupane ka fun hai ke kisi ko shak hi na ho ke andar kuch hai. Lafz Greek se aaya hai: "steganos" yani dhaka hua, aur "graphia" yani likhna — yani "dhaki hui likhai".</p>
+    <h2 data-i18n="h2_history">Steganography ki tareekh</h2>
+    <p data-i18n="p_history">Ye khayal hazaron saal purana hai. Qadeem Yunani ghulam ke sar par message likh kar baal uga dete thay. Doosri jang-e-azeem mein khufiya siyahi aur microdots istemal hue. Aaj digital steganography yehi kaam photos, audio aur text ke andar karti hai — farq sirf itna hai ke ab chhupana computer karta hai, aur ek emoji mein poora encrypted message sama sakta hai.</p>
+    <h2 data-i18n="h2_how">Digital steganography kaise kaam karti hai</h2>
+    <p data-i18n="p_how1">Har digital file mein chhoti chhoti tabdeelian ki ja sakti hain jo insaani aankh ko nazar nahi aatin. Photo mein har pixel ke rang ki sab se chhoti qeemat (least significant bit) badalne se tasveer waisi ki waisi lagti hai, lekin un bits mein data chhupaya ja sakta hai. Text mein zero-width characters — aise characters jo screen par jagah hi nahi lete — data ke bits le ja sakte hain.</p>
+    <p data-i18n="p_how2">Acha steganography tool teen cheezon ka khayal rakhta hai: cover bilkul aam lage, chhupaya gaya data asaani se nikala ja sake (sahi shakhs ke liye), aur data itna mehfooz ho ke agar koi dhoond bhi le to parh na sake. Hidden Chat teesri shart encryption se poori karta hai.</p>
+    <h2 data-i18n="h2_vs">Steganography aur encryption mein farq</h2>
+    <p data-i18n="p_vs">Encryption message ko band karti hai lekin sab ko nazar aata hai ke kuch band hai — ek ajeeb sa encrypted block dekh kar har koi samajh jata hai. Steganography message ke wajood ko hi chhupa deti hai. Dono ka maqsad mukhtalif hai, aur sab se mazboot hifazat dono ko milane se milti hai: pehle encrypt karein, phir chhupayein. Hidden Chat bilkul yehi karta hai.</p>
+    <h2 data-i18n="h2_uses">Steganography ke aam istemaal</h2>
+    <ul><li data-i18n-html="li_u1"><strong>Private guftagu:</strong> doston ke darmiyan aisi baatein jo doosron ki nazar mein aana munasib nahi.</li><li data-i18n-html="li_u2"><strong>Watermarking:</strong> photographers apni tasveeron mein chhupa hua nishan lagate hain taake chori pakri ja sake.</li><li data-i18n-html="li_u3"><strong>Surprise messages:</strong> janam din ki mubarak ya khufiya note ek aam emoji ke andar — sirf sahi shakhs ke liye.</li></ul>
+        <h2 data-i18n="h2_everyday">Rozmarra zindagi mein steganography</h2>
+    <p data-i18n="p_everyday">Steganography se aap ka saamna aap ki soch se zyada hota hai. Printers safhon par khamoshi se chhote tracking dots laga dete hain, photographers apne kaam mein ghair mar&#x27;i watermarks chhupate hain, aur kuch software files ke andar malikiyat ki maloomat chhupa deta hai. Har surat mein carrier bilkul aam lagta hai — chhupi hui teh sirf usi ko nazar aati hai jo janta ho ke kahan dekhna hai aur kaise nikalna hai.</p>
+    <h2 data-i18n="h2_legal">Kya steganography qanooni hai?</h2>
+    <p data-i18n="p_legal">Zyada tar mumalik mein ye technique bzat-e-khud ghair qanooni nahi hai — asal baat ye hai ke isay istemal kaise kiya jata hai. Dost ke liye private note chhupana aam privacy hai; kisi bhi tool ko fraud, harasani ya ghalat kaam ke liye istemal karna durust nahi, aur wohi qawaneen steganography ke baghair bhi lagu hote hain. Qawaneen jagah ke hisaab se mukhtalif hote hain, is liye isay aam maloomat samjhein, qanooni mashwara nahi, aur hamesha apne ilaqay ke qanoon ki pabandi karein.</p>
+    <h2 data-i18n="h2_try">Khud steganography try karein</h2>
+    <p data-i18n-html="p_try"><a href="/">Hidden Chat</a> mein apna pehla chhupaya hua message banayein, ya <a href="/hide-message-in-emoji.html">emoji mein message chhupane ki guide</a> parhein.</p>
 </article>
     <!-- Reserved slot (house tip today; future network code goes inside [data-ad-slot] only after the privacy disclosure update) -->
-    <div class="house-slot" data-ad-slot="page"><span class="house-stamp">HIDDEN CHAT</span><p class="house-tip" data-i18n="tip_burn">Tip: Turn on burn-on-read and a message deletes itself after it is read.</p></div>
+    <div class="house-slot" data-ad-slot="page"><span class="house-stamp">HIDDEN CHAT</span><p class="house-tip" data-i18n="tip_burn">Tip: Steganography chhupati hai ke message mojood hai; encryption usay mehfooz karti hai agar mil jaye. Hidden Chat dono karta hai.</p></div>
 </main>
 <footer>
   <a href="/" data-i18n="nav_home">Home</a>
-  <a href="/about.html" data-i18n="nav_about">About</a>
-  <a href="/how-it-works.html" data-i18n="nav_how">How it works</a>
-  <a href="/faq.html" data-i18n="nav_faq">FAQ</a>
-  <a href="/contact.html" data-i18n="nav_contact">Contact</a>
+  <a href="/about.html" data-i18n="nav_about">Hidden Chat ke baare mein</a>
+  <a href="/how-it-works.html" data-i18n="nav_how">Ye kaise kaam karta hai</a>
+  <a href="/faq.html" data-i18n="nav_faq">Aksar sawalaat</a>
+  <a href="/contact.html" data-i18n="nav_contact">Rabta</a>
   <a href="/privacy.html" data-i18n="nav_privacy">Privacy Policy</a>
   <a href="/terms.html" data-i18n="nav_terms">Terms of Use</a>
   <a href="/child-safety.html" data-i18n="nav_child">Child Safety Standards</a>
@@ -332,22 +362,27 @@
       nav_privacy: 'Privacy Policy',
       nav_terms: 'Terms of Use',
       nav_child: 'Child Safety Standards',
-      tip_burn: 'Tip: Burn-on-read on karein to message parhne ke baad khud delete ho jata hai.',
+      tip_burn: 'Tip: Steganography chhupati hai ke message mojood hai; encryption usay mehfooz karti hai agar mil jaye. Hidden Chat dono karta hai.',
       doc_title: 'Steganography kya hai? Message ko nazar ke saamne chhupana',
+      meta_desc: 'Steganography aasaan alfaaz mein: message ko aam emoji, text ya photo ke andar chhupana taake kisi ko shak hi na ho ke woh mojood hai.',
+      p_legal: 'Zyada tar mumalik mein ye technique bzat-e-khud ghair qanooni nahi hai — asal baat ye hai ke isay istemal kaise kiya jata hai. Dost ke liye private note chhupana aam privacy hai; kisi bhi tool ko fraud, harasani ya ghalat kaam ke liye istemal karna durust nahi, aur wohi qawaneen steganography ke baghair bhi lagu hote hain. Qawaneen jagah ke hisaab se mukhtalif hote hain, is liye isay aam maloomat samjhein, qanooni mashwara nahi, aur hamesha apne ilaqay ke qanoon ki pabandi karein.',
+      h2_legal: 'Kya steganography qanooni hai?',
+      p_everyday: 'Steganography se aap ka saamna aap ki soch se zyada hota hai. Printers safhon par khamoshi se chhote tracking dots laga dete hain, photographers apne kaam mein ghair mar\'i watermarks chhupate hain, aur kuch software files ke andar malikiyat ki maloomat chhupa deta hai. Har surat mein carrier bilkul aam lagta hai — chhupi hui teh sirf usi ko nazar aati hai jo janta ho ke kahan dekhna hai aur kaise nikalna hai.',
+      h2_everyday: 'Rozmarra zindagi mein steganography',
       h1: 'Steganography kya hai?',
       p_intro: '<strong>Steganography</strong> kisi message ko kisi aam si cheez ke andar is tarah chhupane ka fun hai ke kisi ko shak hi na ho ke andar kuch hai. Lafz Greek se aaya hai: "steganos" yani dhaka hua, aur "graphia" yani likhna — yani "dhaki hui likhai".',
-      h2_history: 'Ek purana khayal',
+      h2_history: 'Steganography ki tareekh',
       p_history: 'Ye khayal hazaron saal purana hai. Qadeem Yunani ghulam ke sar par message likh kar baal uga dete thay. Doosri jang-e-azeem mein khufiya siyahi aur microdots istemal hue. Aaj digital steganography yehi kaam photos, audio aur text ke andar karti hai — farq sirf itna hai ke ab chhupana computer karta hai, aur ek emoji mein poora encrypted message sama sakta hai.',
       h2_how: 'Digital steganography kaise kaam karti hai',
       p_how1: 'Har digital file mein chhoti chhoti tabdeelian ki ja sakti hain jo insaani aankh ko nazar nahi aatin. Photo mein har pixel ke rang ki sab se chhoti qeemat (least significant bit) badalne se tasveer waisi ki waisi lagti hai, lekin un bits mein data chhupaya ja sakta hai. Text mein zero-width characters — aise characters jo screen par jagah hi nahi lete — data ke bits le ja sakte hain.',
       p_how2: 'Acha steganography tool teen cheezon ka khayal rakhta hai: cover bilkul aam lage, chhupaya gaya data asaani se nikala ja sake (sahi shakhs ke liye), aur data itna mehfooz ho ke agar koi dhoond bhi le to parh na sake. Hidden Chat teesri shart encryption se poori karta hai.',
-      h2_vs: 'Steganography vs encryption',
+      h2_vs: 'Steganography aur encryption mein farq',
       p_vs: 'Encryption message ko band karti hai lekin sab ko nazar aata hai ke kuch band hai — ek ajeeb sa encrypted block dekh kar har koi samajh jata hai. Steganography message ke wajood ko hi chhupa deti hai. Dono ka maqsad mukhtalif hai, aur sab se mazboot hifazat dono ko milane se milti hai: pehle encrypt karein, phir chhupayein. Hidden Chat bilkul yehi karta hai.',
-      h2_uses: 'Aam istemal',
+      h2_uses: 'Steganography ke aam istemaal',
       li_u1: '<strong>Private guftagu:</strong> doston ke darmiyan aisi baatein jo doosron ki nazar mein aana munasib nahi.',
       li_u2: '<strong>Watermarking:</strong> photographers apni tasveeron mein chhupa hua nishan lagate hain taake chori pakri ja sake.',
       li_u3: '<strong>Surprise messages:</strong> janam din ki mubarak ya khufiya note ek aam emoji ke andar — sirf sahi shakhs ke liye.',
-      h2_try: 'Khud azmayein',
+      h2_try: 'Khud steganography try karein',
       p_try: '<a href="/">Hidden Chat</a> mein apna pehla chhupaya hua message banayein, ya <a href="/hide-message-in-emoji.html">emoji mein message chhupane ki guide</a> parhein.'
     },
     en: {
@@ -359,22 +394,27 @@
       nav_privacy: 'Privacy Policy',
       nav_terms: 'Terms of Use',
       nav_child: 'Child Safety Standards',
-      tip_burn: 'Tip: Turn on burn-on-read and a message deletes itself after it is read.',
+      tip_burn: 'Tip: Steganography hides that a message exists; encryption protects it if it is found. Hidden Chat does both.',
       doc_title: 'What Is Steganography? Hiding Messages in Plain Sight',
+      meta_desc: 'Steganography explained in simple words: hiding a message inside an ordinary emoji, text, or photo so nobody suspects it exists.',
+      p_legal: 'In most countries the technique itself is not illegal — what matters is how it is used. Hiding a private note for a friend is ordinary privacy; using any tool for fraud, harassment, or other wrongdoing is not, and the same laws apply with or without steganography. Laws differ by place, so treat this as general information, not legal advice, and always follow the law where you live.',
+      h2_legal: 'Is steganography legal?',
+      p_everyday: 'You meet steganography more often than you might think. Printers quietly add tiny tracking dots to pages, photographers embed invisible watermarks in their work, and some software hides ownership information inside files. In each case the carrier looks completely normal — the hidden layer is only visible to someone who knows where to look and how to extract it.',
+      h2_everyday: 'Steganography in everyday life',
       h1: 'What is steganography?',
       p_intro: '<strong>Steganography</strong> is the art of hiding a message inside something ordinary so that nobody suspects anything is there. The word comes from Greek: "steganos" meaning covered, and "graphia" meaning writing — literally "covered writing".',
-      h2_history: 'An old idea',
+      h2_history: 'The history of steganography',
       p_history: 'The idea is thousands of years old. Ancient Greeks wrote messages on a slave\'s shaved head and let the hair grow back. In the Second World War, invisible inks and microdots carried secrets. Digital steganography does the same thing inside photos, audio, and text — the difference is that a computer does the hiding now, and a whole encrypted message can fit inside a single emoji.',
       h2_how: 'How digital steganography works',
       p_how1: 'Every digital file allows tiny changes that the human eye cannot see. In a photo, changing the least significant bit of each pixel\'s colour leaves the image looking identical, yet those bits can carry data. In text, zero-width characters — characters that take no space on screen — can carry the bits of a message.',
       p_how2: 'A good steganography tool balances three things: the cover must look completely ordinary, the hidden data must be easy to extract for the right person, and the data should stay unreadable even if someone finds it. Hidden Chat meets that third condition with encryption.',
       h2_vs: 'Steganography vs encryption',
       p_vs: 'Encryption locks a message, but everyone can see that something is locked — a strange block of encrypted text is obvious. Steganography hides the very existence of the message. The two solve different problems, and the strongest protection combines them: encrypt first, then hide. That is exactly what Hidden Chat does.',
-      h2_uses: 'Common uses',
+      h2_uses: 'Common uses of steganography',
       li_u1: '<strong>Private conversations:</strong> things between friends that are nobody else\'s business.',
       li_u2: '<strong>Watermarking:</strong> photographers embed invisible marks in their images so theft can be traced.',
       li_u3: '<strong>Surprise messages:</strong> a birthday note or secret message inside an ordinary emoji — for one person only.',
-      h2_try: 'Try it yourself',
+      h2_try: 'Try steganography yourself',
       p_try: 'Create your first hidden message in <a href="/">Hidden Chat</a>, or read the <a href="/hide-message-in-emoji.html">guide to hiding a message in an emoji</a>.'
     }
   };
@@ -383,9 +423,34 @@
   function t(key) { return (STRINGS[currentLang] && STRINGS[currentLang][key]) || STRINGS.ur[key] || key; }
   function applyLanguage(lang) {
     currentLang = (lang === 'en') ? 'en' : 'ur';
-    document.documentElement.lang = currentLang;
+    document.documentElement.lang = currentLang === 'en' ? 'en' : 'ur-Latn-PK';
     document.title = t('doc_title');
-    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
+    try {
+      var md = t('meta_desc');
+      if (md && md !== 'meta_desc') {
+        var setMeta = function (sel, val) { var el = document.querySelector(sel); if (el) el.setAttribute('content', val); };
+        setMeta('meta[name="description"]', md);
+        setMeta('meta[property="og:description"]', md);
+        setMeta('meta[name="twitter:description"]', md);
+      }
+      var setMeta2 = function (sel, val) { var el = document.querySelector(sel); if (el) el.setAttribute('content', val); };
+      setMeta2('meta[property="og:title"]', document.title);
+      setMeta2('meta[name="twitter:title"]', document.title);
+      setMeta2('meta[property="og:locale"]', currentLang === 'en' ? 'en_US' : 'ur_PK');
+      var canon = document.querySelector('link[rel="canonical"]');
+      if (canon) {
+        var baseUrl = canon.href.split('?')[0];
+        var selfUrl = currentLang === 'en' ? baseUrl + '?lang=en' : baseUrl;
+        canon.href = selfUrl;
+        setMeta2('meta[property="og:url"]', selfUrl);
+      }
+    } catch (e) {}
+    // i18n strings come only from the STRINGS dictionary in this file (our own
+    // trusted code, never user input), so dictionary markup may render as HTML.
+    // The tag check below is a guard: a dictionary string containing markup
+    // (e.g. a link) must never leak as literal "<a ...>" text via textContent.
+    // User-generated content never passes through t(), so this adds no XSS surface.
+    document.querySelectorAll('[data-i18n]').forEach((el) => { const s = t(el.getAttribute('data-i18n')); if (/<[a-zA-Z][^>]*>/.test(s)) { el.innerHTML = s; } else { el.textContent = s; } });
     document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
     document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
       const on = btn.getAttribute('data-lang-btn') === currentLang;
@@ -396,6 +461,7 @@
   function setLanguage(lang) {
     try { localStorage.setItem('stego_lang', lang === 'en' ? 'en' : 'ur'); } catch (e) {}
     applyLanguage(lang);
+    try { var u = new URL(location.href); if (lang === 'en') { u.searchParams.set('lang', 'en'); } else { u.searchParams.delete('lang'); } history.replaceState(null, '', u); } catch (e) {}
   }
   window.addEventListener('DOMContentLoaded', () => applyLanguage(currentLang));
 </script>
