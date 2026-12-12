@@ -146,7 +146,7 @@
       background-clip: padding-box;
     }
     ::selection { background: var(--amber); color: var(--ink); }
-    html { scroll-padding-top: 92px; }
+    html { scroll-padding-top: 92px; overflow-x: clip; }
     body {
       font-family: var(--font);
       background:
@@ -400,6 +400,10 @@
     .tabs::before {
       content: "";
       position: absolute;
+      /* Inset = body side padding + 2px tab border (offsets resolve
+         against the padding box): 16+2 desktop, 12+2 at <=640px below.
+         The mask then reaches the viewport edge exactly when the
+         container fills the width, and can never overflow it. */
       left: -18px;
       right: -18px;
       top: -14px;
@@ -1731,6 +1735,7 @@
       header h1 { font-size: 25px; }
       header .tagline { font-size: 13px; }
       .tabs { top: 10px; border-radius: 14px; padding: 5px; box-shadow: 4px 4px 0 rgba(28, 25, 23, 0.85); }
+      .tabs::before { left: -14px; right: -14px; }
       .tab-btn { font-size: 12px; padding: 7px 3px; min-height: 44px; border-radius: 10px; }
       .panel { padding: 17px; border-radius: 18px; gap: 14px; box-shadow: 5px 5px 0 var(--ink); }
       .panel::before { left: 20px; width: 78px; }

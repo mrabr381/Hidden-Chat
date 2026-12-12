@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hidden-chat-v14';
+const CACHE_NAME = 'hidden-chat-v15';
 const ASSETS = [
   '/',
   '/index.html',
