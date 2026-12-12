@@ -1636,6 +1636,7 @@
        in markup; desktop expands on load): the panel must never crush the
        chat feed — its list scrolls inside its own capped box. */
     .admin-reports-panel.collapsed .admin-reports-body { display: none; }
+    .admin-reports-panel.collapsed .admin-reports-refresh { display: none; }
     .admin-reports-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; max-height: 38dvh; overflow-y: auto; }
     .report-card { border: 2px solid var(--ink); border-radius: 12px; padding: 10px 12px; background: #fffdf7; }
     .report-card.resolved { opacity: 0.62; }
@@ -2032,11 +2033,11 @@
       <div id="adminReportsPanel" class="admin-reports-panel collapsed" style="display:none;">
         <div class="admin-reports-head">
           <strong data-i18n="reports_title">🛡️ Admin Reports — room ki reports</strong>
-          <button type="button" class="action-btn btn-secondary btn-sm" onclick="loadAdminReports()" data-i18n="reports_refresh">Refresh</button>
+          <button type="button" class="action-btn btn-secondary btn-sm admin-reports-refresh" onclick="loadAdminReports()" data-i18n="reports_refresh">Refresh</button>
           <button type="button" id="adminReportsToggle" class="action-btn btn-secondary btn-sm" onclick="toggleAdminReports()" aria-expanded="false" aria-controls="adminReportsBody" data-i18n="reports_show">Dikhayein</button>
         </div>
-        <div id="adminReportsStatus" class="status-msg"></div>
         <div id="adminReportsBody" class="admin-reports-body">
+          <div id="adminReportsStatus" class="status-msg"></div>
           <div id="adminReportsList" class="admin-reports-list"></div>
         </div>
       </div>
