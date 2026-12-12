@@ -394,6 +394,20 @@
       text-align: center;
       transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
     }
+    /* Opaque paper mask above/behind the floating sticky bar: labels
+       scrolling underneath vanish at a clean edge instead of showing
+       half-clipped in the 10-12px gap and the rounded corners. */
+    .tabs::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      right: -18px;
+      top: -14px;
+      height: 15px;
+      background: var(--paper);
+      z-index: -1;
+      pointer-events: none;
+    }
     .tab-btn:hover { background: rgba(246, 239, 227, 0.14); color: #ffffff; }
     .tab-btn.active {
       background: var(--grad);
@@ -637,6 +651,7 @@
       color: var(--ink-2);
       cursor: pointer;
       line-height: 1.5;
+      min-height: 44px;
     }
     .room-count {
       font-size: 13px;
@@ -683,7 +698,7 @@
     }
     .btn-danger:hover { background: #ffd3d3; box-shadow: 4px 4px 0 var(--ink); }
     .btn-sm {
-      min-height: 40px;
+      min-height: 44px;
       padding: 7px 13px;
       font-size: 12.5px;
       border-radius: 10px;
@@ -703,7 +718,7 @@
       font-family: var(--font);
       font-size: 12px;
       font-weight: 650;
-      min-height: 38px;
+      min-height: 44px;
       padding: 7px 11px;
       border-radius: 9px;
       box-shadow: 2px 2px 0 var(--ink);
@@ -717,7 +732,6 @@
     .mini-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
     .mini-danger { color: var(--danger-text); }
     .mini-danger:hover { background: var(--danger-soft); }
-    .msg-actions .mini-btn { min-height: 38px; }
     .msg-actions .mini-btn[data-report-id]:hover,
     .msg-actions .mini-btn[data-block-uid]:hover,
     .msg-actions .mini-btn[data-del-id]:hover {
@@ -849,7 +863,7 @@
       font-family: var(--font);
       font-size: 12.5px;
       font-weight: 600;
-      min-height: 40px;
+      min-height: 44px;
       padding: 7px 13px;
       border-radius: 999px;
       background: var(--card);
@@ -864,13 +878,41 @@
     .cover-chip:nth-child(3n+2) { transform: rotate(0.8deg); }
     .cover-chip:hover { background: var(--amber-soft); transform: rotate(0deg) translateY(-2px); box-shadow: 3px 3px 0 var(--ink); }
     .cover-chip:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+    .cover-chip.selected {
+      background: var(--coral);
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: rotate(-1deg);
+    }
+    /* Encoder phrases get their own scroll tray: uncapped, the 16 phrases
+       stack 16 rows / 830px tall at 390px and push Encrypt ~1,900px below
+       the panel top. Cap = 3 full rows (3x44 + 2x8 gap + 12px padding
+       top/bottom + border); the rest scroll inside the tray. */
+    #encodeCoverChips {
+      max-height: 176px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-gutter: stable;
+      padding: 12px;
+      background: var(--tray);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: inset 2px 2px 0 rgba(28, 25, 23, 0.1);
+    }
     .emoji-picker {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      /* Fixed 48px cells: tray height below is exactly 3 full rows
+         (3x48 + 2x8 gap + 11px padding top/bottom + border = 186px,
+         minus 6px so the rotated 4th row shows no sliver).
+         The old fluid columns + 190px cap left a 17-21px sliver of the
+         4th row clipped at the tray's bottom edge. */
+      grid-template-columns: repeat(auto-fill, 48px);
+      justify-content: space-between;
       gap: 8px;
       margin-top: 4px;
-      max-height: 190px;
+      max-height: 180px;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-gutter: stable;
       padding: 11px;
       background: var(--tray);
       border: 2px solid var(--ink);
@@ -1180,6 +1222,9 @@
     }
     .composer-row .status-msg { flex: 1 1 220px; min-width: 0; }
     #sendChatBtn { min-height: 50px; padding: 12px 22px; font-size: 15px; flex: 0 0 auto; }
+    /* Composer touch floors: secret >=52px, cover row >=48px, attach >=44px. */
+    #chatSecretInput { min-height: 52px; }
+    #chatCoverInput, #coverInputColumn .input-row .btn-sm { min-height: 48px; }
     .attach-bar {
       display: flex;
       align-items: center;
@@ -1302,6 +1347,15 @@
       margin-top: 6px;
     }
     .lsb-output-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    /* Fix round 3 (Decoder + Image Stego): 44px targets on desktop too
+       (mobile already bumps .mini-btn/.btn-sm), readable placeholder on
+       the dark output wells, carrier/decode previews, mobile jump row. */
+    #encodedOutput::placeholder, #decodedOutput::placeholder, #lsbDecodedText::placeholder { color: #a8a29e; }
+    .stego-file-card > span { overflow-wrap: anywhere; min-width: 0; }
+    .lsb-file-preview { display: none; max-width: 100%; max-height: 180px; width: auto; height: auto;
+      border-radius: 10px; border: 2px solid var(--ink); object-fit: contain; background: var(--feed); }
+    .lsb-jump-row { display: none; }
+    #lsbEncodeBox, #lsbDecodeBox { scroll-margin-top: 86px; }
 
     /* ---------- Modals / lightbox ---------- */
     .modal-backdrop {
@@ -1702,7 +1756,20 @@
       .composer-row .status-msg { flex: none; }
       #sendChatBtn { width: 100%; }
       .btn-row .action-btn { flex: 1 1 44%; }
-      .emoji-picker { grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px; padding: 8px; }
+      .lsb-jump-row { display: flex; gap: 8px; }
+      /* Copy/Clear share one row on phones (the <=480px 100% stack pushed
+         the status/output ~55px further down in both tabs). */
+      #decodePanel .btn-row .action-btn, #lsbPanel .btn-row .action-btn { flex: 1 1 44%; }
+      .lsb-jump-row .mini-btn { flex: 1 1 0; justify-content: center; }
+      /* 44px cells x6 across at 390px; 158px = exactly 3 full rows
+         (3x44 + 2x6 gap + 8px padding top/bottom + border = 164px,
+         minus 6px so the rotated 4th row shows no sliver). */
+      .emoji-picker { grid-template-columns: repeat(auto-fill, 44px); gap: 6px; padding: 8px; max-height: 158px; }
+      /* Encoder attach/decoy: two equal columns, never squeezed into the
+         chat composer's 3-column grid. */
+      #encodeAttachBar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch; }
+      #encodeAttachBar .mini-btn { min-height: 48px; justify-content: center; text-align: center; white-space: normal; line-height: 1.25; }
+      #encodeAttachBar .media-badge, #encodeAttachBar #clearEncodeImgBtn { grid-column: 1 / -1; }
       .stego-img-preview { max-width: 100%; }
       .modal-card { padding: 20px; border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); }
       .modal-backdrop { padding: 10px; align-items: flex-start; padding-top: 24px; }
@@ -1727,31 +1794,16 @@
       .chat-topbar.join-collapsed .grid-3,
       .chat-topbar.join-collapsed #adminClaimPanel,
       .chat-topbar.join-collapsed #adminSecretPanel { display: none !important; }
-      /* Panel height leaves room for the sticky tabs (top ~86px) plus its
-         own 5px hard shadow, so the composer bottom never sits under the
-         viewport edge or the house slot that follows the panel. */
-      #chatPanel.active { display: flex; flex-direction: column; height: calc(100svh - 94px); height: calc(100dvh - 94px); min-height: 300px; overflow: hidden; z-index: 1; }
+      /* Panel grows to its natural height (min one viewport below the
+         sticky tabs) and the page scrolls: nothing inside is crushed or
+         clipped to fit a fixed app-height box. */
+      #chatPanel.active { display: flex; flex-direction: column; height: auto; min-height: calc(100dvh - 94px); overflow: visible; z-index: 1; }
       #chatPanel { padding: 8px; gap: 6px; }
       #chatPanel .panel-head { display: none; }
-      /* Topbar may shrink (scrolling internally) so the feed below can
-         always keep its 35dvh floor; pre-join it keeps its natural height
-         so the Join fields are never hidden behind that internal scroll. */
-      .chat-topbar { flex: 0 1 auto; min-height: 0; max-height: 44dvh; overflow-y: auto; padding: 8px; gap: 6px; }
-      body:not(.room-joined) .chat-topbar { flex: 0 0 auto; }
-      /* Pre-join the panel grows past the fixed height instead of
-         clipping: natural topbar + 35dvh feed floor + composer exceeds
-         calc(100dvh - 94px) at 390x844 (by ~16px EN, ~51px UR), and the
-         panel's overflow:hidden cut the Send button's bottom. Growing
-         keeps Join fields, feed floor and Send all fully visible; the
-         page scrolls the small remainder. Joined keeps the fixed
-         app-height panel; keyboard height (<=520px block below)
-         restores the fixed height pre-join too. */
-      body:not(.room-joined) #chatPanel.active { height: auto; min-height: calc(100dvh - 94px); }
-      /* Cap the pre-join composer at its designed 128px (inputs grid
-         scrolls inside) so the growing panel above only adds the
-         ~16-51px needed to un-clip Send, instead of the composer's
-         full natural height. Options-open may grow taller. */
-      body:not(.room-joined) .chat-composer:not(.options-open) { max-height: 128px; }
+      /* Topbar keeps its natural height in every state (Join fields,
+         admin panel, action grid fully visible); only at keyboard
+         height (<=520px block below) is it capped with internal scroll. */
+      .chat-topbar { flex: none; max-height: none; overflow: visible; padding: 8px; gap: 6px; }
       .chat-topbar label { display: none; }
       .chat-status-strip { gap: 6px; padding-bottom: 8px; }
       /* Badge row wraps — the Live badge text is never clipped at the
@@ -1781,34 +1833,33 @@
       body:not(.room-joined) #adminClaimPanel,
       body:not(.room-joined) #chatPanel .center-row,
       body:not(.room-joined) #chatPanel .typing-strip { display: none; }
-      /* Feed floor: at least 35dvh in EVERY mobile state (pre-join,
-         joined, admin panel open, keyboard height). The topbar and
-         composer shrink/scroll around it instead of crushing it. */
-      .chat-feed { flex: 1 1 auto; height: auto; min-height: 35dvh; }
+      /* Feed pinned at exactly 35dvh in EVERY mobile state (pre-join,
+         joined, admin panel open, keyboard height); it scrolls
+         internally and never grows/shrinks with the rows around it. */
+      .chat-feed { flex: none; height: 35dvh; min-height: 35dvh; }
       /* safe center: empty-state centres when it fits, top-aligns (never
          clips its first line) when the feed is shorter than the card. */
       .chat-feed:has(.chat-empty) { justify-content: safe center; }
       .chat-empty { margin: 0 auto; flex: none; padding: 6px 10px; font-size: 12px; line-height: 1.45; }
       .chat-empty::before { font-size: 14px; margin-bottom: 0; }
       .typing-strip { flex: none; }
-      /* Composer may shrink beside the feed floor, but its tools row and
-         Send row are pinned: only the inputs grid scrolls between them,
-         so Send is always visible without scrolling the composer. */
-      .chat-composer { flex: 0 1 auto; min-height: 166px; overflow: hidden; padding: 6px 8px; gap: 5px; z-index: 2; box-shadow: 4px 4px 0 var(--ink); }
-      body:not(.room-joined) .chat-composer { min-height: 128px; }
+      /* Composer keeps its natural height (panel grows, page scrolls):
+         secret 52px, cover 48px and attach 44px floors are never crushed
+         by a shrinking composer or an internally scrolling inputs grid. */
+      .chat-composer { flex: none; min-height: 0; overflow: visible; padding: 6px 8px; gap: 5px; z-index: 2; box-shadow: 4px 4px 0 var(--ink); }
       .chat-composer > * { flex: none; }
-      #composerInputsGrid { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+      #composerInputsGrid { flex: none; overflow: visible; }
       .mobile-composer-tools { margin-bottom: 0; }
       .composer-row { gap: 6px; flex-direction: row; align-items: center; background: var(--card); padding-top: 4px; }
       .composer-row .status-msg { flex: 1 1 0; min-width: 0; }
       #sendChatBtn { flex: 0 0 56%; width: auto; font-size: 13.5px; line-height: 1.2; padding: 8px 10px; }
-      .composer-row .status-msg { max-height: 30px; overflow: hidden; font-size: 11px; line-height: 1.35; }
-      .attach-bar { margin-top: 4px; }
+      .composer-row .status-msg { max-height: none; overflow: visible; overflow-wrap: anywhere; font-size: 11.5px; line-height: 1.35; }
+      #chatAttachBar { margin-top: 4px; }
       .mobile-composer-tools { display: flex; gap: 8px; margin-bottom: 8px; }
       .mobile-tool-btn { flex: 1; min-height: 44px; font-family: var(--mono); font-size: 12.5px; font-weight: 800; background: var(--card); color: var(--ink); border: 2px solid var(--ink); border-radius: 10px; box-shadow: 2px 2px 0 var(--ink); cursor: pointer; }
       .mobile-tool-btn.active { background: var(--grad); }
       .composer-mode-bar { display: none; }
-      .chat-composer.options-open .composer-mode-bar { display: flex; flex-direction: column; gap: 8px; flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+      .chat-composer.options-open .composer-mode-bar { display: flex; flex-direction: column; gap: 8px; flex: none; overflow: visible; }
       .composer-mode-bar .mode-label { display: none; }
       .mode-switch-group { flex-wrap: wrap; }
       #quickCoverSection { display: none; }
@@ -1824,9 +1875,9 @@
       .center-row { flex: none; }
       /* Attach buttons wrap in a 3-column grid — every button fully
          visible and tappable, nothing cut off at the right edge. */
-      .attach-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; overflow: visible; padding-bottom: 0; }
-      .attach-bar .mini-btn { min-height: 44px; white-space: normal; line-height: 1.25; padding: 6px 4px; font-size: 12px; }
-      .attach-bar .media-badge { grid-column: 1 / -1; }
+      #chatAttachBar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; overflow: visible; padding-bottom: 0; }
+      #chatAttachBar .mini-btn { min-height: 44px; white-space: normal; line-height: 1.25; padding: 6px 4px; font-size: 12px; }
+      #chatAttachBar .media-badge { grid-column: 1 / -1; }
       .composer-row .status-msg { font-size: 11.5px; }
       #sendChatBtn { min-height: 48px; }
       .typing-strip { min-height: 18px; }
@@ -1838,18 +1889,15 @@
       .typing-strip { display: none; }
       #composerInputsGrid label { display: none; }
       .composer-row .status-msg { display: none; }
-      /* The 35dvh feed floor holds at keyboard height too; the topbar
-         (even pre-join) shrinks/scrolls to make room for it. */
-      .chat-feed { min-height: 35dvh; }
-      body:not(.room-joined) .chat-topbar { flex: 0 1 auto; }
-      /* Keyboard height keeps the fixed panel height pre-join (the
-         grow-past-viewport rule above would push Send under the
-         keyboard); the topbar scrolls internally instead. */
-      body:not(.room-joined) #chatPanel.active { height: calc(100dvh - 94px); min-height: 300px; }
-      .attach-bar { display: none; }
-      .chat-composer.options-open .attach-bar { display: grid; }
+      /* Feed stays pinned at 35dvh at keyboard height too. */
+      .chat-feed { height: 35dvh; min-height: 35dvh; }
+      /* Keyboard height: panel still grows and the page scrolls; only
+         the topbar is capped (22dvh, internal scroll) so the composer
+         stays reachable without crushing its rows. */
+      #chatAttachBar { display: none; }
+      .chat-composer.options-open #chatAttachBar { display: grid; }
       #chatSecretInput::placeholder, #chatCoverInput::placeholder { font-size: 12px; }
-      .chat-topbar { max-height: 22dvh; padding: 8px; }
+      .chat-topbar { max-height: 22dvh; overflow-y: auto; padding: 8px; }
       /* Keyboard height: secret+cover share one row so the feed keeps
          a usable height; attach spans full width when Options is open. */
       #composerInputsGrid { grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -1859,8 +1907,7 @@
       #chatAttachBar { grid-row: 2; grid-column: 1 / -1; }
       #chatDuressDrawer { grid-row: 3; grid-column: 1 / -1; }
       #chatPanel { padding: 6px; }
-      .chat-composer { padding: 4px 6px; min-height: 104px; }
-      body:not(.room-joined) .chat-composer { min-height: 104px; }
+      .chat-composer { padding: 4px 6px; min-height: 0; }
       /* Keyboard height: tools row yields so the secret input + Send
          stay visible beside the 35dvh feed floor. */
       .mobile-composer-tools { display: none; }
@@ -2123,7 +2170,7 @@
         </div>
       </div>
       <div class="composer-row">
-        <div id="chatStatus" class="status-msg" data-i18n="chat_status_default">Offline users online aate hi chat history sync ho jayegi.</div>
+        <div id="chatStatus" class="status-msg" data-i18n="chat_status_default">Members online aate hi history sync ho jayegi.</div>
         <button class="action-btn" id="sendChatBtn" onclick="sendChatMessage()" data-i18n="send_btn">🚀 Encrypt &amp; Send Stego Message</button>
       </div>
     </div>
@@ -2166,7 +2213,7 @@
     <div class="grid-2">
       <div>
         <label for="encodePassword" data-i18n="enc_pass_label">Optional Secret Password:</label>
-        <input type="password" id="encodePassword" data-i18n-placeholder="enc_pass_ph" placeholder="Asal hifazat ke liye password lazmi hai...">
+        <input type="password" id="encodePassword" data-i18n-placeholder="enc_pass_ph" placeholder="Asal hifazat ke liye password...">
         <p id="encodeNoPassWarn" class="warn-note" data-i18n="enc_nopass_warn">⚠️ Password ke baghair ye sirf encoding hai — koi bhi decode kar sakta hai. App format — asal hifazat ke liye password lazmi hai.</p>
         <label class="check-row"><input type="checkbox" id="encodeNoPassConfirm"> <span data-i18n="enc_nopass_confirm">Samajh gaya — bina password ke encode karna hai (sirf encoding, encryption nahi).</span></label>
       </div>
@@ -2215,12 +2262,13 @@
       </div>
       <div>
         <label for="decodePassword" data-i18n="dec_pass_label">Decryption Password (If password-protected):</label>
-        <input type="password" id="decodePassword" data-i18n-placeholder="dec_pass_ph" placeholder="Agar password lagaya tha to yahan likhein...">
+        <input type="password" id="decodePassword" data-i18n-placeholder="dec_pass_ph" placeholder="Password lagaya tha to likhein...">
         <p class="field-hint" data-i18n="dec_hint">App format — asal hifazat ke liye password lazmi hai. Bina password wala message sirf encoding hai, koi bhi decode kar sakta hai.</p>
       </div>
     </div>
 
     <button class="action-btn" onclick="handleDecode()" data-i18n="dec_btn">🔓 Extract &amp; Decrypt Hidden Text</button>
+    <div id="decodeStatus" class="status-msg"></div>
 
     <div>
       <label for="decodedOutput" data-i18n="dec_out_label">Extracted Secret Text / Media:</label>
@@ -2251,7 +2299,6 @@
         <button class="action-btn btn-secondary" onclick="copyOutput('decodedOutput', 'decodeStatus')" data-i18n="copy_decoded_btn">📋 Copy Decoded Text</button>
         <button class="action-btn btn-secondary" onclick="clearDecode()" data-i18n="clear_btn">🧹 Clear</button>
       </div>
-      <div id="decodeStatus" class="status-msg"></div>
     </div>
   </div>
 
@@ -2268,13 +2315,19 @@
       </div>
     </div>
 
+    <div class="lsb-jump-row">
+      <button type="button" class="mini-btn" onclick="document.getElementById('lsbEncodeBox').scrollIntoView({behavior:'smooth'})" data-i18n="lsb_jump_hide">1. Hide Secret</button>
+      <button type="button" class="mini-btn" onclick="document.getElementById('lsbDecodeBox').scrollIntoView({behavior:'smooth'})" data-i18n="lsb_jump_extract">2. Extract Secret</button>
+    </div>
+
     <div class="grid-2">
       <!-- LSB ENCODE -->
-      <div class="lsb-preview-box">
+      <div class="lsb-preview-box" id="lsbEncodeBox">
         <div class="lsb-col-title" data-i18n="lsb_enc_title">1. Hide Secret Inside Image Pixels (LSB Encode)</div>
         <div>
           <label for="lsbCoverInput" data-i18n="lsb_cover_label">Select Carrier Image (PNG/JPG):</label>
           <input type="file" id="lsbCoverInput" accept="image/png,image/jpeg,image/webp" onchange="handleLsbCoverSelect(event)">
+          <img id="lsbCoverPreview" class="lsb-file-preview" width="320" height="180" decoding="async" data-i18n-alt="img_lsb_alt" alt="LSB steganography engine se bani photo jismein encrypted message chhupa hai">
         </div>
         <div>
           <label for="lsbSecretText" data-i18n="lsb_secret_label">Secret Message to Hide in Pixels:</label>
@@ -2287,7 +2340,7 @@
         <button type="button" class="action-btn" onclick="encodeLsbImage()" data-i18n="lsb_enc_btn">🖼️ Inject Secret into Image Pixels</button>
         <div id="lsbEncodeStatus" class="status-msg"></div>
         <div id="lsbOutputWrap" class="lsb-output" style="display:none;">
-          <img id="lsbResultPreview" class="stego-img-preview" width="320" height="260" decoding="async" data-i18n-alt="img_lsb_alt" alt="LSB steganography engine se bani photo jismein encrypted message chhupa hai">
+          <img id="lsbResultPreview" class="stego-img-preview" width="320" height="260" decoding="async" data-i18n-alt="img_lsb_alt" alt="LSB steganography engine se bani photo jismein encrypted message chhupa hai" onclick="openImageLightbox(this.src, 'hidden-chat-stego-image.png')" title="Click to view full size">
           <div class="lsb-output-actions">
             <button type="button" class="action-btn btn-secondary btn-sm" onclick="downloadLsbResult()" data-i18n="lsb_download_btn">⬇️ Download Stego PNG</button>
             <button type="button" class="action-btn btn-sm" onclick="sendLsbImageToChat()" data-i18n="lsb_send_chat_btn">💬 Send Stego PNG in Chat</button>
@@ -2296,22 +2349,27 @@
       </div>
 
       <!-- LSB DECODE -->
-      <div class="lsb-preview-box">
+      <div class="lsb-preview-box" id="lsbDecodeBox">
         <div class="lsb-col-title decode" data-i18n="lsb_dec_title">2. Extract Secret From Stego PNG (LSB Decode)</div>
         <div>
           <label for="lsbDecodeFileInput" data-i18n="lsb_upload_label">Upload Stego PNG Image:</label>
           <input type="file" id="lsbDecodeFileInput" accept="image/png" onchange="handleLsbDecodeFileSelect(event)">
+          <img id="lsbDecodePreview" class="lsb-file-preview" width="320" height="180" decoding="async" data-i18n-alt="img_lsb_alt" alt="LSB steganography engine se bani photo jismein encrypted message chhupa hai">
         </div>
         <div>
           <label for="lsbDecodePass" data-i18n="lsb_dec_pass_label">Decryption Password (If locked):</label>
           <input type="password" id="lsbDecodePass" maxlength="128" autocomplete="off" data-i18n-placeholder="lsb_dec_pass_ph" placeholder="Password dalein...">
         </div>
         <button type="button" class="action-btn" onclick="decodeLsbImage()" data-i18n="lsb_dec_btn">🔓 Extract Secret from Pixels</button>
+        <div id="lsbDecodeStatus" class="status-msg"></div>
         <div>
           <label for="lsbDecodedText" data-i18n="lsb_out_label">Extracted Secret Message:</label>
           <textarea id="lsbDecodedText" rows="4" readonly data-i18n-placeholder="lsb_out_ph" placeholder="Tasveer ke pixels se nikla hua secret message yahan aayega..."></textarea>
+          <div class="btn-row">
+            <button type="button" class="action-btn btn-secondary" onclick="copyOutput('lsbDecodedText', 'lsbDecodeStatus')" data-i18n="copy_decoded_btn">📋 Copy Decoded Text</button>
+            <button type="button" class="action-btn btn-secondary" onclick="clearLsbDecode()" data-i18n="clear_btn">🧹 Clear</button>
+          </div>
         </div>
-        <div id="lsbDecodeStatus" class="status-msg"></div>
       </div>
     </div>
   </div>
@@ -2543,7 +2601,7 @@
       cover_label: 'Visible Cover Emoji / Innocuous Text:',
       cover_ph: 'Cover emoji / jumla...',
       random_cover_title: 'Random innocent cover text or emoji',
-      chat_status_default: 'Offline users online aate hi chat history sync ho jayegi.',
+      chat_status_default: 'Members online aate hi history sync ho jayegi.',
       send_btn: '🚀 Encrypt & Send Stego Message',
       encode_eyebrow: 'Studio · Encode',
       encode_title: 'Encoder — hide a secret',
@@ -2561,7 +2619,7 @@
       enc_decoy_msg_label: '🎭 Fake Message (Jo Fake Password par khule):',
       enc_decoy_msg_ph: 'Be-zarar message yahan likhein...',
       enc_pass_label: 'Optional Secret Password:',
-      enc_pass_ph: 'Asal hifazat ke liye password lazmi hai...',
+      enc_pass_ph: 'Asal hifazat ke liye password...',
       enc_nopass_warn: '⚠️ Password ke baghair ye sirf encoding hai — koi bhi decode kar sakta hai. App format — asal hifazat ke liye password lazmi hai.',
       enc_nopass_confirm: 'Samajh gaya — bina password ke encode karna hai (sirf encoding, encryption nahi).',
       enc_carrier_label: 'Selected Emoji / Cover Text:',
@@ -2578,7 +2636,7 @@
       dec_input_label: 'Paste Emoji / Message with Hidden Data:',
       dec_input_ph: 'Yahan encoded emoji ya chat message paste karein...',
       dec_pass_label: 'Decryption Password (If password-protected):',
-      dec_pass_ph: 'Agar password lagaya tha to yahan likhein...',
+      dec_pass_ph: 'Password lagaya tha to likhein...',
       dec_hint: 'App format — asal hifazat ke liye password lazmi hai. Bina password wala message sirf encoding hai, koi bhi decode kar sakta hai.',
       dec_btn: '🔓 Extract & Decrypt Hidden Text',
       dec_out_label: 'Extracted Secret Text / Media:',
@@ -2593,6 +2651,8 @@
       lsb_eyebrow: 'Studio · Image Stego',
       lsb_title: '🖼️ Image-in-Image Pixel Steganography (LSB Engine)',
       lsb_desc: 'Normal tasveer ke pixels (Least Significant Bits) ke andar secret password-locked data chupayein',
+      lsb_jump_hide: '1. Secret Chupayein',
+      lsb_jump_extract: '2. Secret Nikalein',
       lsb_step1: 'Carrier image',
       lsb_step2: 'Secret',
       lsb_step3: 'Stego PNG',
@@ -2751,6 +2811,7 @@
       dec_legacy_ok: 'Purana (legacy) message decode ho gaya — ye encrypted nahi tha, sirf encoding thi.',
       dec_ok: 'Secret message kamyabi se decode ho gaya!',
       copied: 'Clipboard par copy ho gaya!',
+      copy_empty: 'Output khaali hai — copy karne ke liye pehle kuch tayyar karein.',
       claim_paste: 'Admin Secret paste karein.',
       claim_no_record: 'Is room ka Admin record nahi mila — pehle room join karein. (Agar room purana hai to Admin claim available nahi.)',
       claim_no_live: 'Live sync available nahi — Admin claim ke liye server connection chahiye.',
@@ -2799,7 +2860,7 @@
       feed_img_title: 'Click to view full size',
       join_room_id_first: 'Room ID likhein ya 🎲 Random Room ID dabayein.',
       join_terms_first: 'Room join karne se pehle rules qabool karein.',
-      join_ok: 'Room "{room}" join ho gaya! Purani chat history sync ho gayi hai.',
+      join_ok: 'Room "{room}" join ho gaya — history sync ho gayi.',
       join_local: 'Room "{room}" (Local Demo) — messages sirf is device par hain. Live sync ke liye server/API key chahiye.',
       clearview_done: 'Sirf aapki screen se purani chat clear ho gayi (baqi users ke paas safe hai).',
       clearroom_admin_only: '⛔ Sirf Room Admin hi sab ke liye room clear kar sakta hai! Agar aap creator hain to Admin Secret se "Admin claim karein" istemal karein.',
@@ -2920,7 +2981,7 @@
       cover_label: 'Visible Cover Emoji / Innocuous Text:',
       cover_ph: 'Cover emoji / text...',
       random_cover_title: 'Random innocent cover text or emoji',
-      chat_status_default: 'Offline users sync chat history when they come online.',
+      chat_status_default: 'History syncs when members come online.',
       send_btn: '🚀 Encrypt & Send Stego Message',
       encode_eyebrow: 'Studio · Encode',
       encode_title: 'Encoder — hide a secret',
@@ -2938,7 +2999,7 @@
       enc_decoy_msg_label: '🎭 Fake Message (Opens with the Fake Password):',
       enc_decoy_msg_ph: 'Write an innocent message here...',
       enc_pass_label: 'Optional Secret Password:',
-      enc_pass_ph: 'A password is required for real protection...',
+      enc_pass_ph: 'Password for real protection...',
       enc_nopass_warn: '⚠️ Without a password this is only encoding — anyone can decode it. App format — a password is required for real protection.',
       enc_nopass_confirm: 'I understand — encode without a password (encoding only, not encryption).',
       enc_carrier_label: 'Selected Emoji / Cover Text:',
@@ -2970,6 +3031,8 @@
       lsb_eyebrow: 'Studio · Image Stego',
       lsb_title: '🖼️ Image-in-Image Pixel Steganography (LSB Engine)',
       lsb_desc: 'Hide secret password-locked data inside the pixels (Least Significant Bits) of a normal image',
+      lsb_jump_hide: '1. Hide Secret',
+      lsb_jump_extract: '2. Extract Secret',
       lsb_step1: 'Carrier image',
       lsb_step2: 'Secret',
       lsb_step3: 'Stego PNG',
@@ -3128,6 +3191,7 @@
       dec_legacy_ok: 'Old (legacy) message decoded — it was not encrypted, only encoded.',
       dec_ok: 'Secret message decoded successfully!',
       copied: 'Copied to clipboard!',
+      copy_empty: 'Nothing to copy yet — the output is empty.',
       claim_paste: 'Please paste the Admin Secret.',
       claim_no_record: 'No Admin record found for this room — join the room first. (If the room is old, Admin claim is not available.)',
       claim_no_live: 'Live sync is not available — Admin claim needs a server connection.',
@@ -3176,7 +3240,7 @@
       feed_img_title: 'Click to view full size',
       join_room_id_first: 'Enter a Room ID or press 🎲 Random Room ID.',
       join_terms_first: 'Please accept the rules before joining the room.',
-      join_ok: 'Joined room "{room}"! Past chat history has synced.',
+      join_ok: 'Joined "{room}" — history synced.',
       join_local: 'Room "{room}" (Local Demo) — messages stay on this device only. Live sync needs a server/API key.',
       clearview_done: 'Past chat cleared from your screen only (other users still have it).',
       clearroom_admin_only: '⛔ Only the Room Admin can clear the room for everyone! If you are the creator, use "Claim Admin" with the Admin Secret.',
@@ -3349,11 +3413,17 @@
     const item = document.createElement('div');
     item.className = 'emoji-item' + (idx === 0 ? ' selected' : '');
     item.textContent = emo;
-    item.onclick = () => {
+    item.tabIndex = 0;
+    item.setAttribute('role', 'button');
+    item.setAttribute('aria-label', emo);
+    const pickEmoji = () => {
       document.querySelectorAll('.emoji-item').forEach(el => el.classList.remove('selected'));
+      document.querySelectorAll('#encodeCoverChips .cover-chip.selected').forEach(el => el.classList.remove('selected'));
       item.classList.add('selected');
       selectedEmojiInput.value = emo;
     };
+    item.onclick = pickEmoji;
+    item.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickEmoji(); } };
     picker.appendChild(item);
   });
 
@@ -3443,7 +3513,12 @@
         c2.type = 'button';
         c2.className = 'cover-chip';
         c2.textContent = phrase;
-        c2.onclick = () => { document.getElementById('selectedEmoji').value = phrase; };
+        c2.onclick = () => {
+          document.getElementById('selectedEmoji').value = phrase;
+          document.querySelectorAll('.emoji-item.selected').forEach(el => el.classList.remove('selected'));
+          encodeChips.querySelectorAll('.cover-chip.selected').forEach(el => el.classList.remove('selected'));
+          c2.classList.add('selected');
+        };
         encodeChips.appendChild(c2);
       });
     }
@@ -4129,6 +4204,8 @@
       const img = new Image();
       img.onload = () => {
         lsbCoverImgElement = img;
+        const prev = document.getElementById('lsbCoverPreview');
+        if (prev) { prev.src = dataUri; prev.style.display = 'block'; }
         if (status) {
           const maxBytes = Math.floor((img.width * img.height * 3) / 8) - 64;
           status.textContent = t('lsb_carrier_loaded', { w: img.width, h: img.height, bytes: Math.max(0, maxBytes) });
@@ -4242,6 +4319,8 @@
       const img = new Image();
       img.onload = () => {
         lsbDecodeImgElement = img;
+        const prev = document.getElementById('lsbDecodePreview');
+        if (prev) { prev.src = dataUri; prev.style.display = 'block'; }
         if (status) {
           status.textContent = t('lsb_png_loaded', { w: img.width, h: img.height });
           status.className = 'status-msg success';
@@ -4836,6 +4915,10 @@
     const imgWrap = document.getElementById('decodedImageWrap');
     const imgPreview = document.getElementById('decodedImagePreview');
     if (imgWrap) imgWrap.style.display = 'none';
+    const audWrap0 = document.getElementById('decodedAudioWrap');
+    const docWrap0 = document.getElementById('decodedDocWrap');
+    if (audWrap0) audWrap0.style.display = 'none';
+    if (docWrap0) docWrap0.style.display = 'none';
 
     const res = await unpackAndDecryptSmart(extracted, password);
     if (res.ok) {
@@ -4896,7 +4979,11 @@
   function copyOutput(elementId, statusId) {
     const target = document.getElementById(elementId);
     const status = document.getElementById(statusId);
-    if (!target.value) return;
+    if (!target.value) {
+      status.textContent = t('copy_empty');
+      status.className = 'status-msg warning';
+      return;
+    }
 
     const fallbackCopy = () => {
       target.select();
@@ -4928,8 +5015,29 @@
 
   function clearDecode() {
     document.getElementById('decodeInput').value = '';
+    document.getElementById('decodePassword').value = '';
     document.getElementById('decodedOutput').value = '';
     document.getElementById('decodeStatus').textContent = '';
+    ['decodedImageWrap', 'decodedAudioWrap', 'decodedDocWrap'].forEach(id => {
+      const w = document.getElementById(id);
+      if (w) w.style.display = 'none';
+    });
+    const img = document.getElementById('decodedImagePreview');
+    if (img) { img.removeAttribute('src'); delete img.dataset.filename; }
+    const aud = document.getElementById('decodedAudioPlayer');
+    if (aud) aud.removeAttribute('src');
+    lastDecodedDocUri = '';
+    lastDecodedDocName = '';
+  }
+
+  function clearLsbDecode() {
+    document.getElementById('lsbDecodeFileInput').value = '';
+    document.getElementById('lsbDecodePass').value = '';
+    document.getElementById('lsbDecodedText').value = '';
+    document.getElementById('lsbDecodeStatus').textContent = '';
+    const prev = document.getElementById('lsbDecodePreview');
+    if (prev) { prev.removeAttribute('src'); prev.style.display = 'none'; }
+    lsbDecodeImgElement = null;
   }
 
   // ============================================================================
@@ -6529,6 +6637,24 @@
       document.getElementById('tabBtnDecode').classList.add('active');
       document.getElementById('decodePanel').classList.add('active');
     }
+    // Merged fix (encoder + decoder audits): switching while scrolled
+    // deep in another tab could land the new panel's head under the
+    // sticky tab bar, or leave the panel effectively off-screen below
+    // (shorter panel + scroll clamping). In those two cases only,
+    // scroll so the panel top lands just below the stuck bar
+    // (80-86px); a tab tap from the top of the page keeps its place.
+    requestAnimationFrame(() => {
+      const panel = document.querySelector('.panel.active');
+      const tabs = document.querySelector('.tabs');
+      if (!panel || !tabs) return;
+      const panelTop = panel.getBoundingClientRect().top;
+      const headCovered = panelTop < tabs.getBoundingClientRect().bottom;
+      const offScreenBelow = panelTop > window.innerHeight - 160;
+      if (headCovered || offScreenBelow) {
+        const targetTop = Math.max(80, Math.min(86, tabs.offsetHeight + 24));
+        window.scrollTo({ top: Math.max(0, window.scrollY + panelTop - targetTop), behavior: 'instant' });
+      }
+    });
   }
 
   function updateDbBadge() {
