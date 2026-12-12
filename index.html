@@ -1562,6 +1562,7 @@
       transition: background 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
     }
     .legal-links a:hover { background: var(--amber-soft); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+    .site-footer .legal-links { flex: 1 1 100%; justify-content: center; margin-top: 0; padding-top: 0; border-top: none; }
     .site-footer {
       width: 100%;
       max-width: 1024px;
@@ -1604,12 +1605,12 @@
     .house-slot { border: 2px dashed var(--ink); border-radius: 14px; background: var(--paper-2, #efe6d4); display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px 16px; position: relative; }
     .house-slot .house-tip { font-size: 14px; font-weight: 700; color: var(--ink); max-width: 56ch; }
     .house-slot .house-stamp { position: absolute; top: 6px; right: 10px; background: var(--paper-2, #efe6d4); font-family: var(--mono); font-size: 9px; font-weight: 900; letter-spacing: 0.1em; color: var(--ink-2); border: 1.5px solid var(--ink-2); border-radius: 4px; padding: 1px 5px; transform: rotate(3deg); }
-    .slot-leaderboard { min-height: 90px; max-width: 728px; margin: 0 auto; width: 100%; }
+    .slot-leaderboard { min-height: 90px; max-width: 728px; margin: 24px auto 0; width: 100%; }
     .slot-mobile { display: none; }
     .slot-sidebar { display: none; }
     @media (max-width: 640px) {
       .slot-leaderboard { display: none; }
-      .slot-mobile { display: flex; min-height: 60px; width: 100%; }
+      .slot-mobile { display: flex; min-height: 60px; width: 100%; margin-top: 24px; }
       /* Stamp sits in its own reserved top row — tip text starts below it. */
       .house-slot { padding: 30px 16px 14px; z-index: 0; }
     }
@@ -1630,7 +1631,12 @@
     .sheet-head { display: contents; }
     .admin-reports-panel, .blocked-users-panel { margin-top: 12px; border: 2px solid var(--ink); border-radius: 14px; background: var(--card); box-shadow: 4px 4px 0 var(--ink); padding: 12px 14px; }
     .admin-reports-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .admin-reports-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .admin-reports-head strong { flex: 1 1 160px; min-width: 0; }
+    /* Collapsible (collapsed by default on mobile via the .collapsed class
+       in markup; desktop expands on load): the panel must never crush the
+       chat feed — its list scrolls inside its own capped box. */
+    .admin-reports-panel.collapsed .admin-reports-body { display: none; }
+    .admin-reports-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; max-height: 38dvh; overflow-y: auto; }
     .report-card { border: 2px solid var(--ink); border-radius: 12px; padding: 10px 12px; background: #fffdf7; }
     .report-card.resolved { opacity: 0.62; }
     .report-meta { font-size: 12px; color: var(--ink-2); margin: 4px 0; word-break: break-word; }
@@ -1726,13 +1732,37 @@
       #chatPanel.active { display: flex; flex-direction: column; height: calc(100svh - 94px); height: calc(100dvh - 94px); min-height: 300px; overflow: hidden; z-index: 1; }
       #chatPanel { padding: 8px; gap: 6px; }
       #chatPanel .panel-head { display: none; }
-      .chat-topbar { flex: none; max-height: 44dvh; overflow-y: auto; padding: 8px; gap: 6px; }
+      /* Topbar may shrink (scrolling internally) so the feed below can
+         always keep its 35dvh floor; pre-join it keeps its natural height
+         so the Join fields are never hidden behind that internal scroll. */
+      .chat-topbar { flex: 0 1 auto; min-height: 0; max-height: 44dvh; overflow-y: auto; padding: 8px; gap: 6px; }
+      body:not(.room-joined) .chat-topbar { flex: 0 0 auto; }
+      /* Pre-join the panel grows past the fixed height instead of
+         clipping: natural topbar + 35dvh feed floor + composer exceeds
+         calc(100dvh - 94px) at 390x844 (by ~16px EN, ~51px UR), and the
+         panel's overflow:hidden cut the Send button's bottom. Growing
+         keeps Join fields, feed floor and Send all fully visible; the
+         page scrolls the small remainder. Joined keeps the fixed
+         app-height panel; keyboard height (<=520px block below)
+         restores the fixed height pre-join too. */
+      body:not(.room-joined) #chatPanel.active { height: auto; min-height: calc(100dvh - 94px); }
+      /* Cap the pre-join composer at its designed 128px (inputs grid
+         scrolls inside) so the growing panel above only adds the
+         ~16-51px needed to un-clip Send, instead of the composer's
+         full natural height. Options-open may grow taller. */
+      body:not(.room-joined) .chat-composer:not(.options-open) { max-height: 128px; }
       .chat-topbar label { display: none; }
       .chat-status-strip { gap: 6px; padding-bottom: 8px; }
-      .strip-group { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
-      .strip-group > * { flex: 0 0 auto; }
-      .strip-actions { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
-      .strip-actions .btn-sm { flex: 0 0 auto; }
+      /* Badge row wraps — the Live badge text is never clipped at the
+         right edge next to the installed-app pill. */
+      .strip-group { flex-wrap: wrap; overflow: visible; padding-bottom: 2px; }
+      .strip-group > * { flex: 0 1 auto; min-width: 0; }
+      .strip-group #dbModeBadge { flex: 1 1 180px; }
+      /* Action row is a 3-column grid: every button fully visible and
+         tappable (the old nowrap scroll row cut the 6th button off). */
+      .strip-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; overflow: visible; padding-bottom: 2px; }
+      .strip-actions .btn-sm { flex: none; width: 100%; min-height: 44px; padding: 6px 4px; font-size: 12px; line-height: 1.25; white-space: normal; }
+      .admin-reports-list { max-height: 30dvh; }
       .chat-topbar .grid-3 { grid-template-columns: 1fr; gap: 4px; }
       .chat-topbar .grid-3 > div:last-child { grid-column: auto; }
       .chat-topbar .input-row { flex-wrap: nowrap; }
@@ -1750,23 +1780,34 @@
       body:not(.room-joined) #adminClaimPanel,
       body:not(.room-joined) #chatPanel .center-row,
       body:not(.room-joined) #chatPanel .typing-strip { display: none; }
-      .chat-feed { flex: 1 1 0%; height: auto; min-height: 0; }
+      /* Feed floor: at least 35dvh in EVERY mobile state (pre-join,
+         joined, admin panel open, keyboard height). The topbar and
+         composer shrink/scroll around it instead of crushing it. */
+      .chat-feed { flex: 1 1 auto; height: auto; min-height: 35dvh; }
       /* safe center: empty-state centres when it fits, top-aligns (never
          clips its first line) when the feed is shorter than the card. */
       .chat-feed:has(.chat-empty) { justify-content: safe center; }
       .chat-empty { margin: 0 auto; flex: none; padding: 6px 10px; font-size: 12px; line-height: 1.45; }
       .chat-empty::before { font-size: 14px; margin-bottom: 0; }
       .typing-strip { flex: none; }
-      .chat-composer { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: 6px 8px; gap: 5px; z-index: 2; box-shadow: 4px 4px 0 var(--ink); }
+      /* Composer may shrink beside the feed floor, but its tools row and
+         Send row are pinned: only the inputs grid scrolls between them,
+         so Send is always visible without scrolling the composer. */
+      .chat-composer { flex: 0 1 auto; min-height: 166px; overflow: hidden; padding: 6px 8px; gap: 5px; z-index: 2; box-shadow: 4px 4px 0 var(--ink); }
+      body:not(.room-joined) .chat-composer { min-height: 128px; }
+      .chat-composer > * { flex: none; }
+      #composerInputsGrid { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
       .mobile-composer-tools { margin-bottom: 0; }
-      .composer-row { gap: 6px; position: sticky; bottom: 0; background: var(--card); z-index: 3; padding-top: 4px; }
+      .composer-row { gap: 6px; flex-direction: row; align-items: center; background: var(--card); padding-top: 4px; }
+      .composer-row .status-msg { flex: 1 1 0; min-width: 0; }
+      #sendChatBtn { flex: 0 0 56%; width: auto; font-size: 13.5px; line-height: 1.2; padding: 8px 10px; }
       .composer-row .status-msg { max-height: 30px; overflow: hidden; font-size: 11px; line-height: 1.35; }
       .attach-bar { margin-top: 4px; }
       .mobile-composer-tools { display: flex; gap: 8px; margin-bottom: 8px; }
       .mobile-tool-btn { flex: 1; min-height: 44px; font-family: var(--mono); font-size: 12.5px; font-weight: 800; background: var(--card); color: var(--ink); border: 2px solid var(--ink); border-radius: 10px; box-shadow: 2px 2px 0 var(--ink); cursor: pointer; }
       .mobile-tool-btn.active { background: var(--grad); }
       .composer-mode-bar { display: none; }
-      .chat-composer.options-open .composer-mode-bar { display: flex; flex-direction: column; gap: 8px; }
+      .chat-composer.options-open .composer-mode-bar { display: flex; flex-direction: column; gap: 8px; flex: 0 1 auto; min-height: 0; overflow-y: auto; }
       .composer-mode-bar .mode-label { display: none; }
       .mode-switch-group { flex-wrap: wrap; }
       #quickCoverSection { display: none; }
@@ -1791,16 +1832,23 @@
     }
     @media (max-width: 640px) and (max-height: 520px) {
       #chatPanel .panel-head { display: none; }
-      .strip-actions { display: none; }
+      /* Action grid stays reachable (inside the topbar's own scroll)
+         even at keyboard height — it is no longer display:none. */
       .typing-strip { display: none; }
       #composerInputsGrid label { display: none; }
       .composer-row .status-msg { display: none; }
-      .chat-feed { min-height: 60px; }
+      /* The 35dvh feed floor holds at keyboard height too; the topbar
+         (even pre-join) shrinks/scrolls to make room for it. */
+      .chat-feed { min-height: 35dvh; }
+      body:not(.room-joined) .chat-topbar { flex: 0 1 auto; }
+      /* Keyboard height keeps the fixed panel height pre-join (the
+         grow-past-viewport rule above would push Send under the
+         keyboard); the topbar scrolls internally instead. */
+      body:not(.room-joined) #chatPanel.active { height: calc(100dvh - 94px); min-height: 300px; }
       .attach-bar { display: none; }
       .chat-composer.options-open .attach-bar { display: grid; }
       #chatSecretInput::placeholder, #chatCoverInput::placeholder { font-size: 12px; }
       .chat-topbar { max-height: 22dvh; padding: 8px; }
-      .chat-feed { min-height: 40px; }
       /* Keyboard height: secret+cover share one row so the feed keeps
          a usable height; attach spans full width when Options is open. */
       #composerInputsGrid { grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -1810,14 +1858,17 @@
       #chatAttachBar { grid-row: 2; grid-column: 1 / -1; }
       #chatDuressDrawer { grid-row: 3; grid-column: 1 / -1; }
       #chatPanel { padding: 6px; }
-      .chat-composer { padding: 4px 6px; }
-      .mobile-composer-tools { margin-bottom: 4px; }
+      .chat-composer { padding: 4px 6px; min-height: 104px; }
+      body:not(.room-joined) .chat-composer { min-height: 104px; }
+      /* Keyboard height: tools row yields so the secret input + Send
+         stay visible beside the 35dvh feed floor. */
+      .mobile-composer-tools { display: none; }
+      #sendChatBtn { flex: 1 1 auto; }
       .composer-row { margin-top: 4px; gap: 4px; }
       #coverInputColumn .input-row { flex-wrap: nowrap; }
       #chatCoverInput { min-width: 0; }
       .center-row { display: none; }
       #myUidBadge, .room-count { display: none; }
-      .chat-feed { min-height: 30px; }
       .chat-empty { padding: 4px 8px; font-size: 11px; line-height: 1.4; }
       .chat-empty::before { display: none; }
     }
@@ -1978,13 +2029,16 @@
         </div>
         <div id="adminClaimStatus" class="status-msg"></div>
       </div>
-      <div id="adminReportsPanel" class="admin-reports-panel" style="display:none;">
+      <div id="adminReportsPanel" class="admin-reports-panel collapsed" style="display:none;">
         <div class="admin-reports-head">
           <strong data-i18n="reports_title">🛡️ Admin Reports — room ki reports</strong>
           <button type="button" class="action-btn btn-secondary btn-sm" onclick="loadAdminReports()" data-i18n="reports_refresh">Refresh</button>
+          <button type="button" id="adminReportsToggle" class="action-btn btn-secondary btn-sm" onclick="toggleAdminReports()" aria-expanded="false" aria-controls="adminReportsBody" data-i18n="reports_show">Dikhayein</button>
         </div>
         <div id="adminReportsStatus" class="status-msg"></div>
-        <div id="adminReportsList" class="admin-reports-list"></div>
+        <div id="adminReportsBody" class="admin-reports-body">
+          <div id="adminReportsList" class="admin-reports-list"></div>
+        </div>
       </div>
       <div id="blockedUsersPanel" class="blocked-users-panel" style="display:none;">
         <strong data-i18n="blocked_title">🚫 Blocked users</strong>
@@ -2602,6 +2656,8 @@
       mobile_options: '⚙️ Options',
       mobile_room: '🏠 Room',
       reports_refresh: 'Refresh',
+      reports_show: 'Dikhayein',
+      reports_hide: 'Chhupayein',
       reports_loading: 'Reports load ho rahi hain...',
       reports_none: 'Is room mein koi report nahi hai.',
       reports_count: '{n} report(s) mili.',
@@ -2639,7 +2695,7 @@
       legal_terms: 'Terms',
       legal_child: 'Child Safety',
       footer_star: '⭐ Star on GitHub',
-      footer_legal: 'Hidden Chat ek tool hai — messages aap ke device par encrypt hote hain aur operator unhein parh nahi sakta. Apne content ke zimmedar aap khud hain. <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/child-safety.html">Child Safety</a>',
+      footer_legal: 'Hidden Chat ek tool hai — messages aap ke device par encrypt hote hain aur operator unhein parh nahi sakta. Apne content ke zimmedar aap khud hain.',
       footer_coffee: '☕ Buy me a coffee',
       err_wrong_pass: '❌ Ghalat password! Secret message unlock nahi ho saka.',
       err_wrong_pass_short: '❌ Ghalat password!',
@@ -2702,6 +2758,7 @@
       uid_portable: 'ID: #{uid} (Portable)',
       older_live_only: 'Purane messages sirf Live mode mein load hote hain.',
       older_none: 'Is se purane messages nahi hain.',
+      older_load_fail: 'Purane messages load nahi ho sakay. Dobara try karein.',
       send_antispam: 'Thora aahista! Anti-spam protection active hai.',
       send_join_first: 'Pehle Room ID likh kar Join karein.',
       send_write_first: 'Pehle message likhein ya photo select karein.',
@@ -2976,6 +3033,8 @@
       mobile_options: '⚙️ Options',
       mobile_room: '🏠 Room',
       reports_refresh: 'Refresh',
+      reports_show: 'Show',
+      reports_hide: 'Hide',
       reports_loading: 'Loading reports...',
       reports_none: 'No reports in this room.',
       reports_count: '{n} report(s) found.',
@@ -3013,7 +3072,7 @@
       legal_terms: 'Terms',
       legal_child: 'Child Safety',
       footer_star: '⭐ Star on GitHub',
-      footer_legal: 'Hidden Chat is a tool — messages are encrypted on your device and the operator cannot read them. You are responsible for your own content. <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/child-safety.html">Child Safety</a>',
+      footer_legal: 'Hidden Chat is a tool — messages are encrypted on your device and the operator cannot read them. You are responsible for your own content.',
       footer_coffee: '☕ Buy me a coffee',
       err_wrong_pass: '❌ Wrong password! The secret message could not be unlocked.',
       err_wrong_pass_short: '❌ Wrong password!',
@@ -3076,6 +3135,7 @@
       uid_portable: 'ID: #{uid} (Portable)',
       older_live_only: 'Older messages load only in Live mode.',
       older_none: 'There are no older messages.',
+      older_load_fail: 'Older messages could not be loaded. Please try again.',
       send_antispam: 'Slow down! Anti-spam protection is active.',
       send_join_first: 'Enter a Room ID and Join first.',
       send_write_first: 'Write a message or select a photo first.',
@@ -5235,6 +5295,29 @@
     if (panel) panel.style.display = isRoomAdmin() ? '' : 'none';
     renderBlockedList();
   }
+  // Admin Reports is collapsible so it can never crush the chat feed:
+  // collapsed by default on mobile (the .collapsed class in markup),
+  // expanded by default on desktop.
+  function syncAdminReportsToggle() {
+    const panel = document.getElementById('adminReportsPanel');
+    const btn = document.getElementById('adminReportsToggle');
+    if (!panel || !btn) return;
+    const collapsed = panel.classList.contains('collapsed');
+    btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    btn.setAttribute('data-i18n', collapsed ? 'reports_show' : 'reports_hide');
+    btn.textContent = t(collapsed ? 'reports_show' : 'reports_hide');
+  }
+  function toggleAdminReports() {
+    const panel = document.getElementById('adminReportsPanel');
+    if (!panel) return;
+    panel.classList.toggle('collapsed');
+    syncAdminReportsToggle();
+  }
+  if (window.matchMedia && window.matchMedia('(min-width: 641px)').matches) {
+    const reportsPanelEl = document.getElementById('adminReportsPanel');
+    if (reportsPanelEl) reportsPanelEl.classList.remove('collapsed');
+  }
+  syncAdminReportsToggle();
   async function loadAdminReports() {
     const st = document.getElementById('adminReportsStatus');
     const list = document.getElementById('adminReportsList');
@@ -5257,7 +5340,9 @@
   function renderAdminReports(reports) {
     const list = document.getElementById('adminReportsList');
     if (!list) return;
-    if (!reports.length) { list.innerHTML = '<p class="report-meta">' + t('reports_none') + '</p>'; return; }
+    // Empty state shows ONCE, in the status line (loadAdminReports);
+    // the list itself stays empty instead of repeating reports_none.
+    if (!reports.length) { list.innerHTML = ''; return; }
     list.innerHTML = reports.map((r) => {
       const resolved = r.status === 'resolved';
       const when = r.timestamp ? new Date(r.timestamp).toLocaleString() : '';
@@ -5684,26 +5769,35 @@
 
   async function loadOlderMessages() {
     const status = document.getElementById('chatStatus');
-    if (!firebaseBaseUrl || !(await ensureAuth()) || !roomMessages.length) {
-      if (status) { status.textContent = t('older_live_only'); status.className = 'status-msg warning'; }
+    const showStatus = (key, cls) => { if (status) { status.textContent = t(key); status.className = 'status-msg ' + cls; } };
+    // "Live mode only" is only true when there is no live connection.
+    // A live room with zero messages has simply no older messages —
+    // the old combined condition wrongly showed older_live_only there
+    // while the Live badge was active.
+    if (!firebaseBaseUrl || !(await ensureAuth())) {
+      showStatus('older_live_only', 'warning');
+      return;
+    }
+    if (!roomMessages.length) {
+      showStatus('older_none', 'warning');
       return;
     }
     const oldest = roomMessages[0].timestamp;
     try {
       const res = await rtdbFetchWithQuery('rooms/' + currentRoomHash + '/messages', 'orderBy="timestamp"&endBefore=' + oldest + '&limitToLast=50', { method: 'GET' });
-      if (res && res.ok) {
-        const data = await res.json();
-        if (data) {
-          const older = Object.entries(data).map(([k, v]) => mapServerMessage(k, v, Date.now())).sort((a, b) => a.timestamp - b.timestamp);
-          const known = new Set(roomMessages.map(m => m.id));
-          roomMessages = older.filter(m => !known.has(m.id)).concat(roomMessages);
-          await renderChatFeed();
-        } else if (status) {
-          status.textContent = t('older_none');
-          status.className = 'status-msg warning';
-        }
-      }
-    } catch (e) {}
+      if (!res || !res.ok) { showStatus('older_load_fail', 'error'); return; }
+      const data = await res.json();
+      const older = data && typeof data === 'object'
+        ? Object.entries(data).map(([k, v]) => mapServerMessage(k, v, Date.now())).sort((a, b) => a.timestamp - b.timestamp)
+        : [];
+      const known = new Set(roomMessages.map(m => m.id));
+      const fresh = older.filter(m => !known.has(m.id));
+      if (!fresh.length) { showStatus('older_none', 'warning'); return; }
+      roomMessages = fresh.concat(roomMessages);
+      await renderChatFeed();
+    } catch (e) {
+      showStatus('older_load_fail', 'error');
+    }
   }
 
   function attachedChatImageUriName() { return attachedChatImageName || 'secret-photo.png'; }
@@ -6710,10 +6804,10 @@
   </div>
   <h3 class="faq-label" data-i18n="guides_label">Guides aur maloomat</h3>
   <nav class="legal-links" aria-label="Guides and information"><a href="/about.html" data-i18n="nav_about">Hidden Chat ke baare mein</a><a href="/how-it-works.html" data-i18n="nav_how">Ye kaise kaam karta hai</a><a href="/what-is-steganography.html" data-i18n="nav_stego">Steganography kya hai</a><a href="/aes-256-encryption-explained.html" data-i18n="nav_aes">AES-256 samjhaya gaya</a><a href="/hide-message-in-emoji.html" data-i18n="nav_hide">Emoji mein message chhupayein</a><a href="/faq.html" data-i18n="nav_faq">Aksar sawalaat</a><a href="/contact.html" data-i18n="nav_contact">Rabta</a></nav>
-  <nav class="legal-links" aria-label="Legal"><a href="privacy.html" data-i18n="legal_privacy">Privacy Policy</a><a href="terms.html" data-i18n="legal_terms">Terms</a><a href="child-safety.html" data-i18n="legal_child">Child Safety</a></nav>
 </section>
 <footer class="site-footer">
-  <p class="footer-legal" data-i18n-html="footer_legal">Hidden Chat ek tool hai — messages aap ke device par encrypt hote hain aur operator unhein parh nahi sakta. Apne content ke zimmedar aap khud hain. <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/child-safety.html">Child Safety</a></p>
+  <nav class="legal-links" aria-label="Legal"><a href="privacy.html" data-i18n="legal_privacy">Privacy Policy</a><a href="terms.html" data-i18n="legal_terms">Terms</a><a href="child-safety.html" data-i18n="legal_child">Child Safety</a></nav>
+  <p class="footer-legal" data-i18n-html="footer_legal">Hidden Chat ek tool hai — messages aap ke device par encrypt hote hain aur operator unhein parh nahi sakta. Apne content ke zimmedar aap khud hain.</p>
   <a class="footer-pill star" href="https://github.com/mrabr381/Hidden-Chat" target="_blank" rel="noopener" data-i18n="footer_star">⭐ Star on GitHub</a>
   <a class="footer-pill coffee" href="https://www.buymeacoffee.com/muhammadabubakar" target="_blank" rel="noopener" data-i18n="footer_coffee">☕ Buy me a coffee</a>
 </footer>
