@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hidden Chat — Emoji Secret Message Encoder &amp; Decoder</title>
+<meta name="description" content="Hide an AES-256-GCM encrypted message inside a normal emoji or sentence, and decode it back with the password. Runs entirely in your browser.">
+<meta name="theme-color" content="#f6efe3">
+<style>
+  :root{
+    --paper:#f6efe3; --paper-2:#efe4cf; --card:#fffdf8; --card-2:#fbf5e8;
+    --ink:#1c1917; --text-muted:#57534e; --placeholder:#78716c;
+    --coral:#ff4d5e; --coral-deep:#c2203a; --amber:#ffb340; --amber-soft:#ffe9b8;
+    --teal:#0f766e; --teal-deep:#0b5e56; --teal-soft:#d3f4ec;
+    --success:#0b5e56; --warning:#92400e; --error:#b91c1c;
+    --border:#e3d5bd;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+  .wrap{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+  header{text-align:center;padding:16px 0 8px}
+  header .logo{font-size:44px;line-height:1}
+  h1{margin:8px 0 4px;font-size:28px}
+  .tagline{color:var(--text-muted);margin:0 auto;max-width:560px}
+  .tabs{display:flex;gap:8px;justify-content:center;margin:24px 0 16px}
+  .tabs button{font:inherit;font-weight:600;padding:10px 22px;border-radius:999px;
+    border:2px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer}
+  .tabs button.active{background:var(--coral);border-color:var(--coral);color:#fff}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;
+    padding:20px;margin-bottom:16px;box-shadow:0 2px 10px rgba(28,25,23,.06)}
+  label{display:block;font-weight:600;margin:14px 0 6px}
+  label:first-child{margin-top:0}
+  textarea,input[type="text"],input[type="password"]{width:100%;font:inherit;padding:12px;
+    border:1.5px solid var(--border);border-radius:10px;background:#fff;color:var(--ink)}
+  textarea{min-height:96px;resize:vertical;overflow-wrap:anywhere}
+  textarea:focus,input:focus{outline:2px solid var(--amber);border-color:var(--amber)}
+  .hint{color:var(--text-muted);font-size:14px;margin:6px 0 0}
+  .emoji-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .emoji-grid button{font-size:22px;line-height:1;padding:8px;border-radius:10px;
+    border:1.5px solid var(--border);background:#fff;cursor:pointer}
+  .emoji-grid button.sel{border-color:var(--coral);background:#ffe3e6}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chips button{font:inherit;font-size:13px;padding:6px 10px;border-radius:999px;
+    border:1.5px solid var(--border);background:var(--card-2);cursor:pointer;max-width:100%}
+  .btn{display:inline-block;font:inherit;font-weight:700;padding:12px 24px;border:none;
+    border-radius:12px;cursor:pointer;margin-top:16px}
+  .btn-primary{background:var(--coral);color:#fff}
+  .btn-primary:hover{background:var(--coral-deep)}
+  .btn-teal{background:var(--teal);color:#fff}
+  .btn-teal:hover{background:var(--teal-deep)}
+  .btn-ghost{background:var(--paper-2);color:var(--ink)}
+  .status{margin-top:12px;font-weight:600;min-height:1.2em;overflow-wrap:anywhere}
+  .status.success{color:var(--success)} .status.error{color:var(--error)}
+  .status.warning{color:var(--warning)}
+  .confirm{display:none;background:var(--amber-soft);border:1px solid var(--amber);
+    border-radius:10px;padding:12px;margin-top:12px;font-size:14px}
+  .confirm label{display:flex;gap:8px;align-items:flex-start;font-weight:500;margin:0;cursor:pointer}
+  .confirm input{margin-top:3px}
+  footer{text-align:center;color:var(--text-muted);font-size:14px;margin-top:24px}
+  footer a{color:var(--coral-deep)}
+  .how{background:var(--card-2)}
+  .how ol{margin:8px 0;padding-left:22px}
+  @media (max-width:480px){ h1{font-size:24px} .card{padding:16px} .tabs button{padding:10px 16px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🤫</div>
+    <h1>Hidden Chat</h1>
+    <p class="tagline">Hide an encrypted secret message inside a normal emoji or sentence.
+    Only someone with the password can read it. Everything runs in your browser — nothing is uploaded.</p>
+  </header>
+
+  <div class="tabs">
+    <button id="tabEncode" class="active" type="button">🔒 Encode</button>
+    <button id="tabDecode" type="button">🔓 Decode</button>
+  </div>
+
+  <section id="panelEncode" class="card">
+    <label for="plainText">Secret message</label>
+    <textarea id="plainText" placeholder="Type the message you want to hide…"></textarea>
+
+    <label for="encodePassword">Password</label>
+    <input type="password" id="encodePassword" placeholder="Password to lock the message" autocomplete="new-password">
+    <p class="hint">Encryption is AES-256-GCM with a key derived from your password (PBKDF2-SHA256, 210,000 iterations). Share the password separately — never in the same chat.</p>
+    <div class="confirm" id="noPassConfirmWrap">
+      <label><input type="checkbox" id="encodeNoPassConfirm">
+      <span>I understand: without a password this is only <b>encoding</b>, not encryption — anyone with this page can decode it.</span></label>
+    </div>
+
+    <label>Cover emoji</label>
+    <div class="emoji-grid" id="emojiGrid"></div>
+
+    <label for="coverText">Cover text (what people will see)</label>
+    <input type="text" id="coverText" value="[🤖] Aaj mausam kafi acha hai!">
+    <div class="chips" id="coverChips"></div>
+    <p class="hint">The hidden message rides inside this text as invisible zero-width characters. Send it anywhere text survives copy-paste.</p>
+
+    <button class="btn btn-primary" id="encodeBtn" type="button">Hide message</button>
+    <div class="status" id="encodeStatus" role="status"></div>
+
+    <label for="encodedOutput">Your hidden message (copy &amp; send)</label>
+    <textarea id="encodedOutput" readonly placeholder="The emoji/text with your secret inside will appear here…"></textarea>
+    <button class="btn btn-ghost" id="copyEncodedBtn" type="button">📋 Copy</button>
+    <button class="btn btn-ghost" id="sendToDecoderBtn" type="button">Test in decoder →</button>
+  </section>
+
+  <section id="panelDecode" class="card" hidden>
+    <label for="decodeInput">Paste the emoji / text you received</label>
+    <textarea id="decodeInput" placeholder="Paste the full message, including the emoji…"></textarea>
+
+    <label for="decodePassword">Password</label>
+    <input type="password" id="decodePassword" placeholder="Password (leave empty if none was set)" autocomplete="current-password">
+
+    <button class="btn btn-teal" id="decodeBtn" type="button">Reveal message</button>
+    <div class="status" id="decodeStatus" role="status"></div>
+
+    <label for="decodedOutput">Hidden message</label>
+    <textarea id="decodedOutput" readonly placeholder="The secret message will appear here…"></textarea>
+    <button class="btn btn-ghost" id="copyDecodedBtn" type="button">📋 Copy</button>
+  </section>
+
+  <section class="card how">
+    <strong>How it works</strong>
+    <ol>
+      <li>Your message is encrypted with AES-256-GCM using a key derived from your password.</li>
+      <li>The encrypted bytes become invisible zero-width characters hidden inside a normal emoji or sentence.</li>
+      <li>Anyone seeing it just sees the cover text. Paste it back here with the password to reveal the secret.</li>
+    </ol>
+    <p class="hint">Note: some chat apps strip invisible characters when sending. If a message fails to decode, try sending it through an app that keeps the text untouched.</p>
+  </section>
+
+  <footer>
+    <p>Want private rooms and the full messenger? Try the complete app:
+    <a href="https://get-hidden-chat.netlify.app/">get-hidden-chat.netlify.app</a></p>
+    <p>By Muhammad AbuBakar Azam — maker of Toolenix (<a href="https://toolenix.com">toolenix.com</a>),
+    free privacy-first browser tools that run entirely on your device.</p>
+  </footer>
+</div>
+
+<script>
+'use strict';
+// ============================================================================
+// Hidden Chat — emoji secret-message encoder & decoder (standalone).
+// ZSG4 format + AES-256-GCM encryption (honest model):
+//   - Real security comes ONLY from AES-256-GCM with a user password
+//     (PBKDF2-SHA256, 210k iterations). No password = encoding, not
+//     encryption: anyone with this page source can decode no-password payloads.
+//   - APP_MASTER_PEPPER is public source code; it only keeps the byte format
+//     stable for compatibility and adds NO secrecy.
+//   - ScrambleArmor is a trivially reversible obfuscation layer
+//     (rotate-by-3 + XOR mask chain). It is NOT encryption and must never
+//     be described as a security boundary; AES-GCM is the security.
+//   - Packet: [ZSG4 magic 4B][mode 1B: 0x02 password / 0x01 no password]
+//             [salt 16B][IV 12B][AES-GCM ciphertext]
+//     armored, then written as zero-width bits (U+200D = 0, U+200C = 1)
+//     appended to the cover text.
+// ============================================================================
+const APP_MASTER_PEPPER = 'StegoApp-Exclusive-v4-9f8e7d6c5b4a392817263544';
+const ZSG4_MAGIC = [0x5A, 0x53, 0x47, 0x34]; // "ZSG4"
+const ZW_0 = '\u200D'; // Zero-Width Joiner (Bit 0)
+const ZW_1 = '\u200C'; // Zero-Width Non-Joiner (Bit 1)
+const LEGACY_ZW_0 = '\u200B';
+
+const INBUILT_EMOJIS = [
+  '🤖','🔒','🤫','📁','📝','💡','⚡','🎯','🚀','🔥','💎','💬',
+  '🧠','📦','🎨','🕵️','🔑','🕶️','📜','💻','🌐','🛡️','✨','☕',
+  '🎮','🎧','📸','🌙','☀️','🌧️','🍕','🍔','🏆','⚽','🏏','🚗',
+  '✈️','🏠','⏰','📌','🎁','🧭','🔋','📡','🧬','🔭','🪐','🍀'
+];
+const COVER_PRESETS = [
+  '[🤖] Aaj mausam kafi acha hai!',
+  '[☕] Sham ko chai peene chalein?',
+  '[📁] Kal wali assignment email kar dena.',
+  '[🏏] Aaj match ka kya score chal raha hai?',
+  '[💻] Zoom meeting 5 baje start hogi.',
+  '[✨] Shukriya bhai, file mil gayi!',
+  '[🍕] Dinner mein aaj kya mangwana hai?',
+  '[🚗] Main 10 minute tak pohanch raha hoon.',
+  '[📚] Exam ke notes group mein share kar do.',
+  '[🎮] Raat ko Lobby mein aana game khelte hain.',
+  '[🌧️] Bahar tez barish shuru ho gayi hai.',
+  '[🔋] Mera phone charge par laga hua tha.',
+  '[📸] Kal wali pictures drive par upload kar dena.',
+  '[🛒] Wapsi par doodh aur bread lete aana.',
+  '[⏰] Subah 8 baje alarm laga lena.',
+  '[🍀] In Shaa Allah sab behtar ho jayega!'
+];
+
+function scrambleArmor(bytes, encodeMode) {
+  const out = new Uint8Array(bytes.length);
+  let state = 0xA5;
+  for (let i = 0; i < bytes.length; i++) {
+    const mask = ((i * 73) ^ (state * 31) ^ 0x5C) & 0xFF;
+    if (encodeMode) {
+      const b = bytes[i];
+      const rot = ((b << 3) | (b >>> 5)) & 0xFF;
+      out[i] = rot ^ mask;
+      state = out[i];
+    } else {
+      const c = bytes[i];
+      const rot = (c ^ mask) & 0xFF;
+      out[i] = ((rot >>> 3) | (rot << 5)) & 0xFF;
+      state = c;
+    }
+  }
+  return out;
+}
+
+function bytesToZeroWidth(bytes) {
+  const armored = scrambleArmor(bytes, true);
+  let zwSequence = '';
+  for (let i = 0; i < armored.length; i++) {
+    const byte = armored[i];
+    for (let bit = 7; bit >= 0; bit--) {
+      zwSequence += (byte & (1 << bit)) ? ZW_1 : ZW_0;
+    }
+  }
+  return zwSequence;
+}
+
+function zeroWidthToBytes(input) {
+  const hasZWJ = input.includes(ZW_0);
+  const hasLegacy = input.includes(LEGACY_ZW_0);
+
+  let bits = '';
+  for (const char of input) {
+    if (hasZWJ) {
+      if (char === ZW_0) bits += '0';
+      else if (char === ZW_1) bits += '1';
+    } else if (hasLegacy) {
+      if (char === LEGACY_ZW_0) bits += '0';
+      else if (char === ZW_1) bits += '1';
+    }
+  }
+
+  if (bits.length < 8) return null;
+  const completeBytes = Math.floor(bits.length / 8);
+  const rawBytes = new Uint8Array(completeBytes);
+  for (let i = 0; i < completeBytes; i++) {
+    rawBytes[i] = parseInt(bits.substr(i * 8, 8), 2);
+  }
+  return {
+    unarmored: scrambleArmor(rawBytes, false),
+    legacyRaw: rawBytes
+  };
+}
+
+function stripZeroWidth(str) {
+  return String(str || '').replace(/[\u200B\u200C\u200D\uFEFF]/g, '');
+}
+
+async function deriveExclusiveAesKey(userPassword, salt) {
+  const combinedSecret = APP_MASTER_PEPPER + '::' + (userPassword || 'DEFAULT_APP_LOCK');
+  const enc = new TextEncoder();
+  const keyMaterial = await window.crypto.subtle.importKey(
+    'raw',
+    enc.encode(combinedSecret),
+    { name: 'PBKDF2' },
+    false,
+    ['deriveKey']
+  );
+  return window.crypto.subtle.deriveKey(
+    {
+      name: 'PBKDF2',
+      salt: salt,
+      iterations: 210000,
+      hash: 'SHA-256'
+    },
+    keyMaterial,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+
+async function packAndEncrypt(plainText, userPassword, aadText) {
+  const plainBytes = new TextEncoder().encode(plainText);
+  const salt = window.crypto.getRandomValues(new Uint8Array(16));
+  const iv = window.crypto.getRandomValues(new Uint8Array(12));
+  const hasUserPass = Boolean(userPassword && userPassword.length > 0);
+  const key = await deriveExclusiveAesKey(hasUserPass ? userPassword : '', salt);
+  const gcmParams = { name: 'AES-GCM', iv: iv };
+  if (aadText) gcmParams.additionalData = new TextEncoder().encode(aadText);
+
+  const cipherBuf = await window.crypto.subtle.encrypt(
+    gcmParams,
+    key,
+    plainBytes
+  );
+  const cipherBytes = new Uint8Array(cipherBuf);
+  // Packet structure: [ZSG4 (4B)] + [ModeFlag (1B: 0x02=PassLocked, 0x01=AppLocked)] + [Salt (16B)] + [IV (12B)] + [Ciphertext]
+  const packed = new Uint8Array(4 + 1 + 16 + 12 + cipherBytes.length);
+  packed.set(ZSG4_MAGIC, 0);
+  packed[4] = hasUserPass ? 0x02 : 0x01;
+  packed.set(salt, 5);
+  packed.set(iv, 21);
+  packed.set(cipherBytes, 33);
+  return packed;
+}
+
+async function unpackAndDecrypt(extractedObj, userPassword, aadText) {
+  if (!extractedObj) {
+    return { ok: false, error: 'No hidden message found in that text.' };
+  }
+  const bytes = extractedObj.unarmored;
+  const isZsg4 = bytes.length >= 49 &&
+    bytes[0] === ZSG4_MAGIC[0] &&
+    bytes[1] === ZSG4_MAGIC[1] &&
+    bytes[2] === ZSG4_MAGIC[2] &&
+    bytes[3] === ZSG4_MAGIC[3];
+
+  if (isZsg4) {
+    const modeFlag = bytes[4];
+    const salt = bytes.slice(5, 21);
+    const iv = bytes.slice(21, 33);
+    const cipherBytes = bytes.slice(33);
+
+    if (modeFlag === 0x02 && !userPassword) {
+      return { ok: false, locked: true, error: 'This message is password-protected. Enter the password to decode it.' };
+    }
+
+    try {
+      const keyToTry = await deriveExclusiveAesKey(modeFlag === 0x02 ? userPassword : '', salt);
+      const decParams = { name: 'AES-GCM', iv: iv };
+      if (aadText) decParams.additionalData = new TextEncoder().encode(aadText);
+      const plainBuf = await window.crypto.subtle.decrypt(
+        decParams,
+        keyToTry,
+        cipherBytes
+      );
+      return {
+        ok: true,
+        encrypted: modeFlag === 0x02,
+        text: new TextDecoder().decode(plainBuf)
+      };
+    } catch (e) {
+      // Fallback check for 120k iteration messages from earlier sessions
+      try {
+        const combinedSecret = APP_MASTER_PEPPER + '::' + ((modeFlag === 0x02 ? userPassword : '') || 'DEFAULT_APP_LOCK');
+        const km = await window.crypto.subtle.importKey('raw', new TextEncoder().encode(combinedSecret), { name: 'PBKDF2' }, false, ['deriveKey']);
+        const key120 = await window.crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: 120000, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+        const decParams2 = { name: 'AES-GCM', iv: iv };
+        if (aadText) decParams2.additionalData = new TextEncoder().encode(aadText);
+        const plainBuf2 = await window.crypto.subtle.decrypt(decParams2, key120, cipherBytes);
+        return { ok: true, encrypted: modeFlag === 0x02, text: new TextDecoder().decode(plainBuf2) };
+      } catch (e2) {
+        return { ok: false, locked: true, error: 'Wrong password — the message could not be unlocked.' };
+      }
+    }
+  }
+
+  // Backward compatibility for older messages encoded before ZSG4 upgrade
+  const legacy = extractedObj.legacyRaw;
+  if (legacy && legacy.length > 0) {
+    if (legacy[0] === 0x01 && legacy.length >= 45) {
+      if (!userPassword) {
+        return { ok: false, locked: true, error: 'This message is password-protected. Enter the password to decode it.' };
+      }
+      try {
+        const enc = new TextEncoder();
+        const km = await window.crypto.subtle.importKey('raw', enc.encode(userPassword), { name: 'PBKDF2' }, false, ['deriveKey']);
+        const legacyKey = await window.crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: legacy.slice(1, 17), iterations: 100000, hash: 'SHA-256' },
+          km,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+        const pb = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: legacy.slice(17, 29) }, legacyKey, legacy.slice(29));
+        return { ok: true, encrypted: true, text: new TextDecoder().decode(pb) };
+      } catch (e) {
+        return { ok: false, locked: true, error: 'Wrong password — the message could not be unlocked.' };
+      }
+    }
+    try {
+      return { ok: true, encrypted: false, text: new TextDecoder().decode(legacy) };
+    } catch (e) {}
+  }
+
+  return { ok: false, error: 'That text does not contain a valid hidden message.' };
+}
+
+// ---- UI wiring -------------------------------------------------------------
+const $ = id => document.getElementById(id);
+let selectedEmoji = '🤖';
+
+function switchTab(which) {
+  $('panelEncode').hidden = which !== 'encode';
+  $('panelDecode').hidden = which !== 'decode';
+  $('tabEncode').classList.toggle('active', which === 'encode');
+  $('tabDecode').classList.toggle('active', which === 'decode');
+}
+$('tabEncode').addEventListener('click', () => switchTab('encode'));
+$('tabDecode').addEventListener('click', () => switchTab('decode'));
+
+INBUILT_EMOJIS.forEach(emo => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = emo;
+  if (emo === selectedEmoji) b.classList.add('sel');
+  b.addEventListener('click', () => {
+    selectedEmoji = emo;
+    document.querySelectorAll('.emoji-grid button').forEach(x => x.classList.toggle('sel', x === b));
+    const cover = $('coverText').value;
+    $('coverText').value = /^\[[^\]]*\]/.test(cover)
+      ? cover.replace(/^\[[^\]]*\]/, '[' + emo + ']')
+      : '[' + emo + '] ' + cover;
+  });
+  $('emojiGrid').appendChild(b);
+});
+COVER_PRESETS.forEach(phrase => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = phrase;
+  b.addEventListener('click', () => { $('coverText').value = phrase; });
+  $('coverChips').appendChild(b);
+});
+
+$('encodePassword').addEventListener('input', e => {
+  $('noPassConfirmWrap').style.display = e.target.value ? 'none' : 'block';
+});
+$('noPassConfirmWrap').style.display = 'block';
+
+function setStatus(id, msg, cls) {
+  const el = $(id); el.textContent = msg; el.className = 'status ' + cls;
+}
+
+async function handleEncode() {
+  const text = $('plainText').value;
+  const password = $('encodePassword').value;
+  if (!text) { setStatus('encodeStatus', 'Write a secret message first.', 'error'); return; }
+  if (!password && !$('encodeNoPassConfirm').checked) {
+    setStatus('encodeStatus', 'Set a password, or tick the box to encode without one (anyone could decode it).', 'error');
+    return;
+  }
+  try {
+    setStatus('encodeStatus', 'Hiding your message…', 'warning');
+    const payloadBytes = await packAndEncrypt(text, password);
+    const zwSequence = bytesToZeroWidth(payloadBytes);
+    const cover = stripZeroWidth($('coverText').value.trim()) || ('[' + selectedEmoji + ']');
+    $('encodedOutput').value = cover + zwSequence;
+    setStatus('encodeStatus', password
+      ? 'Done — your secret is locked inside the cover text. Copy it and send it anywhere.'
+      : 'Done — encoded without a password. Anyone with this page can decode it.', 'success');
+  } catch (err) {
+    setStatus('encodeStatus', 'Something went wrong while encoding. Please try again.', 'error');
+  }
+}
+
+let decodeFailStreak = 0;
+let decodeLockoutUntil = 0;
+
+async function handleDecode() {
+  if (Date.now() < decodeLockoutUntil) {
+    const waitSec = Math.ceil((decodeLockoutUntil - Date.now()) / 1000);
+    setStatus('decodeStatus', 'Too many failed attempts. Wait ' + waitSec + 's and try again.', 'warning');
+    return;
+  }
+  const input = $('decodeInput').value;
+  const password = $('decodePassword').value;
+  if (!input) { setStatus('decodeStatus', 'Paste the emoji/text you received first.', 'error'); return; }
+  const extracted = zeroWidthToBytes(input);
+  if (!extracted) {
+    setStatus('decodeStatus', 'No hidden message found — the invisible characters may have been stripped by the app it travelled through.', 'error');
+    $('decodedOutput').value = '';
+    return;
+  }
+  const res = await unpackAndDecrypt(extracted, password);
+  if (res.ok) {
+    // Carriers made by the full Hidden Chat app use an extra container layer
+    // this standalone page does not open; say so instead of showing raw data.
+    if (res.text && res.text.includes('"v":2') && res.text.includes('"s1"')) {
+      $('decodedOutput').value = '';
+      setStatus('decodeStatus', 'This carrier was made with the full Hidden Chat app — decode it there: get-hidden-chat.netlify.app', 'warning');
+      return;
+    }
+    $('decodedOutput').value = res.text;
+    setStatus('decodeStatus', res.encrypted === false
+      ? 'Decoded (this message had no password).'
+      : 'Unlocked — here is the hidden message.', 'success');
+  } else {
+    decodeFailStreak++;
+    if (decodeFailStreak >= 5) { decodeLockoutUntil = Date.now() + 8000; decodeFailStreak = 0; }
+    $('decodedOutput').value = '';
+    setStatus('decodeStatus', res.error, 'error');
+  }
+}
+
+function copyOutput(elementId, statusId) {
+  const target = $(elementId);
+  if (!target.value) { setStatus(statusId, 'Nothing to copy yet.', 'warning'); return; }
+  const done = () => setStatus(statusId, 'Copied to clipboard.', 'success');
+  const fallback = () => { target.select(); document.execCommand('copy'); done(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(target.value).then(done).catch(fallback);
+  } else fallback();
+}
+
+$('encodeBtn').addEventListener('click', handleEncode);
+$('decodeBtn').addEventListener('click', handleDecode);
+$('copyEncodedBtn').addEventListener('click', () => copyOutput('encodedOutput', 'encodeStatus'));
+$('copyDecodedBtn').addEventListener('click', () => copyOutput('decodedOutput', 'decodeStatus'));
+$('sendToDecoderBtn').addEventListener('click', () => {
+  if (!$('encodedOutput').value) { setStatus('encodeStatus', 'Encode a message first.', 'warning'); return; }
+  $('decodeInput').value = $('encodedOutput').value;
+  $('decodePassword').value = $('encodePassword').value;
+  switchTab('decode');
+  handleDecode();
+});
+</script>
+</body>
+</html>
